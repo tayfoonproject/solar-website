@@ -75,42 +75,41 @@
         .sol-btn span { font-size:1.1rem; }
         @media (max-width:768px) { .solutions-grid { grid-template-columns:1fr; } .solutions h2 { font-size:1.6rem; } .sol-label { margin-bottom: 8rem; } }
 
-        /* --- ADVANTAGES SECTION (FIXED LAYOUT) --- */
-        .advantages { width:100%; background:white; padding:6rem 5%; }
-        .adv-container { max-width:1200px; margin:0 auto; display:flex; gap:4rem; }
+        /* --- FAQ SECTION (REPLACES ADVANTAGES) --- */
+        .faq { width:100%; background: var(--light); color: var(--deep-teal); padding: 6rem 5%; }
+        .faq-wrap { max-width:1200px; margin:0 auto; display:flex; gap:4rem; }
         
-        /* Label on the left - made more prominent */
-        .adv-label { 
-            font-size:1.2rem; 
-            font-weight:700; 
-            letter-spacing:2px; 
-            text-transform:uppercase; 
-            color:#0B6B5A; 
-            flex-shrink:0;
-            min-width:150px;
-            padding-top:1.5rem;
-        }
+        /* Left column */
+        .faq-left { flex:0 0 35%; }
+        .faq-left h2 { font-family: var(--font-head); font-size:3rem; line-height:1.1; margin-bottom:1.5rem; }
+        .faq-left p { font-size:1rem; line-height:1.6; color:#6b7280; margin-bottom:2rem; max-width:320px; }
+        .faq-cta { background: var(--deep-teal); color:white; padding:16px 28px; border-radius:50px; font-weight:700; font-size:1rem; border:none; cursor:pointer; display:inline-block; }
         
-        /* List on the right */
-        .adv-list { flex:1; border-top:1px solid #e5e7eb; }
-        .adv-item { border-bottom:1px solid #e5e7eb; }
-        .adv-item summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:1.5rem 0; }
-        .adv-item summary::-webkit-details-marker { display:none; }
-        .adv-item summary h3 { font-family:var(--font-body); font-size:1.15rem; font-weight:600; color:var(--deep-teal); }
-        .adv-icon { width:32px; height:32px; border-radius:50%; background:#f1f5f9; color:#0B6B5A; display:flex; align-items:center; justify-content:center; font-size:1.2rem; font-weight:600; transition:transform 0.3s ease; flex-shrink:0; }
-        .adv-item[open] .adv-icon { transform:rotate(45deg); }
-        .adv-desc { padding:0 0 1.5rem 0; color:#6b7280; font-size:0.95rem; line-height:1.6; max-width:600px; }
+        /* Right column */
+        .faq-right { flex:1; border-top:1px solid #d1d5db; }
+        .faq-item { border-bottom:1px solid #d1d5db; }
+        .faq-item summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:1.5rem 0; }
+        .faq-item summary::-webkit-details-marker { display:none; }
+        .faq-item summary h3 { font-family: var(--font-body); font-size:1.15rem; font-weight:700; color: var(--deep-teal); }
+        
+        /* Icon circles */
+        .faq-icon { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.2rem; font-weight:600; flex-shrink:0; transition: all 0.3s ease; }
+        .faq-icon.close { background: #d4ede3; color: var(--deep-teal); }
+        .faq-icon.open { background: var(--deep-teal); color:white; }
+        
+        .faq-desc { padding:0 0 1.5rem 0; color:#6b7280; font-size:0.95rem; line-height:1.6; max-width:600px; }
         
         @media (max-width:768px) { 
-            .adv-container { flex-direction:column; gap:2rem; } 
-            .adv-label { min-width:auto; }
+            .faq-wrap { flex-direction:column; gap:2rem; } 
+            .faq-left { flex:auto; }
+            .faq-left h2 { font-size:2.2rem; }
         }
     </style>
 </head>
 <body>
     <!-- HERO SECTION -->
     <header>
-        <div class="logo">5SOLAR<span>.</span></div>
+        <div class="logo">SOLAR<span>.</span></div>
         <nav><ul>
             <li><a href="#">Accueil</a></li><li><a href="#">Solutions</a></li><li><a href="#">Projets</a></li>
             <li><a href="#">Simulateur</a></li><li><a href="#">FAQ</a></li><li><a href="#">Contact</a></li>
@@ -180,34 +179,56 @@
         </div>
     </section>
 
-    <!-- ADVANTAGES SECTION -->
-    <section class="advantages">
-        <div class="adv-container">
-            <div class="adv-label">Avantages</div>
-            <div class="adv-list">
-                <details class="adv-item" open>
-                    <summary><h3>Économisez sur vos factures d'électricité</h3><span class="adv-icon">+</span></summary>
-                    <div class="adv-desc">L'énergie solaire est une forme d'énergie propre et renouvelable, contrairement aux combustibles fossiles qui libèrent des émissions nocives. En installant des panneaux solaires, les particuliers et les entreprises contribuent à un avenir plus vert et à un environnement plus propre.</div>
+    <!-- FAQ SECTION -->
+    <section class="faq">
+        <div class="faq-wrap">
+            <div class="faq-left">
+                <h2>Questions fréquentes</h2>
+                <p>Vous n'avez pas trouvé votre réponse ? Un ingénieur vous expliquera tout par téléphone, gratuitement.</p>
+                <button class="faq-cta">demander votre devis</button>
+            </div>
+            <div class="faq-right">
+                <details class="faq-item" open>
+                    <summary>
+                        <h3>Combien de temps le système fonctionne-t-il sans soleil ?</h3>
+                        <span class="faq-icon open">✕</span>
+                    </summary>
+                    <div class="faq-desc">Cela dépend de la capacité de la batterie et des appareils. Un kit typique pour un appartement tient 8 à 12 heures : lumières, réfrigérateur, routeur et ordinateur portable.</div>
                 </details>
-                <details class="adv-item">
-                    <summary><h3>Source d'énergie renouvelable et durable</h3><span class="adv-icon">+</span></summary>
-                    <div class="adv-desc">Le soleil fournit une énergie inépuisable. Vos panneaux produisent de l'électricité propre pendant des décennies, sans dépendre des fluctuations du marché de l'énergie.</div>
+                <details class="faq-item">
+                    <summary>
+                        <h3>L'onduleur fait-il du bruit ?</h3>
+                        <span class="faq-icon close">+</span>
+                    </summary>
+                    <div class="faq-desc">Non, nos onduleurs sont conçus pour fonctionner en silence. Le niveau sonore est inférieur à celui d'un réfrigérateur standard.</div>
                 </details>
-                <details class="adv-item">
-                    <summary><h3>Investissement à long terme</h3><span class="adv-icon">+</span></summary>
-                    <div class="adv-desc">Au-delà des économies immédiates, une installation solaire augmente la valeur de votre bien et vous protège durablement contre la hausse des prix de l'électricité.</div>
+                <details class="faq-item">
+                    <summary>
+                        <h3>Est-ce sûr dans un appartement ?</h3>
+                        <span class="faq-icon close">+</span>
+                    </summary>
+                    <div class="faq-desc">Absolument. Nos systèmes respectent toutes les normes de sécurité européennes et sont installés par des techniciens certifiés.</div>
                 </details>
-                <details class="adv-item">
-                    <summary><h3>Impact environnemental positif</h3><span class="adv-icon">+</span></summary>
-                    <div class="adv-desc">Chaque kilowattheure solaire évite des émissions de CO₂. Vous réduisez directement votre empreinte carbone tout en produisant votre propre énergie.</div>
+                <details class="faq-item">
+                    <summary>
+                        <h3>En combien de temps l'installation est-elle rentabilisée ?</h3>
+                        <span class="faq-icon close">+</span>
+                    </summary>
+                    <div class="faq-desc">En moyenne entre 5 et 7 ans, selon votre consommation et la taille de l'installation. Ensuite, l'électricité produite est essentiellement gratuite.</div>
                 </details>
-                <details class="adv-item">
-                    <summary><h3>Faible entretien</h3><span class="adv-icon">+</span></summary>
-                    <div class="adv-desc">Nos systèmes sont conçus pour durer. Un nettoyage occasionnel suffit, et la garantie de 25 ans vous assure une tranquillité totale.</div>
+                <details class="faq-item">
+                    <summary>
+                        <h3>Que faire si quelque chose tombe en panne ?</h3>
+                        <span class="faq-icon close">+</span>
+                    </summary>
+                    <div class="faq-desc">Notre garantie de 25 ans couvre tout. Contactez notre support et un technicien interviendra rapidement, sans frais supplémentaires.</div>
                 </details>
-                <details class="adv-item">
-                    <summary><h3>Excellent retour sur investissement</h3><span class="adv-icon">+</span></summary>
-                    <div class="adv-desc">Grâce aux économies réalisées sur vos factures, votre installation s'amortit rapidement et commence à générer des gains nets dès les premières années.</div>
+                <details class="faq-item">
+                    <summary>
+                        <h3>Peut-on commencer petit et agrandir plus tard ?</h3>
+                        <span class="faq-icon close">+</span>
+                    </summary>
+                    <div class="faq-desc">Oui, nos systèmes sont modulaires. Vous pouvez ajouter des panneaux et des batteries à tout moment selon l'évolution de vos besoins.</div>
                 </details>
             </div>
         </div>
