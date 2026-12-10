@@ -63,23 +63,31 @@
         }
 
         /* --- SOLUTIONS SECTION --- */
-        .solutions { width:100%; background: var(--light); color: var(--deep-teal); padding: 4rem 5%; }
+        .solutions { width:100%; background: var(--light); color: var(--deep-teal); padding: 6rem 5%; }
         .solutions-tag { font-family: var(--font-body); font-size:0.9rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color: var(--green); margin-bottom:1rem; display:block; }
         .solutions h2 { font-family: var(--font-head); font-size:2.2rem; line-height:1.2; margin-bottom:3rem; max-width:950px; }
         .solutions-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:1.5rem; }
-        
-        /* Updated: Changed justify-content to flex-start so we can control spacing manually */
-        .sol-card { position:relative; border-radius:20px; overflow:hidden; min-height:500px; display:flex; flex-direction:column; justify-content: flex-start; padding:2rem; }
+        .sol-card { position:relative; border-radius:20px; overflow:hidden; min-height:460px; display:flex; flex-direction:column; justify-content: flex-start; padding:2rem; }
         .sol-card.house { background:url('1residentiel-hero.jpg') center/cover no-repeat; }
         .sol-card.commercial { background:url('1industriel.jpg') center/cover no-repeat; }
-        
-        /* Added large margin-bottom to push the button down and make the image area bigger */
-        .sol-label { color:white; font-family:var(--font-body); font-size:1.6rem; font-weight:600; margin-bottom: 15rem; }
-        
-        /* Added margin-top: auto to force the button to the very bottom */
+        .sol-label { color:white; font-family:var(--font-body); font-size:1.6rem; font-weight:600; margin-bottom: 12rem; }
         .sol-btn { align-self:flex-start; background:white; color:var(--deep-teal); padding:12px 22px; border-radius:30px; font-weight:700; font-size:0.95rem; display:inline-flex; align-items:center; gap:8px; border:none; cursor:pointer; margin-top: auto; }
         .sol-btn span { font-size:1.1rem; }
         @media (max-width:768px) { .solutions-grid { grid-template-columns:1fr; } .solutions h2 { font-size:1.6rem; } .sol-label { margin-bottom: 8rem; } }
+
+        /* --- ADVANTAGES SECTION --- */
+        .advantages { width:100%; background:white; padding:6rem 5%; }
+        .adv-wrap { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1.6fr; gap:3rem; }
+        .adv-label { font-size:0.9rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--green); }
+        .adv-list { border-top:1px solid #e5e7eb; }
+        .adv-item { border-bottom:1px solid #e5e7eb; }
+        .adv-item summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:1.5rem 0; }
+        .adv-item summary::-webkit-details-marker { display:none; }
+        .adv-item summary h3 { font-family:var(--font-body); font-size:1.15rem; font-weight:600; color:var(--deep-teal); }
+        .adv-icon { width:32px; height:32px; border-radius:50%; background:#f1f5f9; color:var(--green); display:flex; align-items:center; justify-content:center; font-size:1.2rem; font-weight:600; transition:transform 0.3s ease; flex-shrink:0; }
+        .adv-item[open] .adv-icon { transform:rotate(45deg); }
+        .adv-desc { padding:0 0 1.5rem 0; color:#6b7280; font-size:0.95rem; line-height:1.6; max-width:600px; }
+        @media (max-width:768px) { .adv-wrap { grid-template-columns:1fr; gap:1.5rem; } }
     </style>
 </head>
 <body>
@@ -110,7 +118,6 @@
                 <h2>Fonctionnalités intelligentes,<br><span>systèmes conçus par la technologie</span></h2>
             </div>
         </div>
-
         <div class="cards-grid">
             <div class="card">
                 <div>
@@ -120,7 +127,6 @@
                 </div>
                 <div class="card-stat">25 <span>ans de garantie de performance.</span></div>
             </div>
-
             <div class="card card-image">
                 <div>
                     <h3>Conception d'installation optimisée</h3>
@@ -128,19 +134,14 @@
                 </div>
                 <div class="pill-badge">Performance de 25 ans</div>
             </div>
-
             <div class="card card-dark">
                 <div>
                     <h3>75%</h3>
                     <p>Gestion énergétique améliorée avec suivi en direct.</p>
                 </div>
                 <div class="bar-chart">
-                    <div class="bar bar-1"></div>
-                    <div class="bar bar-2"></div>
-                    <div class="bar bar-3"></div>
-                    <div class="bar bar-4"></div>
-                    <div class="bar bar-5"></div>
-                    <div class="bar bar-6"></div>
+                    <div class="bar bar-1"></div><div class="bar bar-2"></div><div class="bar bar-3"></div>
+                    <div class="bar bar-4"></div><div class="bar bar-5"></div><div class="bar bar-6"></div>
                 </div>
             </div>
         </div>
@@ -158,6 +159,39 @@
             <div class="sol-card commercial">
                 <div class="sol-label">Installations commerciales</div>
                 <button class="sol-btn">En savoir plus <span>→</span></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADVANTAGES SECTION -->
+    <section class="advantages">
+        <div class="adv-wrap">
+            <div class="adv-label">Avantages</div>
+            <div class="adv-list">
+                <details class="adv-item" open>
+                    <summary><h3>Économisez sur vos factures d'électricité</h3><span class="adv-icon">+</span></summary>
+                    <div class="adv-desc">L'énergie solaire est une forme d'énergie propre et renouvelable, contrairement aux combustibles fossiles qui libèrent des émissions nocives. En installant des panneaux solaires, les particuliers et les entreprises contribuent à un avenir plus vert et à un environnement plus propre.</div>
+                </details>
+                <details class="adv-item">
+                    <summary><h3>Source d'énergie renouvelable et durable</h3><span class="adv-icon">+</span></summary>
+                    <div class="adv-desc">Le soleil fournit une énergie inépuisable. Vos panneaux produisent de l'électricité propre pendant des décennies, sans dépendre des fluctuations du marché de l'énergie.</div>
+                </details>
+                <details class="adv-item">
+                    <summary><h3>Investissement à long terme</h3><span class="adv-icon">+</span></summary>
+                    <div class="adv-desc">Au-delà des économies immédiates, une installation solaire augmente la valeur de votre bien et vous protège durablement contre la hausse des prix de l'électricité.</div>
+                </details>
+                <details class="adv-item">
+                    <summary><h3>Impact environnemental positif</h3><span class="adv-icon">+</span></summary>
+                    <div class="adv-desc">Chaque kilowattheure solaire évite des émissions de CO₂. Vous réduisez directement votre empreinte carbone tout en produisant votre propre énergie.</div>
+                </details>
+                <details class="adv-item">
+                    <summary><h3>Faible entretien</h3><span class="adv-icon">+</span></summary>
+                    <div class="adv-desc">Nos systèmes sont conçus pour durer. Un nettoyage occasionnel suffit, et la garantie de 25 ans vous assure une tranquillité totale.</div>
+                </details>
+                <details class="adv-item">
+                    <summary><h3>Excellent retour sur investissement</h3><span class="adv-icon">+</span></summary>
+                    <div class="adv-desc">Grâce aux économies réalisées sur vos factures, votre installation s'amortit rapidement et commence à générer des gains nets dès les premières années.</div>
+                </details>
             </div>
         </div>
     </section>
