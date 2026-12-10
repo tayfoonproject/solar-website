@@ -44,31 +44,26 @@
         .card-image p { color: rgba(255,255,255,0.9); }
         .pill-badge { background: white; color: var(--deep-teal); padding: 8px 16px; border-radius: 30px; font-size: 0.85rem; font-weight: 700; align-self: flex-start; margin-top: auto; }
         
-        /* Updated to use Branding Colors */
         .card-dark { background: var(--deep-teal); color: white; }
         .card-dark h3 { font-size: 4rem; margin-bottom: 0.5rem; }
         .card-dark p { color: rgba(255,255,255,0.8); }
         
-        /* Taller bars using Branding Colors */
-        .bar-chart { display: flex; align-items: flex-end; gap: 12px; height: 140px; margin-top: auto; }
-        .bar { border-radius: 6px; }
-        .bar-1 { width: 40px; height: 50px; background: var(--mint); }
-        .bar-2 { width: 60px; height: 80px; background: var(--teal); }
-        .bar-3 { width: 50px; height: 65px; background: var(--mint); }
-        .bar-4 { width: 80px; height: 110px; background: var(--teal); }
-        .bar-5 { width: 60px; height: 80px; background: var(--mint); }
+        /* CHUNKY BARS: flex:1 makes them fill the box width, rounded top + flat bottom */
+        .bar-chart { display: flex; align-items: flex-end; gap: 12px; height: 180px; margin-top: auto; width: 100%; }
+        .bar { flex: 1; border-radius: 10px 10px 0 0; }
+        .bar-1 { height: 45%; background: var(--mint); }
+        .bar-2 { height: 90%; background: var(--teal); }
+        .bar-3 { height: 35%; background: var(--mint); }
+        .bar-4 { height: 110%; background: var(--teal); }
+        .bar-5 { height: 50%; background: var(--mint); }
+        .bar-6 { height: 100%; background: var(--teal); }
 
         @media (max-width: 768px) {
             .features { min-height: auto; padding: 4rem 5%; }
             .cards-grid { grid-template-columns: 1fr; }
             .features-title h2 { font-size: 2rem; }
             .card { min-height: 400px; }
-            .bar-chart { height: 100px; gap: 8px; }
-            .bar-1 { width: 30px; height: 40px; background: var(--mint); }
-            .bar-2 { width: 45px; height: 60px; background: var(--teal); }
-            .bar-3 { width: 35px; height: 50px; background: var(--mint); }
-            .bar-4 { width: 60px; height: 80px; background: var(--teal); }
-            .bar-5 { width: 45px; height: 60px; background: var(--mint); }
+            .bar-chart { height: 140px; gap: 8px; }
         }
     </style>
 </head>
@@ -95,9 +90,9 @@
     <!-- FEATURES SECTION -->
     <section class="features">
         <div class="features-header">
-            <div class="feature-tag">Features</div>
+            <div class="feature-tag">Fonctionnalités</div>
             <div class="features-title">
-                <h2>Smart Features, Technology<br><span>Driven Systems Designed</span></h2>
+                <h2>Fonctionnalités intelligentes,<br><span>systèmes conçus par la technologie</span></h2>
             </div>
         </div>
 
@@ -105,24 +100,24 @@
             <div class="card">
                 <div>
                     <div class="card-icon">⚡</div>
-                    <h3>Long-Life Panel Technology</h3>
-                    <p>Built with advanced material durability for extreme weather.</p>
+                    <h3>Technologie de panneaux longue durée</h3>
+                    <p>Conçus avec des matériaux avancés pour résister aux conditions météorologiques extrêmes.</p>
                 </div>
-                <div class="card-stat">25 <span>Performance Warranty.</span></div>
+                <div class="card-stat">25 <span>ans de garantie de performance.</span></div>
             </div>
 
             <div class="card card-image">
                 <div>
-                    <h3>Optimized Installation Design</h3>
-                    <p>Strategic placement ensures maximum sunlight absorption.</p>
+                    <h3>Conception d'installation optimisée</h3>
+                    <p>Un placement stratégique assure une absorption maximale de la lumière du soleil.</p>
                 </div>
-                <div class="pill-badge">25-year Performance</div>
+                <div class="pill-badge">Performance de 25 ans</div>
             </div>
 
             <div class="card card-dark">
                 <div>
-                    <h3>30%</h3>
-                    <p>Improved energy management with live tracking.</p>
+                    <h3>75%</h3>
+                    <p>Gestion énergétique améliorée avec suivi en direct.</p>
                 </div>
                 <div class="bar-chart">
                     <div class="bar bar-1"></div>
@@ -130,6 +125,7 @@
                     <div class="bar bar-3"></div>
                     <div class="bar bar-4"></div>
                     <div class="bar bar-5"></div>
+                    <div class="bar bar-6"></div>
                 </div>
             </div>
         </div>
