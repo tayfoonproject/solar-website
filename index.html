@@ -75,35 +75,37 @@
         .sol-btn span { font-size:1.1rem; }
         @media (max-width:768px) { .solutions-grid { grid-template-columns:1fr; } .solutions h2 { font-size:1.6rem; } .sol-label { margin-bottom: 8rem; } }
 
-        /* --- FAQ SECTION (REPLACES ADVANTAGES) --- */
+        /* --- FAQ SECTION --- */
         .faq { width:100%; background: var(--light); color: var(--deep-teal); padding: 6rem 5%; }
         .faq-wrap { max-width:1200px; margin:0 auto; display:flex; gap:4rem; }
-        
-        /* Left column */
         .faq-left { flex:0 0 35%; }
         .faq-left h2 { font-family: var(--font-head); font-size:3rem; line-height:1.1; margin-bottom:1.5rem; }
         .faq-left p { font-size:1rem; line-height:1.6; color:#6b7280; margin-bottom:2rem; max-width:320px; }
         .faq-cta { background: var(--deep-teal); color:white; padding:16px 28px; border-radius:50px; font-weight:700; font-size:1rem; border:none; cursor:pointer; display:inline-block; }
-        
-        /* Right column */
         .faq-right { flex:1; border-top:1px solid #d1d5db; }
         .faq-item { border-bottom:1px solid #d1d5db; }
         .faq-item summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:1.5rem 0; }
         .faq-item summary::-webkit-details-marker { display:none; }
         .faq-item summary h3 { font-family: var(--font-body); font-size:1.15rem; font-weight:700; color: var(--deep-teal); }
-        
-        /* Icon circles */
-        .faq-icon { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.2rem; font-weight:600; flex-shrink:0; transition: all 0.3s ease; }
+        .faq-icon { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.2rem; font-weight:600; flex-shrink:0; }
         .faq-icon.close { background: #d4ede3; color: var(--deep-teal); }
         .faq-icon.open { background: var(--deep-teal); color:white; }
-        
         .faq-desc { padding:0 0 1.5rem 0; color:#6b7280; font-size:0.95rem; line-height:1.6; max-width:600px; }
-        
-        @media (max-width:768px) { 
-            .faq-wrap { flex-direction:column; gap:2rem; } 
-            .faq-left { flex:auto; }
-            .faq-left h2 { font-size:2.2rem; }
-        }
+        @media (max-width:768px) { .faq-wrap { flex-direction:column; gap:2rem; } .faq-left { flex:auto; } .faq-left h2 { font-size:2.2rem; } }
+
+        /* --- CTA SECTION --- */
+        .cta { width:100%; min-height:85vh; background:url('cta-bg.jpg') center/cover no-repeat; position:relative; display:flex; align-items:center; justify-content:center; text-align:center; padding:6rem 5%; }
+        .cta-content { position:relative; z-index:2; max-width:700px; }
+        .cta h2 { font-family: var(--font-head); font-size:3.5rem; line-height:1.1; margin-bottom:1.5rem; color: var(--deep-teal); }
+        .cta p { font-size:1.1rem; line-height:1.6; color: var(--deep-teal); margin-bottom:2.5rem; max-width:500px; margin-left:auto; margin-right:auto; }
+        .cta-buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+        .cta-btn-primary { background: var(--deep-teal); color:white; padding:16px 32px; border-radius:50px; font-weight:700; font-size:1rem; border:none; cursor:pointer; }
+        .cta-btn-secondary { background:white; color: var(--deep-teal); padding:16px 32px; border-radius:50px; font-weight:700; font-size:1rem; border:none; cursor:pointer; }
+        @media (max-width:768px) { .cta h2 { font-size:2.2rem; } }
+
+        /* --- FOOTER --- */
+        footer { background:#000; color:white; padding:3rem 5%; text-align:center; font-size:0.9rem; }
+        footer p { opacity:0.7; }
     </style>
 </head>
 <body>
@@ -185,53 +187,52 @@
             <div class="faq-left">
                 <h2>Questions fréquentes</h2>
                 <p>Vous n'avez pas trouvé votre réponse ? Un ingénieur vous expliquera tout par téléphone, gratuitement.</p>
-                <button class="faq-cta">demander votre devis</button>
+                <button class="faq-cta">Poser une question</button>
             </div>
             <div class="faq-right">
                 <details class="faq-item" open>
-                    <summary>
-                        <h3>Combien de temps le système fonctionne-t-il sans soleil ?</h3>
-                        <span class="faq-icon open">✕</span>
-                    </summary>
+                    <summary><h3>Combien de temps le système fonctionne-t-il sans soleil ?</h3><span class="faq-icon open">✕</span></summary>
                     <div class="faq-desc">Cela dépend de la capacité de la batterie et des appareils. Un kit typique pour un appartement tient 8 à 12 heures : lumières, réfrigérateur, routeur et ordinateur portable.</div>
                 </details>
                 <details class="faq-item">
-                    <summary>
-                        <h3>L'onduleur fait-il du bruit ?</h3>
-                        <span class="faq-icon close">+</span>
-                    </summary>
+                    <summary><h3>L'onduleur fait-il du bruit ?</h3><span class="faq-icon close">+</span></summary>
                     <div class="faq-desc">Non, nos onduleurs sont conçus pour fonctionner en silence. Le niveau sonore est inférieur à celui d'un réfrigérateur standard.</div>
                 </details>
                 <details class="faq-item">
-                    <summary>
-                        <h3>Est-ce sûr dans un appartement ?</h3>
-                        <span class="faq-icon close">+</span>
-                    </summary>
+                    <summary><h3>Est-ce sûr dans un appartement ?</h3><span class="faq-icon close">+</span></summary>
                     <div class="faq-desc">Absolument. Nos systèmes respectent toutes les normes de sécurité européennes et sont installés par des techniciens certifiés.</div>
                 </details>
                 <details class="faq-item">
-                    <summary>
-                        <h3>En combien de temps l'installation est-elle rentabilisée ?</h3>
-                        <span class="faq-icon close">+</span>
-                    </summary>
+                    <summary><h3>En combien de temps l'installation est-elle rentabilisée ?</h3><span class="faq-icon close">+</span></summary>
                     <div class="faq-desc">En moyenne entre 5 et 7 ans, selon votre consommation et la taille de l'installation. Ensuite, l'électricité produite est essentiellement gratuite.</div>
                 </details>
                 <details class="faq-item">
-                    <summary>
-                        <h3>Que faire si quelque chose tombe en panne ?</h3>
-                        <span class="faq-icon close">+</span>
-                    </summary>
+                    <summary><h3>Que faire si quelque chose tombe en panne ?</h3><span class="faq-icon close">+</span></summary>
                     <div class="faq-desc">Notre garantie de 25 ans couvre tout. Contactez notre support et un technicien interviendra rapidement, sans frais supplémentaires.</div>
                 </details>
                 <details class="faq-item">
-                    <summary>
-                        <h3>Peut-on commencer petit et agrandir plus tard ?</h3>
-                        <span class="faq-icon close">+</span>
-                    </summary>
+                    <summary><h3>Peut-on commencer petit et agrandir plus tard ?</h3><span class="faq-icon close">+</span></summary>
                     <div class="faq-desc">Oui, nos systèmes sont modulaires. Vous pouvez ajouter des panneaux et des batteries à tout moment selon l'évolution de vos besoins.</div>
                 </details>
             </div>
         </div>
     </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta">
+        <div class="cta-content">
+            <h2>Ready to take action</h2>
+            <p>You are one step away from reducing your electricity bill up to 75%.</p>
+            <div class="cta-buttons">
+                <button class="cta-btn-primary">Request free devis</button>
+                <button class="cta-btn-secondary">Simulate your bill</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 SOLAR. Tous droits réservés.</p>
+    </footer>
 </body>
 </html>
