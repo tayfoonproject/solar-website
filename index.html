@@ -9,7 +9,144 @@
         :root { --deep-teal:#06282C; --teal:#0E4A50; --mint:#3DDC97; --font-head:'Unbounded',sans-serif; --font-body:'Manrope',sans-serif; }
         * { margin:0; padding:0; box-sizing:border-box; }
         body { font-family:var(--font-body); background:var(--deep-teal); color:white; }
+        a { text-decoration:none; color:white; } ul { list-style:none; }<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { --deep-teal:#06282C; --teal:#0E4A50; --green:#0B6B5A; --mint:#3DDC97; --light:#EEF6F3; --font-head:'Unbounded',sans-serif; --font-body:'Manrope',sans-serif; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:var(--font-body); background:var(--deep-teal); color:white; }
         a { text-decoration:none; color:white; } ul { list-style:none; }
+        
+        /* --- HERO SECTION --- */
+        header { position:absolute; top:0; left:0; width:100%; padding:2rem 5%; display:flex; justify-content:space-between; align-items:center; z-index:10; }
+        .logo { font-family:var(--font-head); font-size:1.5rem; font-weight:700; } .logo span { color:var(--mint); }
+        nav ul { display:flex; gap:2rem; } nav a { font-weight:500; font-size:0.95rem; }
+        .lang-btn { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); padding:8px 16px; border-radius:30px; font-weight:600; cursor:pointer; }
+        .hero { height:100vh; width:100%; background:url('hero-bg.jpg') center/cover no-repeat; position:relative; display:flex; align-items:flex-end; justify-content:space-between; padding: 0 5% 6rem 5%; }
+        .hero::before { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.45); z-index:1; }
+        .hero-text { position:relative; z-index:2; max-width: 70%; }
+        h1 { font-family:var(--font-head); font-size:4rem; line-height:1.1; margin-bottom:1.5rem; font-weight:700; } 
+        h1 span { color:var(--mint); }
+        .hero p { font-size:1.25rem; line-height:1.6; margin-bottom:0.5rem; color:#e5e7eb; max-width: 500px;}
+        .sub-text { color:var(--mint); font-weight:700; font-size:1.25rem; display:block; margin-bottom: 2rem;}
+        .btn { position:relative; z-index:2; background:var(--mint); color:black; padding:18px 36px; border-radius:50px; font-weight:700; font-size:1.1rem; border:none; cursor:pointer; margin-bottom: 1rem; }
+        @media (max-width:768px) { nav { display:none; } .hero { flex-direction:column; align-items:flex-start; justify-content: flex-end; padding-bottom:4rem; } .hero-text { max-width: 100%; margin-bottom: 2rem; } h1 { font-size:2.2rem; } }
+
+        /* --- FEATURES SECTION --- */
+        .features { width: 100%; min-height: 100vh; background-color: var(--light); color: var(--deep-teal); padding: 4rem 2%; display: flex; flex-direction: column; justify-content: center; }
+        .features-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; gap: 2rem; }
+        .feature-tag { border: 1px solid #d1d5db; padding: 8px 16px; border-radius: 30px; font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+        .feature-tag::before { content:''; width:6px; height:6px; background:var(--deep-teal); border-radius:50%; }
+        .features-title h2 { font-family: var(--font-head); font-size: 2.5rem; line-height: 1.2; margin-bottom: 0.5rem; }
+        .features-title span { color: #9ca3af; }
+        .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; width: 100%; }
+        .card { background: white; border-radius: 20px; padding: 2rem; min-height: 550px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative; }
+        .card-icon { width: 40px; height: 40px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-left: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .card h3 { font-family: var(--font-head); font-size: 1.5rem; margin-bottom: 1rem; line-height: 1.3; }
+        .card p { color: #6b7280; font-size: 0.95rem; line-height: 1.5; }
+        .card-stat { font-family: var(--font-head); font-size: 3.5rem; font-weight: 700; line-height: 1; margin-top: 2rem; }
+        .card-stat span { font-size: 1rem; font-family: var(--font-body); font-weight: 600; color: var(--deep-teal); display: block; margin-top: 0.5rem; }
+        .card-image { background: url('https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center/cover; color: white; }
+        .card-image p { color: rgba(255,255,255,0.9); }
+        .pill-badge { background: white; color: var(--deep-teal); padding: 8px 16px; border-radius: 30px; font-size: 0.85rem; font-weight: 700; align-self: flex-start; margin-top: auto; }
+        
+        /* Updated to use Branding Colors */
+        .card-dark { background: var(--deep-teal); color: white; }
+        .card-dark h3 { font-size: 4rem; margin-bottom: 0.5rem; }
+        .card-dark p { color: rgba(255,255,255,0.8); }
+        
+        /* Taller bars using Branding Colors */
+        .bar-chart { display: flex; align-items: flex-end; gap: 12px; height: 140px; margin-top: auto; }
+        .bar { border-radius: 6px; }
+        .bar-1 { width: 40px; height: 50px; background: var(--mint); }
+        .bar-2 { width: 60px; height: 80px; background: var(--teal); }
+        .bar-3 { width: 50px; height: 65px; background: var(--mint); }
+        .bar-4 { width: 80px; height: 110px; background: var(--teal); }
+        .bar-5 { width: 60px; height: 80px; background: var(--mint); }
+
+        @media (max-width: 768px) {
+            .features { min-height: auto; padding: 4rem 5%; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .features-title h2 { font-size: 2rem; }
+            .card { min-height: 400px; }
+            .bar-chart { height: 100px; gap: 8px; }
+            .bar-1 { width: 30px; height: 40px; background: var(--mint); }
+            .bar-2 { width: 45px; height: 60px; background: var(--teal); }
+            .bar-3 { width: 35px; height: 50px; background: var(--mint); }
+            .bar-4 { width: 60px; height: 80px; background: var(--teal); }
+            .bar-5 { width: 45px; height: 60px; background: var(--mint); }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <header>
+        <div class="logo">SOLAR<span>.</span></div>
+        <nav><ul>
+            <li><a href="#">Accueil</a></li><li><a href="#">Solutions</a></li><li><a href="#">Projets</a></li>
+            <li><a href="#">Simulateur</a></li><li><a href="#">FAQ</a></li><li><a href="#">Contact</a></li>
+        </ul></nav>
+        <div class="lang-btn">FR ▾</div>
+    </header>
+    
+    <section class="hero">
+        <div class="hero-text">
+            <p>Économisez sur vos factures d'électricité avec nos systèmes d'énergie renouvelable premium. Garantie 25 ans incluse.</p>
+            <span class="sub-text">Devis 100% gratuit – Installation en 7 jours – Garantie 25 ans</span>
+            <h1>Réduisez votre<br>facture d'électricité de <span>75%</span></h1>
+        </div>
+        <button class="btn">Devis 100% gratuit</button>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features">
+        <div class="features-header">
+            <div class="feature-tag">Features</div>
+            <div class="features-title">
+                <h2>Smart Features, Technology<br><span>Driven Systems Designed</span></h2>
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div>
+                    <div class="card-icon">⚡</div>
+                    <h3>Long-Life Panel Technology</h3>
+                    <p>Built with advanced material durability for extreme weather.</p>
+                </div>
+                <div class="card-stat">25 <span>Performance Warranty.</span></div>
+            </div>
+
+            <div class="card card-image">
+                <div>
+                    <h3>Optimized Installation Design</h3>
+                    <p>Strategic placement ensures maximum sunlight absorption.</p>
+                </div>
+                <div class="pill-badge">25-year Performance</div>
+            </div>
+
+            <div class="card card-dark">
+                <div>
+                    <h3>30%</h3>
+                    <p>Improved energy management with live tracking.</p>
+                </div>
+                <div class="bar-chart">
+                    <div class="bar bar-1"></div>
+                    <div class="bar bar-2"></div>
+                    <div class="bar bar-3"></div>
+                    <div class="bar bar-4"></div>
+                    <div class="bar bar-5"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
         
         header { position:absolute; top:0; left:0; width:100%; padding:2rem 5%; display:flex; justify-content:space-between; align-items:center; z-index:10; }
         .logo { font-family:var(--font-head); font-size:1.5rem; font-weight:700; } .logo span { color:var(--mint); }
