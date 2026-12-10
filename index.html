@@ -43,12 +43,9 @@
         .card-image { background: url('https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center/cover; color: white; }
         .card-image p { color: rgba(255,255,255,0.9); }
         .pill-badge { background: white; color: var(--deep-teal); padding: 8px 16px; border-radius: 30px; font-size: 0.85rem; font-weight: 700; align-self: flex-start; margin-top: auto; }
-        
         .card-dark { background: var(--deep-teal); color: white; }
         .card-dark h3 { font-size: 4rem; margin-bottom: 0.5rem; }
         .card-dark p { color: rgba(255,255,255,0.8); }
-        
-        /* CHUNKY BARS: flex:1 makes them fill the box width, rounded top + flat bottom */
         .bar-chart { display: flex; align-items: flex-end; gap: 12px; height: 180px; margin-top: auto; width: 100%; }
         .bar { flex: 1; border-radius: 10px 10px 0 0; }
         .bar-1 { height: 50%; background: var(--mint); }
@@ -57,7 +54,6 @@
         .bar-4 { height: 140%; background: var(--teal); }
         .bar-5 { height: 40%; background: var(--mint); }
         .bar-6 { height: 100%; background: var(--teal); }
-
         @media (max-width: 768px) {
             .features { min-height: auto; padding: 4rem 5%; }
             .cards-grid { grid-template-columns: 1fr; }
@@ -65,6 +61,19 @@
             .card { min-height: 400px; }
             .bar-chart { height: 140px; gap: 8px; }
         }
+
+        /* --- SOLUTIONS SECTION (NEW) --- */
+        .solutions { width:100%; background: var(--light); color: var(--deep-teal); padding: 6rem 5%; }
+        .solutions-tag { font-family: var(--font-body); font-size:0.85rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color: var(--green); margin-bottom:1rem; display:block; }
+        .solutions h2 { font-family: var(--font-head); font-size:2.2rem; line-height:1.2; margin-bottom:3rem; max-width:720px; }
+        .solutions-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:1.5rem; }
+        .sol-card { position:relative; border-radius:20px; overflow:hidden; min-height:420px; display:flex; flex-direction:column; justify-content:space-between; padding:2rem; }
+        .sol-card.house { background:url('residentiel-hero.jpg') center/cover no-repeat; }
+        .sol-card.commercial { background:url('industriel.jpg') center/cover no-repeat; }
+        .sol-label { color:white; font-family:var(--font-body); font-size:1.6rem; font-weight:600; }
+        .sol-btn { align-self:flex-start; background:white; color:var(--deep-teal); padding:12px 22px; border-radius:30px; font-weight:700; font-size:0.95rem; display:inline-flex; align-items:center; gap:8px; border:none; cursor:pointer; }
+        .sol-btn span { font-size:1.1rem; }
+        @media (max-width:768px) { .solutions-grid { grid-template-columns:1fr; } .solutions h2 { font-size:1.6rem; } }
     </style>
 </head>
 <body>
@@ -127,6 +136,22 @@
                     <div class="bar bar-5"></div>
                     <div class="bar bar-6"></div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTIONS SECTION -->
+    <section class="solutions">
+        <span class="solutions-tag">Nous travaillons avec</span>
+        <h2>Nous installons des panneaux solaires de haute qualité pour les maisons et les grandes industries</h2>
+        <div class="solutions-grid">
+            <div class="sol-card house">
+                <div class="sol-label">Résidentiel</div>
+                <button class="sol-btn">En savoir plus <span>→</span></button>
+            </div>
+            <div class="sol-card commercial">
+                <div class="sol-label">Installations commerciales</div>
+                <button class="sol-btn">En savoir plus <span>→</span></button>
             </div>
         </div>
     </section>
