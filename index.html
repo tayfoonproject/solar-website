@@ -93,57 +93,92 @@
         .faq-desc { padding:0 0 1.5rem 0; color:#6b7280; font-size:0.95rem; line-height:1.6; max-width:600px; }
         @media (max-width:768px) { .faq-wrap { flex-direction:column; gap:2rem; } .faq-left { flex:auto; } .faq-left h2 { font-size:2.2rem; } }
 
-        /* --- CTA SECTION (FULL PICTURE) --- */
-        .cta { 
-            width:100%; 
-            min-height:100vh; 
-            background:url('cta-bg.jpg') center center no-repeat; 
-            background-size: cover; 
-            display:flex; 
-            align-items:center; 
-            justify-content:center; 
-            text-align:center; 
-            padding:2rem; 
+        /* --- CTA SECTION (RECREATED) --- */
+        .cta { width:100%; padding:4rem 5%; background: var(--light); }
+        .cta-box {
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            min-height: 550px;
+            background: url('cta-bg.jpg') center bottom/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
-        .cta-content { max-width:800px; z-index:2; }
-        .cta h2 { 
-            font-family: var(--font-head); 
-            font-size:4rem; 
-            line-height:1.1; 
-            margin-bottom:1.5rem; 
-            color: var(--deep-teal); 
+        /* Light overlay so text reads clearly on any part of the image */
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.4) 40%, rgba(255,255,255,0) 100%);
+            z-index: 1;
         }
-        .cta p { 
-            font-size:1.2rem; 
-            line-height:1.6; 
-            color: var(--deep-teal); 
-            margin-bottom:3rem; 
-            max-width:600px; 
-            margin-left:auto; 
-            margin-right:auto; 
+        .cta-top {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 4rem 2rem 2rem 2rem;
+            width: 100%;
         }
-        .cta-buttons { display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap; }
-        .cta-btn-primary { 
-            background: var(--deep-teal); 
-            color:white; 
-            padding:18px 36px; 
-            border-radius:50px; 
-            font-weight:700; 
-            font-size:1.1rem; 
-            border:none; 
-            cursor:pointer; 
+        .cta-top h2 {
+            font-family: var(--font-body);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--deep-teal);
+            margin-bottom: 2rem;
         }
-        .cta-btn-secondary { 
-            background:white; 
-            color: var(--deep-teal); 
-            padding:18px 36px; 
-            border-radius:50px; 
-            font-weight:700; 
-            font-size:1.1rem; 
-            border:none; 
-            cursor:pointer; 
+        .cta-learn {
+            background: white;
+            color: var(--deep-teal);
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
-        @media (max-width:768px) { .cta h2 { font-size:2.5rem; } .cta p { font-size:1rem; } }
+        .cta-learn span { font-size: 1.1rem; }
+
+        /* Blue stats card */
+        .cta-stats {
+            position: relative;
+            z-index: 2;
+            background: #3B82F6;
+            border-radius: 24px 24px 0 0;
+            padding: 2rem 3rem 2.5rem 3rem;
+            text-align: center;
+            width: 100%;
+            max-width: 420px;
+            margin-top: auto;
+            color: white;
+        }
+        .cta-stats-label { font-size: 0.95rem; margin-bottom: 0.5rem; opacity: 0.95; }
+        .cta-stats-number { font-family: var(--font-head); font-size: 4rem; font-weight: 700; line-height: 1; }
+        .cta-stats-number span { font-size: 1.2rem; font-family: var(--font-body); font-weight: 600; margin-left: 4px; opacity: 0.9; }
+        .cta-stats-tabs { display: flex; gap: 8px; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+        .cta-tab {
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1.5px solid rgba(255,255,255,0.5);
+            background: transparent;
+            color: white;
+            cursor: pointer;
+        }
+        .cta-tab.active { background: white; color: #3B82F6; border-color: white; }
+
+        @media (max-width:768px) {
+            .cta-top h2 { font-size: 1.4rem; }
+            .cta-stats-number { font-size: 3rem; }
+            .cta-stats { padding: 1.5rem 2rem 2rem 2rem; }
+        }
 
         /* --- FOOTER --- */
         footer { background:#000; color:white; padding:3rem 5%; text-align:center; font-size:0.9rem; }
@@ -262,12 +297,20 @@
 
     <!-- CTA SECTION -->
     <section class="cta">
-        <div class="cta-content">
-            <h2>Ready to take action</h2>
-            <p>You are one step away from reducing your electricity bill up to 75%.</p>
-            <div class="cta-buttons">
-                <button class="cta-btn-primary">Request free devis</button>
-                <button class="cta-btn-secondary">Simulate your bill</button>
+        <div class="cta-box">
+            <div class="cta-top">
+                <h2>Êtes-vous prêt à ne plus payer d'électricité ?</h2>
+                <button class="cta-learn">En savoir plus <span>→</span></button>
+            </div>
+            <div class="cta-stats">
+                <div class="cta-stats-label">Énergie solaire générée :</div>
+                <div class="cta-stats-number">50<span>kw/h</span></div>
+                <div class="cta-stats-tabs">
+                    <button class="cta-tab active">Aujourd'hui</button>
+                    <button class="cta-tab">Semaine</button>
+                    <button class="cta-tab">Mois</button>
+                    <button class="cta-tab">Année</button>
+                </div>
             </div>
         </div>
     </section>
