@@ -224,14 +224,14 @@
 
     .energy-odometer-window {
       display: inline-block;
-      height: 1em;
+      height: 0.96em;
       overflow: hidden;
       position: relative;
       vertical-align: bottom;
       transition:
-        max-width 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-      max-width: 1.2ch;
+        max-width 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+      max-width: 1.15ch;
       -webkit-mask-image: linear-gradient(
         to bottom,
         transparent 0%,
@@ -255,12 +255,13 @@
 
     .energy-odometer-comma {
       display: inline-block;
-      line-height: 1;
+      height: 0.96em;
+      line-height: 0.96em;
       vertical-align: bottom;
       transition:
-        max-width 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-      max-width: 0.6ch;
+        max-width 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+      max-width: 0.55ch;
       overflow: hidden;
     }
 
@@ -286,8 +287,8 @@
 
     .energy-odometer-reel span {
       display: block;
-      height: 1em;
-      line-height: 1em;
+      height: 0.96em;
+      line-height: 0.96em;
       text-align: center;
     }
 
@@ -763,7 +764,7 @@
           </p>
 
           <div class="mt-3 flex items-baseline justify-center gap-2">
-            <span id="energy-value" class="inline-flex items-baseline text-[50px] sm:text-[62px] lg:text-[74px] font-medium leading-none tracking-[-0.03em] tabular-nums" aria-label="50">
+            <span id="energy-value" class="odometer-row text-[50px] sm:text-[62px] lg:text-[74px] font-medium tracking-[-0.03em] tabular-nums" aria-label="50">
               0
             </span>
             <span class="text-[14px] sm:text-[16px] lg:text-[18px] font-normal text-white/90">
@@ -1269,18 +1270,11 @@
         const baseDelay = options.isInitial ? 220 : 0;
         const baseDuration = options.isInitial ? 2000 : 1450;
 
+        // First commit start positions on every reel BEFORE triggering transitions
         reelItems.forEach(function (item) {
-          if (item.type === 'comma') {
-            if (!item.hideAtEnd) {
-              requestAnimationFrame(function () {
-                item.el.classList.remove('is-leading-zero');
-              });
-            }
-            return;
-          }
-
+          if (item.type === 'comma') return;
           const cellHeight = item.win.getBoundingClientRect().height;
-          const fullDistance = cellHeight > 0 ? (item.steps * cellHeight) + 'px' : (item.steps * 1) + 'em';
+          const fullDistance = cellHeight > 0 ? (item.steps * cellHeight) + 'px' : (item.steps * 0.96) + 'em';
           const startPos = isCountingUp ? '0px' : ('-' + fullDistance);
           const endPos = isCountingUp ? ('-' + fullDistance) : '0px';
           const colDelay = baseDelay + item.colIndex * 95;
@@ -1290,31 +1284,43 @@
           item.reel.style.setProperty('--roll-end', endPos);
           item.reel.style.setProperty('--roll-delay', colDelay + 'ms');
           item.reel.style.setProperty('--roll-duration', colDuration + 'ms');
+        });
 
-          requestAnimationFrame(function () {
+        // Force synchronous reflow so the browser paints --roll-start (-fullDistance when counting down) before transitioning
+        void valueEl.offsetHeight;
+
+        requestAnimationFrame(function () {
+          if (gen !== energyAnimGeneration) return;
+          reelItems.forEach(function (item) {
+            if (item.type === 'comma') {
+              if (!item.hideAtEnd) {
+                item.el.classList.remove('is-leading-zero');
+              }
+              return;
+            }
             if (!item.hideAtEnd) {
               item.win.classList.remove('is-leading-zero');
             }
-            requestAnimationFrame(function () {
-              item.reel.classList.add('is-rolling');
-            });
+            item.reel.classList.add('is-rolling');
           });
         });
 
-        // Smoothly collapse any leading zero columns after digits settle on 0
-        const settleTime = baseDelay + baseDuration + maxLen * 110 + 60;
-        setTimeout(function () {
-          if (gen !== energyAnimGeneration) return;
-          reelItems.forEach(function (item) {
-            if (item.hideAtEnd) {
-              if (item.type === 'comma') {
-                item.el.classList.add('is-leading-zero');
-              } else {
-                item.win.classList.add('is-leading-zero');
+        // When counting down to a shorter number, glide out leading zero columns smoothly mid-roll so there is no delayed snap
+        if (!isCountingUp) {
+          const shrinkDelay = baseDelay + 280;
+          setTimeout(function () {
+            if (gen !== energyAnimGeneration) return;
+            reelItems.forEach(function (item) {
+              if (item.hideAtEnd) {
+                if (item.type === 'comma') {
+                  item.el.classList.add('is-leading-zero');
+                } else {
+                  item.win.classList.add('is-leading-zero');
+                }
               }
-            }
-          });
-        }, settleTime);
+            });
+          }, shrinkDelay);
+        }
       }
 
       tabs.forEach(function (tab) {
