@@ -1,303 +1,405 @@
 <!DOCTYPE html>
-<html lang="fr">
+<!-- ABDESSAMAD — Solar Energy, Morocco · Hero section · Save as index.html
+     Button destinations: residential.html · commercial.html · order.html (pages to be built next) -->
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solar</title>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@700&display=swap" rel="stylesheet">
-    <style>
-        :root { --deep-teal:#06282C; --teal:#0E4A50; --green:#0B6B5A; --mint:#3DDC97; --light:#EEF6F3; --font-head:'Unbounded',sans-serif; --font-body:'Manrope',sans-serif; }
-        * { margin:0; padding:0; box-sizing:border-box; }
-        body { font-family:var(--font-body); background:var(--deep-teal); color:white; }
-        a { text-decoration:none; color:white; } ul { list-style:none; }
-        
-        /* --- HERO SECTION --- */
-        header { position:absolute; top:0; left:0; width:100%; padding:2rem 5%; display:flex; justify-content:space-between; align-items:center; z-index:10; }
-        .logo { font-family:var(--font-head); font-size:1.5rem; font-weight:700; } .logo span { color:var(--mint); }
-        nav ul { display:flex; gap:2rem; } nav a { font-weight:500; font-size:0.95rem; }
-        .lang-btn { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); padding:8px 16px; border-radius:30px; font-weight:600; cursor:pointer; }
-        .hero { height:100vh; width:100%; background:url('hero-bg.jpg') center/cover no-repeat; position:relative; display:flex; align-items:flex-end; justify-content:space-between; padding: 0 5% 6rem 5%; }
-        .hero::before { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.45); z-index:1; }
-        .hero-text { position:relative; z-index:2; max-width: 70%; }
-        h1 { font-family:var(--font-head); font-size:4rem; line-height:1.1; margin-bottom:1.5rem; font-weight:700; } 
-        h1 span { color:var(--mint); }
-        .hero p { font-size:1.25rem; line-height:1.6; margin-bottom:0.5rem; color:#e5e7eb; max-width: 500px;}
-        .sub-text { color:var(--mint); font-weight:700; font-size:1.25rem; display:block; margin-bottom: 2rem;}
-        .btn { position:relative; z-index:2; background:var(--mint); color:black; padding:18px 36px; border-radius:50px; font-weight:700; font-size:1.1rem; border:none; cursor:pointer; margin-bottom: 1rem; }
-        @media (max-width:768px) { nav { display:none; } .hero { flex-direction:column; align-items:flex-start; justify-content: flex-end; padding-bottom:4rem; } .hero-text { max-width: 100%; margin-bottom: 2rem; } h1 { font-size:2.2rem; } }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABDESSAMAD — Solar Energy in Morocco</title>
+<meta name="description" content="ABDESSAMAD installs solar power for homes, businesses and farms across Morocco. Rooftop solar, commercial plants and solar water pumping.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101815'/%3E%3Cpath d='M35 10 17 36h12l-3 18 21-28H34l1-16z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#f3f2ee;
+  --ink:#101815;
+  --accent:#4c5df5;        /* periwinkle arrow / focus */
+  --accent-soft:#8fa0ff;
+  --glass:rgba(255,255,255,.14);
+  --radius:28px;
+  --pad:clamp(20px,3.4vw,48px);
+  --font:'Inter Tight',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scrollbar-width:thin;scrollbar-color:#22302a #eceae4}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#eceae4}
+::-webkit-scrollbar-thumb{background:#22302a;border-radius:99px;border:2px solid #eceae4}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+::selection{background:var(--accent);color:#fff}
+body{
+  background:var(--bg);
+  font-family:var(--font);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body.locked{overflow:hidden}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 
-        /* --- FEATURES SECTION --- */
-        .features { width: 100%; min-height: 100vh; background-color: var(--light); color: var(--deep-teal); padding: 4rem 2%; display: flex; flex-direction: column; justify-content: center; }
-        .features-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; gap: 2rem; }
-        .feature-tag { border: 1px solid #d1d5db; padding: 8px 16px; border-radius: 30px; font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
-        .feature-tag::before { content:''; width:6px; height:6px; background:var(--deep-teal); border-radius:50%; }
-        .features-title h2 { font-family: var(--font-head); font-size: 2.5rem; line-height: 1.2; margin-bottom: 0.5rem; }
-        .features-title span { color: #9ca3af; }
-        .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; width: 100%; }
-        .card { background: white; border-radius: 20px; padding: 2rem; min-height: 550px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative; }
-        .card-icon { width: 40px; height: 40px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-left: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-        .card h3 { font-family: var(--font-head); font-size: 1.5rem; margin-bottom: 1rem; line-height: 1.3; }
-        .card p { color: #6b7280; font-size: 0.95rem; line-height: 1.5; }
-        .card-stat { font-family: var(--font-head); font-size: 3.5rem; font-weight: 700; line-height: 1; margin-top: 2rem; }
-        .card-stat span { font-size: 1rem; font-family: var(--font-body); font-weight: 600; color: var(--deep-teal); display: block; margin-top: 0.5rem; }
-        .card-image { background: url('https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center/cover; color: white; }
-        .card-image p { color: rgba(255,255,255,0.9); }
-        .pill-badge { background: white; color: var(--deep-teal); padding: 8px 16px; border-radius: 30px; font-size: 0.85rem; font-weight: 700; align-self: flex-start; margin-top: auto; }
-        .card-dark { background: var(--deep-teal); color: white; }
-        .card-dark h3 { font-size: 4rem; margin-bottom: 0.5rem; }
-        .card-dark p { color: rgba(255,255,255,0.8); }
-        .bar-chart { display: flex; align-items: flex-end; gap: 12px; height: 180px; margin-top: auto; width: 100%; }
-        .bar { flex: 1; border-radius: 10px 10px 0 0; }
-        .bar-1 { height: 50%; background: var(--mint); }
-        .bar-2 { height: 100%; background: var(--teal); }
-        .bar-3 { height: 70%; background: var(--mint); }
-        .bar-4 { height: 140%; background: var(--teal); }
-        .bar-5 { height: 40%; background: var(--mint); }
-        .bar-6 { height: 100%; background: var(--teal); }
-        @media (max-width: 768px) {
-            .features { min-height: auto; padding: 4rem 5%; }
-            .cards-grid { grid-template-columns: 1fr; }
-            .features-title h2 { font-size: 2rem; }
-            .card { min-height: 400px; }
-            .bar-chart { height: 140px; gap: 8px; }
-        }
+/* ============ PAGE / CARD ============ */
+.page{padding:18px}
+.hero{
+  position:relative;
+  height:calc(100svh - 36px);
+  min-height:620px;
+  border-radius:var(--radius);
+  overflow:hidden;
+  isolation:isolate;
+  background:#1d3a4a;
+}
 
-        /* --- SOLUTIONS SECTION --- */
-        .solutions { width:100%; background: var(--light); color: var(--deep-teal); padding: 6rem 5%; }
-        .solutions-tag { font-family: var(--font-body); font-size:0.9rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color: var(--green); margin-bottom:1rem; display:block; }
-        .solutions h2 { font-family: var(--font-head); font-size:2.2rem; line-height:1.2; margin-bottom:3rem; max-width:950px; }
-        .solutions-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:1.5rem; }
-        .sol-card { position:relative; border-radius:20px; overflow:hidden; min-height:460px; display:flex; flex-direction:column; justify-content: flex-start; padding:2rem; }
-        .sol-card.house { background:url('1residentiel-hero.jpg') center/cover no-repeat; }
-        .sol-card.commercial { background:url('1industriel.jpg') center/cover no-repeat; }
-        .sol-label { color:white; font-family:var(--font-body); font-size:1.6rem; font-weight:600; margin-bottom: 12rem; }
-        .sol-btn { align-self:flex-start; background:white; color:var(--deep-teal); padding:12px 22px; border-radius:30px; font-weight:700; font-size:0.95rem; display:inline-flex; align-items:center; gap:8px; border:none; cursor:pointer; margin-top: auto; }
-        .sol-btn span { font-size:1.1rem; }
-        @media (max-width:768px) { .solutions-grid { grid-template-columns:1fr; } .solutions h2 { font-size:1.6rem; } .sol-label { margin-bottom: 8rem; } }
+/* ============ MEDIA ============ */
+.hero-media{position:absolute;inset:0;z-index:0}
+.media-fallback{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(60% 50% at 82% 12%, rgba(255,214,140,.38), rgba(255,214,140,0) 70%),
+    linear-gradient(158deg,#2c5038 0%,#1e3d4d 46%,#33586e 72%,#5d8199 100%);
+}
+.photo-wrap{
+  position:absolute;inset:-24px;
+  transform:scale(1.07);
+  will-change:transform;
+}
+.photo-wrap img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  opacity:0;transition:opacity 1.4s ease;
+  animation:drift 32s ease-in-out infinite alternate;
+}
+.photo-wrap img.loaded{opacity:1}
+.scrim{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(8,12,10,.34) 0%,rgba(8,12,10,0) 22%,rgba(8,12,10,0) 44%,rgba(8,12,10,.62) 100%),
+    linear-gradient(100deg,rgba(8,12,10,.30) 0%,rgba(8,12,10,0) 55%);
+}
+.grain{
+  position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 
-        /* --- FAQ SECTION --- */
-        .faq { width:100%; background: var(--light); color: var(--deep-teal); padding: 6rem 5%; }
-        .faq-wrap { max-width:1200px; margin:0 auto; display:flex; gap:4rem; }
-        .faq-left { flex:0 0 35%; }
-        .faq-left h2 { font-family: var(--font-head); font-size:3rem; line-height:1.1; margin-bottom:1.5rem; }
-        .faq-left p { font-size:1rem; line-height:1.6; color:#6b7280; margin-bottom:2rem; max-width:320px; }
-        .faq-cta { background: var(--deep-teal); color:white; padding:16px 28px; border-radius:50px; font-weight:700; font-size:1rem; border:none; cursor:pointer; display:inline-block; }
-        .faq-right { flex:1; border-top:1px solid #d1d5db; }
-        .faq-item { border-bottom:1px solid #d1d5db; }
-        .faq-item summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:1.5rem 0; }
-        .faq-item summary::-webkit-details-marker { display:none; }
-        .faq-item summary h3 { font-family: var(--font-body); font-size:1.15rem; font-weight:700; color: var(--deep-teal); }
-        .faq-icon { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.2rem; font-weight:600; flex-shrink:0; }
-        .faq-icon.close { background: #d4ede3; color: var(--deep-teal); }
-        .faq-icon.open { background: var(--deep-teal); color:white; }
-        .faq-desc { padding:0 0 1.5rem 0; color:#6b7280; font-size:0.95rem; line-height:1.6; max-width:600px; }
-        @media (max-width:768px) { .faq-wrap { flex-direction:column; gap:2rem; } .faq-left { flex:auto; } .faq-left h2 { font-size:2.2rem; } }
+/* ============ NAV ============ */
+.nav{
+  position:absolute;top:0;left:0;right:0;z-index:7;
+  display:flex;align-items:center;gap:28px;
+  padding:22px var(--pad);
+  color:#fff;
+  animation:fadeDown .8s .15s cubic-bezier(.2,.7,.2,1) both;
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  color:#fff;text-decoration:none;
+  font-size:19px;font-weight:600;letter-spacing:.01em;
+}
+.brand svg{width:20px;height:20px;flex-shrink:0}
+.links{display:flex;gap:36px;margin-left:clamp(8px,4vw,64px)}
+.links a{
+  color:rgba(255,255,255,.92);text-decoration:none;
+  font-size:15px;font-weight:400;
+  padding:6px 2px;position:relative;
+}
+.links a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;
+  background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .3s ease;
+}
+.links a:hover::after{transform:scaleX(1)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:18px}
+.clock{
+  font-size:12.5px;letter-spacing:.08em;white-space:nowrap;
+  color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums;
+}
+.burger{
+  width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,255,255,.95);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  transition:transform .3s ease,background .3s ease;
+  position:relative;z-index:9;flex-shrink:0;
+}
+.burger:hover{transform:scale(1.07);background:#fff}
+.burger span{
+  display:block;width:18px;height:2px;border-radius:2px;background:#101815;
+  transition:transform .35s ease,opacity .25s ease;
+}
+.burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0;transform:scaleX(.2)}
+.burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 
-        /* --- CTA SECTION (UPDATED WITH TWO BUTTONS) --- */
-        .cta { width:100%; padding:4rem 2%; background: var(--light); }
-        .cta-box {
-            max-width: 1800px;
-            margin: 0 auto;
-            border-radius: 30px;
-            overflow: hidden;
-            position: relative;
-            min-height: 600px;
-            background: url('cta-bg.jpg') center center/cover no-repeat;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        .cta-box::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to bottom, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0.1) 100%);
-            z-index: 1;
-        }
-        .cta-content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            padding: 2rem;
-            max-width: 800px;
-        }
-        .cta-content h2 {
-            font-family: var(--font-head);
-            font-size: 3.5rem;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            color: var(--deep-teal);
-        }
-        .cta-content p {
-            font-size: 1.2rem;
-            line-height: 1.6;
-            color: var(--deep-teal);
-            margin-bottom: 2.5rem;
-        }
-        .cta-buttons {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .cta-btn-primary {
-            background: var(--deep-teal);
-            color: white;
-            padding: 18px 36px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            border: none;
-            cursor: pointer;
-        }
-        .cta-btn-secondary {
-            background: white;
-            color: var(--deep-teal);
-            padding: 18px 36px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            border: none;
-            cursor: pointer;
-        }
-        @media (max-width:768px) {
-            .cta-content h2 { font-size: 2.2rem; }
-            .cta-content p { font-size: 1rem; }
-        }
+/* ============ MENU OVERLAY ============ */
+.menu{
+  position:absolute;inset:0;z-index:6;
+  background:rgba(9,14,12,.80);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  display:flex;align-items:center;
+  padding:70px var(--pad) 30px;
+  opacity:0;visibility:hidden;
+  transition:opacity .45s ease,visibility .45s ease;
+}
+.menu.open{opacity:1;visibility:visible}
+.menu-inner{width:100%;max-width:780px;color:#fff}
+.menu-kicker{
+  font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(255,255,255,.55);margin-bottom:16px;
+}
+.menu-link{
+  display:flex;align-items:center;gap:22px;width:100%;
+  border-top:1px solid rgba(255,255,255,.14);
+  padding:20px 4px;color:#fff;text-decoration:none;
+  transition:padding .3s ease;
+}
+.menu-link:last-of-type{border-bottom:1px solid rgba(255,255,255,.14)}
+.menu-link:hover{padding-left:16px}
+.menu-link .idx{font-size:12px;letter-spacing:.12em;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
+.menu-link .txt{
+  display:flex;flex-direction:column;
+  font-size:clamp(26px,4vw,40px);font-weight:500;letter-spacing:-.02em;line-height:1.1;
+}
+.menu-link .txt small{font-size:13px;font-weight:400;letter-spacing:0;color:rgba(255,255,255,.6);margin-top:5px}
+.menu-link svg{
+  width:26px;height:26px;margin-left:auto;flex-shrink:0;
+  color:rgba(255,255,255,.5);transition:transform .3s ease,color .3s ease;
+}
+.menu-link:hover svg{transform:translateX(6px);color:var(--accent-soft)}
+.menu.open .menu-link{animation:riseIn .55s cubic-bezier(.2,.7,.2,1) both}
+.menu.open .menu-link:nth-of-type(1){animation-delay:.08s}
+.menu.open .menu-link:nth-of-type(2){animation-delay:.16s}
+.menu-foot{
+  display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:26px;
+  font-size:13px;color:rgba(255,255,255,.65);
+}
+.menu-foot a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.menu-foot .clock{font-size:12px}
 
-        /* --- FOOTER --- */
-        footer { background:#000; color:white; padding:3rem 5%; text-align:center; font-size:0.9rem; }
-        footer p { opacity:0.7; }
-    </style>
+/* ============ HERO CONTENT ============ */
+.hero-content{
+  position:absolute;left:0;right:0;bottom:0;z-index:4;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:28px;
+  padding:0 var(--pad) var(--pad);
+}
+.hero-copy{max-width:1100px;min-width:0}
+.chip{
+  display:inline-block;
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  border-radius:14px;padding:14px 18px;
+  color:#fff;font-size:14.5px;line-height:1.45;
+  max-width:540px;margin-bottom:26px;
+  animation:riseIn .8s .45s cubic-bezier(.2,.7,.2,1) both;
+}
+h1{
+  color:#fff;font-weight:500;
+  font-size:clamp(42px,5.5vw,84px);
+  line-height:1.04;letter-spacing:-.025em;
+  max-width:1100px;
+}
+h1 .line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+h1 .line>span{display:block;animation:lineUp .95s cubic-bezier(.2,.7,.2,1) both}
+h1 .line:nth-child(1)>span{animation-delay:.55s}
+h1 .line:nth-child(2)>span{animation-delay:.68s}
+.cta{
+  display:inline-flex;align-items:center;gap:10px;flex-shrink:0;
+  background:#fff;color:#101815;border:0;border-radius:999px;
+  padding:15px 24px;font-size:15px;font-weight:500;cursor:pointer;
+  text-decoration:none;white-space:nowrap;
+  box-shadow:0 12px 32px rgba(0,0,0,.28);
+  transition:transform .3s ease,box-shadow .3s ease;
+  animation:riseIn .8s .85s cubic-bezier(.2,.7,.2,1) both;
+}
+.cta:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.32)}
+.cta:active{transform:translateY(-1px) scale(.98)}
+.cta svg{width:18px;height:18px;color:var(--accent);transition:transform .3s ease}
+.cta:hover svg{transform:translateX(4px)}
+
+/* ============ ANIMATION ============ */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes lineUp{from{transform:translateY(112%)}to{transform:none}}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.05)}}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1199px){
+  .hero-content{flex-direction:column;align-items:flex-start;gap:22px}
+  .chip{margin-bottom:20px}
+}
+@media (max-width:980px){
+  .links{display:none}
+}
+@media (max-width:680px){
+  .page{padding:12px}
+  .hero{height:calc(100svh - 24px);min-height:560px;border-radius:20px}
+  .clock{display:none}
+  .menu .clock{display:inline}
+  .nav{padding-top:16px}
+  .chip{font-size:13.5px;padding:12px 14px;border-radius:12px}
+  h1{font-size:clamp(38px,11vw,56px)}
+  .menu-link{padding:16px 4px;gap:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  h1 .line>span{transform:none}
+}
+</style>
 </head>
 <body>
-    <!-- HERO SECTION -->
-    <header>
-        <div class="logo">SOLAR<span>.</span></div>
-        <nav><ul>
-            <li><a href="#">Accueil</a></li><li><a href="#">Solutions</a></li><li><a href="#">Projets</a></li>
-            <li><a href="#">Simulateur</a></li><li><a href="#">FAQ</a></li><li><a href="#">Contact</a></li>
-        </ul></nav>
-        <div class="lang-btn">FR ▾</div>
+
+<main class="page">
+  <section class="hero" id="top" aria-label="ABDESSAMAD solar energy hero">
+
+    <!-- Media -->
+    <div class="hero-media" aria-hidden="true">
+      <div class="media-fallback"></div>
+      <div class="photo-wrap" id="photoWrap">
+        <img id="heroPhoto"
+             src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2400&q=80"
+             alt="" fetchpriority="high" decoding="async">
+      </div>
+      <div class="scrim"></div>
+      <div class="grain"></div>
+    </div>
+
+    <!-- Nav -->
+    <header class="nav">
+      <a class="brand" href="#top" aria-label="ABDESSAMAD home">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M11.3 1.05A1 1 0 0 1 12 2v5h4a1 1 0 0 1 .82 1.57l-7 10A1 1 0 0 1 8 18v-5H4a1 1 0 0 1-.82-1.57l7-10a1 1 0 0 1 1.12-.38z"/>
+        </svg>
+        <span>ABDESSAMAD</span>
+      </a>
+      <nav class="links" aria-label="Segments">
+        <a href="residential.html">Residential</a>
+        <a href="commercial.html">Commercial</a>
+      </nav>
+      <div class="nav-right">
+        <span class="clock" data-clock>—:— / CASABLANCA</span>
+        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </header>
-    
-    <section class="hero">
-        <div class="hero-text">
-            <p>Économisez sur vos factures d'électricité avec nos systèmes d'énergie renouvelable premium. Garantie 25 ans incluse.</p>
-            <span class="sub-text">Devis 100% gratuit – Installation en 7 jours – Garantie 25 ans</span>
-            <h1>Réduisez votre<br>facture d'électricité de <span>75%</span></h1>
-        </div>
-        <button class="btn">Devis 100% gratuit</button>
-    </section>
 
-    <!-- FEATURES SECTION -->
-    <section class="features">
-        <div class="features-header">
-            <div class="feature-tag">Fonctionnalités</div>
-            <div class="features-title">
-                <h2>Fonctionnalités intelligentes,<br><span>systèmes conçus par la technologie</span></h2>
-            </div>
+    <!-- Menu overlay -->
+    <div class="menu" id="menu" aria-hidden="true">
+      <div class="menu-inner">
+        <p class="menu-kicker">What we power</p>
+        <a class="menu-link" href="residential.html">
+          <span class="idx">01</span>
+          <span class="txt">Residential<small>Rooftop systems for villas &amp; homes</small></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="menu-link" href="commercial.html">
+          <span class="idx">02</span>
+          <span class="txt">Commercial<small>Factories, hotels &amp; offices</small></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <div class="menu-foot">
+          <a href="mailto:contact@abdessamad.ma">contact@abdessamad.ma</a>
+          <span>Casablanca · Morocco</span>
+          <span class="clock" data-clock>—:—</span>
         </div>
-        <div class="cards-grid">
-            <div class="card">
-                <div>
-                    <div class="card-icon">⚡</div>
-                    <h3>Technologie de panneaux longue durée</h3>
-                    <p>Conçus avec des matériaux avancés pour résister aux conditions météorologiques extrêmes.</p>
-                </div>
-                <div class="card-stat">25 <span>ans de garantie de performance.</span></div>
-            </div>
-            <div class="card card-image">
-                <div>
-                    <h3>Conception d'installation optimisée</h3>
-                    <p>Un placement stratégique assure une absorption maximale de la lumière du soleil.</p>
-                </div>
-                <div class="pill-badge">Performance de 25 ans</div>
-            </div>
-            <div class="card card-dark">
-                <div>
-                    <h3>75%</h3>
-                    <p>Gestion énergétique améliorée avec suivi en direct.</p>
-                </div>
-                <div class="bar-chart">
-                    <div class="bar bar-1"></div><div class="bar bar-2"></div><div class="bar bar-3"></div>
-                    <div class="bar bar-4"></div><div class="bar bar-5"></div><div class="bar bar-6"></div>
-                </div>
-            </div>
-        </div>
-    </section>
+      </div>
+    </div>
 
-    <!-- SOLUTIONS SECTION -->
-    <section class="solutions">
-        <span class="solutions-tag">Nous travaillons avec</span>
-        <h2>Nous installons des panneaux solaires de haute qualité pour les maisons et les grandes industries</h2>
-        <div class="solutions-grid">
-            <div class="sol-card house">
-                <div class="sol-label">Résidentiel</div>
-                <button class="sol-btn">En savoir plus <span>→</span></button>
-            </div>
-            <div class="sol-card commercial">
-                <div class="sol-label">Installations commerciales</div>
-                <button class="sol-btn">En savoir plus <span>→</span></button>
-            </div>
-        </div>
-    </section>
+    <!-- Bottom content -->
+    <div class="hero-content">
+      <div class="hero-copy">
+        <p class="chip">Say goodbye to traditional electricity bills and hello to a brighter, greener lifestyle — powered by 300 days of Moroccan sun.</p>
+        <h1>
+          <span class="line"><span>Light Up Your Home or Business</span></span>
+          <span class="line"><span>with Solar Energy</span></span>
+        </h1>
+      </div>
+      <a class="cta" href="order.html">
+        Order installation
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
 
-    <!-- FAQ SECTION -->
-    <section class="faq">
-        <div class="faq-wrap">
-            <div class="faq-left">
-                <h2>Questions fréquentes</h2>
-                <p>Vous n'avez pas trouvé votre réponse ? Un ingénieur vous expliquera tout par téléphone, gratuitement.</p>
-                <button class="faq-cta">Poser une question</button>
-            </div>
-            <div class="faq-right">
-                <details class="faq-item" open>
-                    <summary><h3>Combien de temps le système fonctionne-t-il sans soleil ?</h3><span class="faq-icon open">✕</span></summary>
-                    <div class="faq-desc">Cela dépend de la capacité de la batterie et des appareils. Un kit typique pour un appartement tient 8 à 12 heures : lumières, réfrigérateur, routeur et ordinateur portable.</div>
-                </details>
-                <details class="faq-item">
-                    <summary><h3>L'onduleur fait-il du bruit ?</h3><span class="faq-icon close">+</span></summary>
-                    <div class="faq-desc">Non, nos onduleurs sont conçus pour fonctionner en silence. Le niveau sonore est inférieur à celui d'un réfrigérateur standard.</div>
-                </details>
-                <details class="faq-item">
-                    <summary><h3>Est-ce sûr dans un appartement ?</h3><span class="faq-icon close">+</span></summary>
-                    <div class="faq-desc">Absolument. Nos systèmes respectent toutes les normes de sécurité européennes et sont installés par des techniciens certifiés.</div>
-                </details>
-                <details class="faq-item">
-                    <summary><h3>En combien de temps l'installation est-elle rentabilisée ?</h3><span class="faq-icon close">+</span></summary>
-                    <div class="faq-desc">En moyenne entre 5 et 7 ans, selon votre consommation et la taille de l'installation. Ensuite, l'électricité produite est essentiellement gratuite.</div>
-                </details>
-                <details class="faq-item">
-                    <summary><h3>Que faire si quelque chose tombe en panne ?</h3><span class="faq-icon close">+</span></summary>
-                    <div class="faq-desc">Notre garantie de 25 ans couvre tout. Contactez notre support et un technicien interviendra rapidement, sans frais supplémentaires.</div>
-                </details>
-                <details class="faq-item">
-                    <summary><h3>Peut-on commencer petit et agrandir plus tard ?</h3><span class="faq-icon close">+</span></summary>
-                    <div class="faq-desc">Oui, nos systèmes sont modulaires. Vous pouvez ajouter des panneaux et des batteries à tout moment selon l'évolution de vos besoins.</div>
-                </details>
-            </div>
-        </div>
-    </section>
+  </section>
+</main>
 
-    <!-- CTA SECTION -->
-    <section class="cta">
-        <div class="cta-box">
-            <div class="cta-content">
-                <h2>Ready to take action</h2>
-                <p>You are one step away from reducing your electricity bill up to 75%.</p>
-                <div class="cta-buttons">
-                    <button class="cta-btn-primary">Request free devis</button>
-                    <button class="cta-btn-secondary">Simulate your bill</button>
-                </div>
-            </div>
-        </div>
-    </section>
+<script>
+(function(){
+  'use strict';
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    <!-- FOOTER -->
-    <footer>
-        <p>© 2026 SOLAR. Tous droits réservés.</p>
-    </footer>
+  /* ---------- Live Casablanca clock ---------- */
+  var clockEls = $$('[data-clock]');
+  var timeFmt, offFmt;
+  try{
+    timeFmt = new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Casablanca',hour:'numeric',minute:'2-digit',hour12:true});
+    offFmt  = new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Casablanca',timeZoneName:'shortOffset'});
+  }catch(e){ timeFmt = null; }
+  function tick(){
+    var now = new Date(), t, off = 'GMT+1';
+    if(timeFmt){
+      t = timeFmt.format(now);
+      try{
+        var part = offFmt.formatToParts(now).filter(function(p){return p.type==='timeZoneName';})[0];
+        if(part) off = part.value;
+      }catch(e){}
+    }else{
+      t = now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+    }
+    var s = t + ' ' + off + ' / CASABLANCA';
+    clockEls.forEach(function(el){ el.textContent = s; });
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- Hero image: fade-in + graceful fallback chain ---------- */
+  var img = $('#heroPhoto');
+  var sources = [
+    'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2400&q=80',
+    'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=2400&q=80'
+  ];
+  var srcIdx = 0;
+  img.addEventListener('load', function(){ img.classList.add('loaded'); });
+  img.addEventListener('error', function(){
+    if(srcIdx < sources.length - 1){ srcIdx++; img.src = sources[srcIdx]; }
+    else{ img.style.display = 'none'; } /* gradient fallback remains */
+  });
+  if(img.complete && img.naturalWidth > 0) img.classList.add('loaded');
+
+  /* ---------- Gentle pointer parallax on the photo ---------- */
+  var hero = $('.hero'), wrap = $('#photoWrap');
+  if(window.matchMedia('(pointer: fine)').matches && !reduced){
+    var tx=0, ty=0, cx=0, cy=0;
+    hero.addEventListener('mousemove', function(e){
+      var r = hero.getBoundingClientRect();
+      tx = ((e.clientX - r.left)/r.width - .5) * 12;
+      ty = ((e.clientY - r.top)/r.height - .5) * 9;
+    });
+    hero.addEventListener('mouseleave', function(){ tx = 0; ty = 0; });
+    (function loop(){
+      cx += (tx - cx) * .06;
+      cy += (ty - cy) * .06;
+      wrap.style.transform = 'translate(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px) scale(1.07)';
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------- Menu overlay ---------- */
+  var burger = $('#burger'), menu = $('#menu'), menuOpen = false;
+  function setMenu(open){
+    menuOpen = open;
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.classList.toggle('open', open);
+    menu.setAttribute('aria-hidden', String(!open));
+    document.body.classList.toggle('locked', open);
+  }
+  burger.addEventListener('click', function(){ setMenu(!menuOpen); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && menuOpen) setMenu(false);
+  });
+})();
+</script>
 </body>
 </html>
