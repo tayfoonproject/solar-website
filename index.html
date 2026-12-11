@@ -1,26 +1,29 @@
-```html
 <!DOCTYPE html>
-<!-- ABDESSAMAD — Solar Energy, Morocco · Hero section · Save as index.html
-     Button destinations: residential.html · commercial.html · order.html (pages to be built next)
-     Laptop fix (≥1280px, e.g. 1280×800 / 1366×768 / 1440×900): title slightly smaller + wider
-     column so "Light Up Your Home or Business" stays on ONE line. Preview/tablet layout unchanged. -->
+<!-- ABDESSAMAD — Solar Energy, Morocco · index.html 
+     Merged: Hero + About/Stats + Services -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ABDESSAMAD — Solar Energy in Morocco</title>
-<meta name="description" content="ABDESSAMAD installs solar power for homes, businesses and farms across Morocco. Rooftop solar, commercial plants and solar water pumping.">
+<meta name="description" content="ABDESSAMAD installs solar power for homes, businesses and farms across Morocco. 14 years of work, 380 clients, 50 specialists in clean energy.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101815'/%3E%3Cpath d='M35 10 17 36h12l-3 18 21-28H34l1-16z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ============ TOKENS ============ */
+/* ============ TOKENS (shared) ============ */
 :root{
   --bg:#f3f2ee;
   --ink:#101815;
-  --accent:#4c5df5;        /* periwinkle arrow / focus */
+  --ink-2:#14181d;
+  --muted:#9aa1a9;
+  --accent:#4c5df5;        /* hero periwinkle: arrows, focus */
   --accent-soft:#8fa0ff;
+  --blue:#3f83f8;          /* about azure: kicker, numbers, button */
+  --blue-deep:#1f66e0;
+  --blue-line:#a9c7fa;
+  --amber:#f5b544;         /* faint sun wash */
   --glass:rgba(255,255,255,.14);
   --radius:28px;
   --pad:clamp(20px,3.4vw,48px);
@@ -39,12 +42,30 @@ body{
   color:var(--ink);
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
+  overflow-x:hidden;
 }
 body.locked{overflow:hidden}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 
-/* ============ PAGE / CARD ============ */
-.page{padding:18px}
+/* ============ AMBIENT PAGE BACKGROUND ============ */
+.ambient{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(46% 38% at 88% 6%, rgba(245,181,68,.14), rgba(245,181,68,0) 70%),
+    radial-gradient(52% 44% at 4% 96%, rgba(63,131,248,.10), rgba(63,131,248,0) 72%);
+  animation:wash 26s ease-in-out infinite alternate;
+}
+.texture{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes wash{
+  from{transform:translate3d(0,0,0) scale(1)}
+  to{transform:translate3d(-2%,1.5%,0) scale(1.06)}
+}
+
+/* ============ PAGE / HERO CARD ============ */
+.page{padding:18px;position:relative;z-index:2}
 .hero{
   position:relative;
   height:calc(100svh - 36px);
@@ -55,7 +76,7 @@ body.locked{overflow:hidden}
   background:#1d3a4a;
 }
 
-/* ============ MEDIA ============ */
+/* ---- hero media ---- */
 .hero-media{position:absolute;inset:0;z-index:0}
 .media-fallback{
   position:absolute;inset:0;
@@ -85,7 +106,7 @@ body.locked{overflow:hidden}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ============ NAV ============ */
+/* ---- hero nav ---- */
 .nav{
   position:absolute;top:0;left:0;right:0;z-index:7;
   display:flex;align-items:center;gap:28px;
@@ -131,7 +152,7 @@ body.locked{overflow:hidden}
 .burger.open span:nth-child(2){opacity:0;transform:scaleX(.2)}
 .burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 
-/* ============ MENU OVERLAY ============ */
+/* ---- hero menu overlay ---- */
 .menu{
   position:absolute;inset:0;z-index:6;
   background:rgba(9,14,12,.80);
@@ -176,7 +197,7 @@ body.locked{overflow:hidden}
 .menu-foot a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .menu-foot .clock{font-size:12px}
 
-/* ============ HERO CONTENT ============ */
+/* ---- hero bottom content ---- */
 .hero-content{
   position:absolute;left:0;right:0;bottom:0;z-index:4;
   display:flex;align-items:flex-end;justify-content:space-between;gap:28px;
@@ -217,25 +238,196 @@ h1 .line:nth-child(2)>span{animation-delay:.68s}
 .cta svg{width:18px;height:18px;color:var(--accent);transition:transform .3s ease}
 .cta:hover svg{transform:translateX(4px)}
 
-/* ============ ANIMATION ============ */
+/* ============ SECTION 02: ABOUT / STATS ============ */
+.about{position:relative}
+.wrap{
+  max-width:1440px;margin:0 auto;
+  padding:clamp(64px,8.8vw,120px) clamp(20px,4.5vw,64px);
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--blue);font-size:13px;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;
+}
+.kicker::before{
+  content:"";width:22px;height:1.5px;background:var(--blue);
+  transform-origin:left;
+}
+h2{
+  margin-top:18px;
+  max-width:1060px;
+  font-size:clamp(28px,2.8vw,40px);
+  font-weight:500;line-height:1.16;letter-spacing:-.02em;
+  color:var(--ink-2);
+}
+h2 .line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+h2 .line>span{display:block}
+.stats{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:40px;flex-wrap:wrap;
+  margin-top:clamp(48px,5.5vw,84px);
+}
+.stat{
+  display:flex;align-items:baseline;gap:18px;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1);
+}
+.stat:hover{transform:translateY(-5px)}
+.stat .num{
+  font-size:clamp(88px,12vw,172px);
+  font-weight:500;line-height:1;letter-spacing:-.025em;
+  color:var(--blue);
+  font-variant-numeric:tabular-nums;
+  transition:color .35s ease;
+}
+.stat:hover .num{color:var(--blue-deep)}
+.stat .lbl{
+  font-size:15px;color:var(--muted);white-space:nowrap;
+  transition:color .35s ease;
+}
+.stat:hover .lbl{color:#5d656e}
+.more{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-top:clamp(44px,4.8vw,68px);
+  padding:16px 26px;
+  border:1px solid var(--blue-line);border-radius:12px;
+  background:transparent;color:var(--blue);
+  font-size:15px;font-weight:500;text-decoration:none;
+  transition:background .3s ease,color .3s ease,border-color .3s ease,transform .3s ease,box-shadow .3s ease;
+}
+.more svg{width:17px;height:17px;transition:transform .3s ease}
+.more:hover{
+  background:var(--blue);border-color:var(--blue);color:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 14px 30px rgba(63,131,248,.28);
+}
+.more:hover svg{transform:translateX(4px)}
+.more:active{transform:translateY(0) scale(.98)}
+
+/* ============ SECTION 03: SERVICES ============ */
+.services {
+  background: var(--bg);
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: clamp(48px, 5vw, 72px);
+}
+.card {
+  position: relative;
+  display: block;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 1.35 / 1;
+  text-decoration: none;
+  isolation: isolate;
+}
+.card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(.2,.7,.2,1);
+}
+.card:hover img {
+  transform: scale(1.04);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.15) 100%);
+  z-index: 1;
+  transition: opacity 0.4s ease;
+}
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: clamp(24px, 3vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card h3 {
+  color: #fff;
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+.card-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: var(--ink);
+  padding: 14px 22px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-btn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--blue);
+  transition: transform 0.3s ease;
+}
+.card:hover .card-btn {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+}
+.card:hover .card-btn svg {
+  transform: translateX(4px);
+}
+
+/* ---- about & services entrance (JS-gated) ---- */
+.js .reveal{opacity:0}
+.js .in-view .reveal{animation:riseIn .8s cubic-bezier(.2,.7,.2,1) both}
+.js .in-view .kicker.reveal{animation-delay:.05s}
+.js .in-view .kicker.reveal::before{animation:grow .7s .35s cubic-bezier(.2,.7,.2,1) both}
+.js .in-view h2 .line>span{animation:lineUp .9s cubic-bezier(.2,.7,.2,1) both}
+.js .in-view h2 .line:nth-child(1)>span{animation-delay:.18s}
+.js .in-view h2 .line:nth-child(2)>span{animation-delay:.30s}
+.js .in-view .stats.reveal{animation-delay:.42s}
+.js .in-view .more.reveal{animation-delay:.58s}
+.js .in-view .cards-grid.reveal{animation-delay:.42s}
+
+/* ============ KEYFRAMES ============ */
 @keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 @keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes lineUp{from{transform:translateY(112%)}to{transform:none}}
+@keyframes lineUp{from{opacity:0;transform:translateY(112%)}to{opacity:1;transform:none}}
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.05)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 /* ============ RESPONSIVE ============ */
-/* Standard laptops (1280×800, 1366×768, 1440×900, 1536×864):
-   slightly smaller title + full-width column headroom = line 1 on one line. */
 @media (min-width:1280px){
   h1{font-size:clamp(64px,5vw,74px)}
 }
-/* Below laptop width: CTA stacks under the copy so the title keeps full width. */
 @media (max-width:1279px){
   .hero-content{flex-direction:column;align-items:flex-start;gap:22px}
   .chip{margin-bottom:20px}
 }
 @media (max-width:980px){
   .links{display:none}
+}
+@media (max-width:760px){
+  .stats{flex-direction:column;align-items:flex-start;gap:26px}
+  .stat .num{font-size:clamp(72px,20vw,120px)}
+  .stat{gap:14px}
+  h2{font-size:clamp(26px,6.4vw,34px)}
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .card {
+    aspect-ratio: 1.5 / 1;
+  }
 }
 @media (max-width:680px){
   .page{padding:12px}
@@ -250,15 +442,21 @@ h1 .line:nth-child(2)>span{animation-delay:.68s}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   h1 .line>span{transform:none}
+  .js .reveal{opacity:1}
+  .js .in-view h2 .line>span{transform:none;opacity:1}
 }
 </style>
 </head>
 <body>
 
-<main class="page">
+<div class="ambient" aria-hidden="true"></div>
+<div class="texture" aria-hidden="true"></div>
+
+<div class="page">
+
+  <!-- ============ SECTION 01: HERO ============ -->
   <section class="hero" id="top" aria-label="ABDESSAMAD solar energy hero">
 
-    <!-- Media -->
     <div class="hero-media" aria-hidden="true">
       <div class="media-fallback"></div>
       <div class="photo-wrap" id="photoWrap">
@@ -270,7 +468,6 @@ h1 .line:nth-child(2)>span{animation-delay:.68s}
       <div class="grain"></div>
     </div>
 
-    <!-- Nav -->
     <header class="nav">
       <a class="brand" href="#top" aria-label="ABDESSAMAD home">
         <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -290,7 +487,6 @@ h1 .line:nth-child(2)>span{animation-delay:.68s}
       </div>
     </header>
 
-    <!-- Menu overlay -->
     <div class="menu" id="menu" aria-hidden="true">
       <div class="menu-inner">
         <p class="menu-kicker">What we power</p>
@@ -312,7 +508,6 @@ h1 .line:nth-child(2)>span{animation-delay:.68s}
       </div>
     </div>
 
-    <!-- Bottom content -->
     <div class="hero-content">
       <div class="hero-copy">
         <p class="chip">Say goodbye to traditional electricity bills and hello to a brighter, greener lifestyle — powered by 300 days of Moroccan sun.</p>
@@ -328,11 +523,92 @@ h1 .line:nth-child(2)>span{animation-delay:.68s}
     </div>
 
   </section>
-</main>
+
+  <!-- ============ SECTION 02: ABOUT / STATS ============ -->
+  <section class="about" id="about" aria-label="About ABDESSAMAD">
+    <div class="wrap">
+
+      <p class="kicker reveal">About ABDESSAMAD · Morocco</p>
+
+      <h2>
+        <span class="line"><span>Our company dedicated to harnessing the power of the sun</span></span>
+        <span class="line"><span>to provide sustainable and eco-friendly energy solutions</span></span>
+      </h2>
+
+      <div class="stats reveal" id="stats">
+        <div class="stat">
+          <span class="num" data-target="14">14</span>
+          <span class="lbl">years of work</span>
+        </div>
+        <div class="stat">
+          <span class="num" data-target="380">380</span>
+          <span class="lbl">clients</span>
+        </div>
+        <div class="stat">
+          <span class="num" data-target="50">50</span>
+          <span class="lbl">workers</span>
+        </div>
+      </div>
+
+      <a class="more reveal" href="about.html">
+        More About Us
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ============ SECTION 03: SERVICES ============ -->
+  <section class="services" id="services" aria-label="Our services">
+    <div class="wrap">
+      
+      <p class="kicker reveal">We work with</p>
+
+      <h2 class="reveal">
+        <span class="line"><span>We install high-quality solar panels</span></span>
+        <span class="line"><span>both in homes and in large-scale industries</span></span>
+      </h2>
+
+      <div class="cards-grid reveal">
+        
+        <!-- Card 1: Residential -->
+        <a href="residential.html" class="card">
+          <img src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=1600&q=80" 
+               alt="Solar panels installed on a residential house roof" 
+               loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <h3>Residential</h3>
+            <span class="card-btn">
+              Learn More 
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Card 2: Commercial -->
+        <a href="commercial.html" class="card">
+          <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1600&q=80" 
+               alt="Large scale commercial solar farm under blue sky" 
+               loading="lazy" decoding="async">
+          <div class="card-overlay">
+            <h3>Commercial</h3>
+            <span class="card-btn">
+              Learn More 
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+</div>
 
 <script>
 (function(){
   'use strict';
+  document.documentElement.classList.add('js');
   var $ = function(s){ return document.querySelector(s); };
   var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -375,7 +651,7 @@ h1 .line:nth-child(2)>span{animation-delay:.68s}
   });
   if(img.complete && img.naturalWidth > 0) img.classList.add('loaded');
 
-  /* ---------- Gentle pointer parallax on the photo ---------- */
+  /* ---------- Gentle pointer parallax on the hero photo ---------- */
   var hero = $('.hero'), wrap = $('#photoWrap');
   if(window.matchMedia('(pointer: fine)').matches && !reduced){
     var tx=0, ty=0, cx=0, cy=0;
@@ -393,7 +669,7 @@ h1 .line:nth-child(2)>span{animation-delay:.68s}
     })();
   }
 
-  /* ---------- Menu overlay ---------- */
+  /* ---------- Hero menu overlay ---------- */
   var burger = $('#burger'), menu = $('#menu'), menuOpen = false;
   function setMenu(open){
     menuOpen = open;
@@ -408,8 +684,52 @@ h1 .line:nth-child(2)>span{animation-delay:.68s}
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && menuOpen) setMenu(false);
   });
+
+  /* ---------- Global Reveal Animations & Count-up on scroll ---------- */
+  var sections = $$('.services, .about'); 
+  var counted = false;
+  var nums = $$('#stats .num');
+  
+  function countUp(el, delay){
+    var target = parseInt(el.getAttribute('data-target'), 10);
+    if(reduced){ el.textContent = target; return; }
+    var duration = 1800, start = null;
+    el.textContent = '0';
+    function frame(ts){
+      if(start === null) start = ts;
+      var t = Math.min(1, (ts - start) / duration);
+      var eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+      el.textContent = Math.round(target * eased);
+      if(t < 1) requestAnimationFrame(frame);
+      else el.textContent = target;
+    }
+    setTimeout(function(){ requestAnimationFrame(frame); }, delay);
+  }
+
+  function activateSection(section) {
+    section.classList.add('in-view');
+    // Only run count-up if it's the about section and hasn't run yet
+    if(section.id === 'about' && !counted) {
+      counted = true;
+      nums.forEach(function(el, i){ countUp(el, i * 140); });
+    }
+  }
+
+  if('IntersectionObserver' in window && !reduced){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          activateSection(entry.target);
+          io.unobserve(entry.target); // Stop observing once animated
+        }
+      });
+    }, { threshold: 0.2 });
+    
+    sections.forEach(function(sec){ io.observe(sec); });
+  } else {
+    sections.forEach(function(sec){ activateSection(sec); });
+  }
 })();
 </script>
 </body>
 </html>
-```
