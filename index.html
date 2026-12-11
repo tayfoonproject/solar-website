@@ -18,11 +18,15 @@
       display: none !important;
     }
 
-    /* Hero Entrance Animations (Matches Screen Recording Choreography) */
+    /* Hero Entrance Choreography (Matches Screen Recording) */
     @keyframes heroCardExpand {
       0% {
-        transform: scale(0.94);
-        opacity: 0.85;
+        transform: scale(0.55);
+        border-radius: 36px;
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
       }
       100% {
         transform: scale(1);
@@ -32,7 +36,7 @@
 
     @keyframes heroBgZoom {
       0% {
-        transform: scale(1.14);
+        transform: scale(1.22);
       }
       100% {
         transform: scale(1);
@@ -42,7 +46,7 @@
     @keyframes heroTextReveal {
       0% {
         opacity: 0;
-        transform: translateY(22px);
+        transform: translateY(28px);
       }
       100% {
         opacity: 1;
@@ -53,7 +57,7 @@
     @keyframes heroCtaReveal {
       0% {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(22px);
       }
       100% {
         opacity: 1;
@@ -64,7 +68,7 @@
     @keyframes heroNavReveal {
       0% {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translateY(-14px);
       }
       100% {
         opacity: 1;
@@ -73,38 +77,29 @@
     }
 
     .anim-hero-card {
-      animation: heroCardExpand 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      animation: heroCardExpand 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .anim-hero-bg {
-      animation: heroBgZoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform;
+      animation: heroBgZoom 1.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .anim-hero-text {
-      opacity: 0;
-      animation: heroTextReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
+      will-change: transform, opacity;
+      animation: heroTextReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both;
     }
 
     .anim-hero-cta {
-      opacity: 0;
-      animation: heroCtaReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.85s forwards;
+      will-change: transform, opacity;
+      animation: heroCtaReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both;
     }
 
     .anim-hero-nav {
-      opacity: 0;
-      animation: heroNavReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 2.55s forwards;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .anim-hero-card,
-      .anim-hero-bg,
-      .anim-hero-text,
-      .anim-hero-cta,
-      .anim-hero-nav {
-        animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-      }
+      will-change: transform, opacity;
+      animation: heroNavReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
     }
   </style>
 </head>
