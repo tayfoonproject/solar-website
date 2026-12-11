@@ -4,192 +4,226 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Solutions - SOLAR</title>
+    <meta name="description" content="Réduisez vos factures d'électricité avec nos systèmes d'énergie renouvelable premium.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* --- MASTER DESIGN SYSTEM (Apple + Linear + Stripi) --- */
+        /* --- APPLE + TASTE SKILL + WEB GUIDELINES SYSTEM --- */
         :root {
-            /* Palette */
-            --void: #030708;       /* Deepest dark (Linear/Apple) */
-            --surface-dark: #0A1113; /* Card dark */
-            --surface-light: #ffffff;
-            --surface-off: #F7F9FA;
-            --accent: #3DDC97;     /* Mint */
-            --accent-dim: rgba(61, 220, 151, 0.1);
-            --text-main: #111827;
-            --text-muted: #6B7280;
-            --text-dark: #F9FAFB;
-            --text-dark-muted: #9CA3AF;
+            /* Apple Palette */
+            --bg-light: #ffffff;
+            --bg-off: #f5f5f7; /* Apple's signature parchment */
+            --bg-dark: #1d1d1f; /* Apple's near-black */
+            --text-main: #1d1d1f;
+            --text-muted: #86868b;
+            --text-dark: #f5f5f7;
+            --text-dark-muted: #a1a1a6;
+            --accent: #0071e3; /* Apple Action Blue - we will use your Mint instead */
+            --mint: #3DDC97;
+            --mint-hover: #2eb87c;
+            --deep-teal: #06282C;
             
-            /* Borders (The Linear Secret) */
-            --border-light: rgba(0, 0, 0, 0.06);
-            --border-dark: rgba(255, 255, 255, 0.08);
-            
-            /* Typography */
-            --font: 'Inter', system-ui, sans-serif;
-            --track-tight: -0.04em;
-            --track-tighter: -0.06em;
+            /* Apple Typography Rules */
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --track-tight: -0.02em;
+            --track-tighter: -0.03em;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body {
             font-family: var(--font);
-            background: var(--surface-light);
+            background: var(--bg-light);
             color: var(--text-main);
             -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
+            line-height: 1.47; /* Apple body line-height */
+            font-size: 17px; /* Apple body size */
         }
 
-        /* --- UTILITIES & TYPOGRAPHY --- */
-        .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
-        .tabular { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+        /* --- WEB GUIDELINES: ACCESSIBILITY & MOTION --- */
+        :focus-visible {
+            outline: 2px solid var(--mint);
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
         
-        h1, h2, h3 { font-weight: 400; letter-spacing: var(--track-tight); line-height: 1.05; }
-        .display-xl { font-size: clamp(3.5rem, 6vw, 6rem); letter-spacing: var(--track-tighter); font-weight: 300; }
-        .display-lg { font-size: clamp(2.5rem, 4vw, 4rem); letter-spacing: var(--track-tighter); font-weight: 300; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* --- TYPOGRAPHY (Apple Rules) --- */
+        h1, h2, h3 {
+            font-weight: 600; /* Apple uses 600, not 300 */
+            letter-spacing: var(--track-tighter);
+            line-height: 1.1;
+            text-wrap: balance; /* Web Guidelines */
+        }
+        
+        .display-xl { font-size: clamp(3rem, 5vw, 5rem); }
+        .display-lg { font-size: clamp(2.5rem, 4vw, 4rem); }
+        .display-md { font-size: clamp(2rem, 3vw, 3rem); }
+        
         .text-muted { color: var(--text-muted); }
         .text-dark-muted { color: var(--text-dark-muted); }
+        .tabular { font-variant-numeric: tabular-nums; }
 
-        /* --- BUTTONS (Stripi Pills) --- */
+        /* --- COMPONENTS (Apple + Taste Skill) --- */
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+        
         .btn {
             display: inline-flex; align-items: center; justify-content: center;
-            padding: 0.875rem 1.75rem; border-radius: 999px;
-            font-size: 0.95rem; font-weight: 500; letter-spacing: -0.01em;
+            padding: 12px 24px; border-radius: 999px; /* Apple Pill */
+            font-size: 17px; font-weight: 400; letter-spacing: var(--track-tight);
             text-decoration: none; border: none; cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            touch-action: manipulation; /* Web Guidelines */
         }
-        .btn:hover { transform: translateY(-1px); }
+        .btn:hover { transform: scale(1.02); } /* Taste Skill micro-interaction */
         .btn:active { transform: scale(0.98); }
-        .btn-primary { background: var(--accent); color: var(--void); }
-        .btn-primary:hover { background: #2eb87c; }
-        .btn-ghost { background: transparent; color: var(--text-dark); border: 1px solid var(--border-dark); }
-        .btn-ghost:hover { background: rgba(255,255,255,0.05); }
-        .btn-dark { background: var(--void); color: white; }
+        .btn-primary { background: var(--mint); color: var(--deep-teal); }
+        .btn-primary:hover { background: var(--mint-hover); }
+        .btn-ghost { background: transparent; color: var(--text-dark); border: 1px solid rgba(255,255,255,0.3); }
+        .btn-ghost:hover { background: rgba(255,255,255,0.1); }
 
         /* --- HEADER (Apple Minimal) --- */
         header {
             position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
-            padding: 1.5rem 0; transition: background 0.3s;
+            background: rgba(255,255,255,0.8); backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            height: 48px; display: flex; align-items: center;
         }
-        header.scrolled { background: rgba(3, 7, 8, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-dark); }
-        .nav-inner { display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 1.25rem; font-weight: 600; color: white; letter-spacing: var(--track-tighter); }
-        .logo span { color: var(--accent); }
-        nav ul { display: flex; gap: 2.5rem; list-style: none; }
-        nav a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
-        nav a:hover { color: white; }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+        .logo { font-size: 1.25rem; font-weight: 600; color: var(--text-main); letter-spacing: var(--track-tighter); }
+        .logo span { color: var(--mint); }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: rgba(0,0,0,0.8); text-decoration: none; font-size: 12px; font-weight: 400; transition: color 0.2s; }
+        nav a:hover { color: var(--mint); }
 
-        /* --- HERO (Apple Full Bleed + Stripi Type) --- */
+        /* --- HERO (Apple Full Bleed Photography) --- */
         .hero {
             position: relative; min-height: 100vh;
-            background: var(--void); color: white;
-            display: flex; align-items: center; overflow: hidden;
+            background: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1600&q=80') center/cover no-repeat;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; color: white;
+            padding: 6rem 2rem 4rem 2rem;
         }
-        /* Subtle grid background for tech feel */
         .hero::before {
             content: ''; position: absolute; inset: 0;
-            background-image: linear-gradient(var(--border-dark) 1px, transparent 1px), linear-gradient(90deg, var(--border-dark) 1px, transparent 1px);
-            background-size: 60px 60px; opacity: 0.3;
+            background: rgba(0,0,0,0.3); /* Subtle overlay for text readability */
         }
-        .hero-content { position: relative; z-index: 2; width: 100%; padding: 8rem 0 4rem 0; }
-        .hero h1 { margin-bottom: 1.5rem; max-width: 900px; }
-        .hero-sub { color: var(--accent); font-size: 1.1rem; font-weight: 500; margin-bottom: 2rem; display: block; letter-spacing: 0.02em; }
-        .hero p { font-size: 1.25rem; color: var(--text-dark-muted); max-width: 500px; margin-bottom: 3rem; line-height: 1.5; }
-        .hero-actions { display: flex; gap: 1rem; }
+        .hero-content { position: relative; z-index: 2; max-width: 800px; }
+        .hero h1 { margin-bottom: 1rem; color: white; }
+        .hero-sub { color: var(--mint); font-size: 21px; font-weight: 600; margin-bottom: 1.5rem; display: block; letter-spacing: var(--track-tight); }
+        .hero p { font-size: 21px; color: rgba(255,255,255,0.9); max-width: 600px; margin: 0 auto 2rem auto; line-height: 1.4; }
+        .hero-actions { display: flex; gap: 1rem; justify-content: center; }
 
         /* --- FEATURES (Apple Alternating Tiles) --- */
-        .features { padding: 8rem 0; background: var(--surface-light); }
-        .section-header { margin-bottom: 5rem; max-width: 700px; }
-        .eyebrow { font-size: 0.85rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; display: block; }
+        .features { padding: 120px 0; background: var(--bg-off); } /* Apple parchment */
+        .section-header { text-align: center; margin-bottom: 4rem; max-width: 700px; margin-left: auto; margin-right: auto; }
+        .eyebrow { font-size: 17px; font-weight: 600; color: var(--deep-teal); margin-bottom: 0.5rem; display: block; }
         
-        .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border-light); border: 1px solid var(--border-light); border-radius: 16px; overflow: hidden; }
-        .feat-card { background: white; padding: 4rem; transition: background 0.3s; }
-        .feat-card:hover { background: var(--surface-off); }
-        .feat-icon { font-size: 2rem; margin-bottom: 1.5rem; display: block; }
-        .feat-card h3 { font-size: 1.5rem; font-weight: 500; margin-bottom: 1rem; letter-spacing: var(--track-tight); }
-        .feat-card p { color: var(--text-muted); line-height: 1.6; font-size: 1.05rem; }
-        .feat-img-wrap { grid-column: 2; grid-row: 1 / 3; background: #000; position: relative; overflow: hidden; }
-        .feat-img-wrap img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; transition: transform 0.6s ease; }
-        .feat-img-wrap:hover img { transform: scale(1.03); }
+        .feat-grid { display: grid; grid-template-columns: 1fr 1fr 400px; gap: 1.5rem; }
+        .feat-card { 
+            background: white; padding: 3rem; border-radius: 18px; /* Apple rounded.lg */
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: transform 0.3s ease; /* Taste Skill hover */
+        }
+        .feat-card:hover { transform: translateY(-2px); } /* Taste Skill 2px lift */
+        .feat-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+        .feat-card h3 { font-size: 21px; font-weight: 600; margin-bottom: 0.75rem; color: var(--deep-teal); }
+        .feat-card p { color: var(--text-muted); font-size: 17px; line-height: 1.47; }
+        .feat-img-wrap { 
+            grid-column: 3; grid-row: 1 / 3; border-radius: 18px; overflow: hidden;
+            background: #000; position: relative;
+        }
+        .feat-img-wrap img { 
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s ease; 
+        }
+        .feat-img-wrap:hover img { transform: scale(1.03); } /* Taste Skill photo zoom */
 
-        /* --- SIMULATOR (Linear SaaS UI) --- */
-        .simulator { padding: 8rem 0; background: var(--surface-off); }
-        .sim-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+        /* --- SIMULATOR (Clean Apple UI) --- */
+        .simulator { padding: 120px 0; background: var(--bg-light); }
+        .sim-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
         .sim-ui {
-            background: var(--void); border: 1px solid var(--border-dark);
-            border-radius: 16px; padding: 2.5rem; color: white;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            background: var(--bg-off); border-radius: 18px; padding: 3rem;
+            /* Apple: No shadow on UI cards, only on product imagery */
         }
-        .sim-header { display: flex; justify-content: space-between; margin-bottom: 2rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; }
-        .sim-bar-bg { height: 4px; background: var(--border-dark); border-radius: 2px; margin-bottom: 3rem; overflow: hidden; }
-        .sim-bar-fill { height: 100%; width: 25%; background: var(--accent); }
-        .sim-question { font-size: 1.25rem; margin-bottom: 1.5rem; font-weight: 400; }
-        .sim-options { display: flex; gap: 0.75rem; margin-bottom: 3rem; flex-wrap: wrap; }
+        .sim-header { display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-size: 12px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.05em; }
+        .sim-bar-bg { height: 4px; background: #d2d2d7; border-radius: 2px; margin-bottom: 2rem; overflow: hidden; }
+        .sim-bar-fill { height: 100%; width: 25%; background: var(--deep-teal); }
+        .sim-question { font-size: 21px; font-weight: 600; margin-bottom: 1.5rem; color: var(--text-main); }
+        .sim-options { display: flex; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap; }
         .sim-opt {
-            padding: 0.75rem 1.5rem; border-radius: 999px;
-            background: transparent; border: 1px solid var(--border-dark);
-            color: var(--text-dark-muted); font-size: 0.9rem; cursor: pointer; transition: all 0.2s;
+            padding: 8px 16px; border-radius: 999px;
+            background: white; border: 1px solid #d2d2d7;
+            color: var(--text-main); font-size: 14px; font-weight: 400; cursor: pointer; transition: all 0.2s;
         }
-        .sim-opt.active { background: var(--accent); color: var(--void); border-color: var(--accent); }
-        .sim-visual { height: 500px; border-radius: 16px; overflow: hidden; position: relative; }
+        .sim-opt.active { background: var(--deep-teal); color: white; border-color: var(--deep-teal); }
+        .sim-visual { height: 500px; border-radius: 18px; overflow: hidden; }
         .sim-visual img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* --- PROCESS (Minimalist) --- */
-        .process { padding: 8rem 0; background: var(--surface-light); border-top: 1px solid var(--border-light); }
+        /* --- PROCESS (Apple Clean) --- */
+        .process { padding: 120px 0; background: var(--bg-off); }
         .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2rem; margin-top: 4rem; }
-        .step-num { font-size: 0.85rem; color: var(--accent); font-weight: 600; margin-bottom: 1rem; display: block; letter-spacing: 0.05em; }
-        .step h3 { font-size: 1.25rem; margin-bottom: 0.75rem; font-weight: 500; }
-        .step p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; }
+        .step-num { font-size: 14px; color: var(--mint); font-weight: 600; margin-bottom: 1rem; display: block; }
+        .step h3 { font-size: 21px; margin-bottom: 0.75rem; font-weight: 600; }
+        .step p { color: var(--text-muted); font-size: 17px; line-height: 1.47; }
 
-        /* --- PROJECTS (Dark Tiles) --- */
-        .projects { padding: 8rem 0; background: var(--void); color: white; }
+        /* --- PROJECTS (Apple Dark Tiles) --- */
+        .projects { padding: 120px 0; background: var(--bg-dark); color: var(--text-dark); }
         .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
         .proj-card {
-            background: var(--surface-dark); border: 1px solid var(--border-dark);
-            border-radius: 16px; overflow: hidden; aspect-ratio: 4/5;
+            background: #272729; /* Apple surface-tile-1 */
+            border-radius: 0; /* Apple tiles are square */
+            overflow: hidden; aspect-ratio: 4/5;
             display: flex; flex-direction: column; justify-content: flex-end;
-            padding: 2rem; position: relative; transition: border-color 0.3s;
+            padding: 3rem; position: relative;
         }
-        .proj-card:hover { border-color: rgba(255,255,255,0.2); }
         .proj-card::before {
             content: ''; position: absolute; inset: 0; z-index: 0;
-            background: linear-gradient(to top, var(--surface-dark) 0%, transparent 60%);
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
         }
-        .proj-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; opacity: 0.6; transition: opacity 0.3s; }
-        .proj-card:hover img { opacity: 0.8; }
+        .proj-card img { 
+            position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; 
+            transition: transform 0.5s ease;
+        }
+        .proj-card:hover img { transform: scale(1.03); }
         .proj-content { position: relative; z-index: 1; }
         .proj-tags { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
-        .tag { font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.1); color: white; backdrop-filter: blur(4px); }
-        .proj-card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; font-weight: 500; }
-        .proj-card p { font-size: 0.9rem; color: var(--text-dark-muted); margin-bottom: 1.5rem; line-height: 1.5; }
-        .proj-stat { font-size: 0.85rem; color: var(--accent); display: flex; align-items: center; gap: 0.5rem; }
+        .tag { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.2); color: white; backdrop-filter: blur(4px); }
+        .proj-card h3 { font-size: 28px; margin-bottom: 0.5rem; font-weight: 600; color: white; }
+        .proj-card p { font-size: 17px; color: var(--text-dark-muted); margin-bottom: 1.5rem; line-height: 1.47; }
+        .proj-stat { font-size: 14px; color: var(--mint); display: flex; align-items: center; gap: 0.5rem; font-weight: 600; }
 
-        /* --- TESTIMONIAL (Linear Card) --- */
-        .testimonial { padding: 8rem 0; background: var(--surface-off); }
+        /* --- TESTIMONIAL (Apple Clean) --- */
+        .testimonial { padding: 120px 0; background: var(--bg-light); }
         .test-card {
-            background: white; border: 1px solid var(--border-light);
-            border-radius: 24px; padding: 5rem; max-width: 900px; margin: 0 auto;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+            background: var(--bg-off); border-radius: 18px; padding: 4rem; max-width: 900px; margin: 0 auto;
         }
-        .test-quote { font-size: 1.75rem; line-height: 1.4; font-weight: 300; letter-spacing: var(--track-tight); margin-bottom: 3rem; color: var(--text-main); }
-        .test-author { font-weight: 600; font-size: 1rem; }
-        .test-role { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem; }
+        .test-quote { font-size: 28px; line-height: 1.4; font-weight: 600; letter-spacing: var(--track-tight); margin-bottom: 2rem; color: var(--text-main); text-wrap: balance; }
+        .test-author { font-weight: 600; font-size: 17px; }
+        .test-role { color: var(--text-muted); font-size: 14px; margin-top: 0.25rem; }
 
-        /* --- CTA / CONTACT (Stripi Editorial) --- */
-        .contact { padding: 10rem 0; background: var(--surface-light); text-align: center; }
-        .contact h2 { font-size: clamp(3rem, 5vw, 5rem); margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto; }
-        .contact p { font-size: 1.25rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 3rem auto; line-height: 1.5; }
+        /* --- CTA (Apple Full Bleed) --- */
+        .contact { 
+            padding: 120px 0; background: var(--bg-off); text-align: center; 
+        }
+        .contact h2 { font-size: clamp(3rem, 5vw, 5rem); margin-bottom: 1.5rem; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .contact p { font-size: 21px; color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem auto; line-height: 1.4; }
 
-        /* --- FOOTER --- */
-        footer { background: var(--void); color: var(--text-dark-muted); padding: 4rem 0; border-top: 1px solid var(--border-dark); font-size: 0.85rem; }
-        .footer-inner { display: flex; justify-content: space-between; align-items: center; }
+        /* --- FOOTER (Apple Minimal) --- */
+        footer { background: var(--bg-off); color: var(--text-muted); padding: 2rem 0; border-top: 1px solid #d2d2d7; font-size: 12px; }
+        .footer-inner { display: flex; justify-content: space-between; align-items: center; max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
 
         /* --- RESPONSIVE --- */
         @media (max-width: 1024px) {
-            .feat-grid { grid-template-columns: 1fr; }
-            .feat-img-wrap { grid-column: 1; grid-row: auto; height: 400px; }
+            .feat-grid { grid-template-columns: 1fr 1fr; }
+            .feat-img-wrap { grid-column: 1 / 3; grid-row: auto; height: 400px; }
             .sim-layout { grid-template-columns: 1fr; gap: 3rem; }
             .process-grid { grid-template-columns: 1fr 1fr; }
             .proj-grid { grid-template-columns: 1fr 1fr; }
@@ -198,16 +232,17 @@
             .container { padding: 0 1.5rem; }
             nav { display: none; }
             .process-grid, .proj-grid { grid-template-columns: 1fr; }
-            .test-card { padding: 2.5rem; }
-            .feat-card { padding: 2.5rem; }
+            .feat-grid { grid-template-columns: 1fr; }
+            .feat-img-wrap { grid-column: 1; }
+            .hero-actions { flex-direction: column; }
         }
     </style>
 </head>
 <body>
 
     <!-- HEADER -->
-    <header id="main-header">
-        <div class="container nav-inner">
+    <header>
+        <div class="nav-inner">
             <div class="logo">SOLAR<span>.</span></div>
             <nav><ul>
                 <li><a href="index.html">Accueil</a></li>
@@ -216,16 +251,16 @@
                 <li><a href="#">Simulateur</a></li>
                 <li><a href="#">Contact</a></li>
             </ul></nav>
-            <button class="btn btn-primary" style="padding: 0.6rem 1.2rem; font-size: 0.85rem;">Devis gratuit</button>
+            <button class="btn btn-primary" style="padding: 6px 14px; font-size: 12px;">Devis gratuit</button>
         </div>
     </header>
 
     <!-- HERO -->
     <section class="hero">
-        <div class="container hero-content">
+        <div class="hero-content">
             <span class="hero-sub">Devis 100% gratuit – Installation en 7 jours – Garantie 25 ans</span>
-            <h1 class="display-xl">Découvrez nos<br>solutions énergétiques.</h1>
-            <p>Réduisez vos factures d'électricité avec nos systèmes d'énergie renouvelable premium. Conçu pour durer.</p>
+            <h1 class="display-xl">Découvrez nos solutions.</h1>
+            <p>Réduisez vos factures d'électricité avec nos systèmes d'énergie renouvelable premium.</p>
             <div class="hero-actions">
                 <button class="btn btn-primary">Demandez votre devis</button>
                 <button class="btn btn-ghost">Simulez vos factures</button>
@@ -238,31 +273,39 @@
         <div class="container">
             <div class="section-header">
                 <span class="eyebrow">Votre énergie à vous</span>
-                <h2 class="display-lg">Une infrastructure pensée pour votre autonomie.</h2>
+                <h2 class="display-lg">Découvrez nos solutions.</h2>
             </div>
             <div class="feat-grid">
                 <div class="feat-card">
-                    <span class="feat-icon">◐</span>
-                    <h3>Retour sur investissement</h3>
-                    <p>Amortissement rapide grâce à la réduction immédiate de vos factures d'électricité.</p>
+                    <div>
+                        <span class="feat-icon">◐</span>
+                        <h3>Retour sur investissement</h3>
+                        <p>Réduisez vos factures d'électricité avec nos systèmes d'énergie renouvelable premium.</p>
+                    </div>
                 </div>
                 <div class="feat-card">
-                    <span class="feat-icon">◧</span>
-                    <h3>Moins sur les factures</h3>
-                    <p>Jusqu'à 75% de réduction sur votre facture mensuelle dès la première année.</p>
+                    <div>
+                        <span class="feat-icon">◧</span>
+                        <h3>Moins sur les factures</h3>
+                        <p>Réduisez vos factures d'électricité avec nos systèmes d'énergie renouvelable premium.</p>
+                    </div>
                 </div>
                 <div class="feat-card">
-                    <span class="feat-icon">⚡</span>
-                    <h3>Solution pratique</h3>
-                    <p>Installation discrète et maintenance quasi-nulle. Nous gérons tout de A à Z.</p>
+                    <div>
+                        <span class="feat-icon">⚡</span>
+                        <h3>Solution pratique</h3>
+                        <p>Réduisez vos factures d'électricité avec nos systèmes d'énergie renouvelable premium.</p>
+                    </div>
                 </div>
                 <div class="feat-card">
-                    <span class="feat-icon">◉</span>
-                    <h3>Green champion</h3>
-                    <p>Réduisez votre empreinte carbone avec une énergie 100% propre et renouvelable.</p>
+                    <div>
+                        <span class="feat-icon">◉</span>
+                        <h3>Green champion</h3>
+                        <p>Réduisez vos factures d'électricité avec nos systèmes d'énergie renouvelable premium.</p>
+                    </div>
                 </div>
                 <div class="feat-img-wrap">
-                    <img src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?w=1200&q=80" alt="Panneaux solaires sur toit" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?w=1200&q=80" alt="Maison avec panneaux solaires" loading="lazy" width="400" height="600">
                 </div>
             </div>
         </div>
@@ -272,7 +315,7 @@
     <section class="simulator">
         <div class="container sim-layout">
             <div class="sim-visual">
-                <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=1200&q=80" alt="Champ solaire" loading="lazy">
+                <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=1200&q=80" alt="Champ solaire" loading="lazy" width="600" height="500">
             </div>
             <div>
                 <span class="eyebrow">Simulateur</span>
@@ -290,7 +333,7 @@
                         <button class="sim-opt">Maison</button>
                         <button class="sim-opt">Entreprise</button>
                     </div>
-                    <button class="btn btn-primary" style="width: 100%;">Continuer</button>
+                    <button class="btn btn-primary" style="width: 100%; background: var(--deep-teal); color: white;">Continuer</button>
                 </div>
             </div>
         </div>
@@ -299,33 +342,35 @@
     <!-- PROCESS -->
     <section class="process">
         <div class="container">
-            <span class="eyebrow">Notre procédure simple</span>
-            <h2 class="display-lg">De l'audit à la mise en service.</h2>
+            <div class="section-header">
+                <span class="eyebrow">Notre procédure simple</span>
+                <h2 class="display-lg">De l'audit à la mise en service.</h2>
+            </div>
             <div class="process-grid">
                 <div class="step">
                     <span class="step-num">01</span>
                     <h3>Demande</h3>
-                    <p>Laissez vos contacts ou utilisez notre calculateur en ligne.</p>
+                    <p>Vous laissez vos contacts ou utilisez le calculateur.</p>
                 </div>
                 <div class="step">
                     <span class="step-num">02</span>
                     <h3>Consultation</h3>
-                    <p>Un ingénieur analyse vos besoins et votre consommation.</p>
+                    <p>Un ingénieur précise vos besoins et votre consommation.</p>
                 </div>
                 <div class="step">
                     <span class="step-num">03</span>
                     <h3>Visite & Devis</h3>
-                    <p>Audit technique gratuit et devis transparent à prix fixe.</p>
+                    <p>Visite gratuite, devis avec prix fixe garanti.</p>
                 </div>
                 <div class="step">
                     <span class="step-num">04</span>
                     <h3>Installation</h3>
-                    <p>1 jour pour un appartement, 3 à 5 jours pour une maison.</p>
+                    <p>1 jour pour un appartement, 3-5 jours pour une maison.</p>
                 </div>
                 <div class="step">
                     <span class="step-num">05</span>
                     <h3>Mise en service</h3>
-                    <p>Formation, activation du monitoring et suivi à distance.</p>
+                    <p>Nous vous formons et activons le monitoring.</p>
                 </div>
             </div>
         </div>
@@ -334,11 +379,13 @@
     <!-- PROJECTS -->
     <section class="projects">
         <div class="container">
-            <span class="eyebrow">Nos projets</span>
-            <h2 class="display-lg">Collection de nos projets passés.</h2>
+            <div class="section-header" style="color: white;">
+                <span class="eyebrow" style="color: var(--mint);">Nos projets</span>
+                <h2 class="display-lg">Collection de nos projets passés.</h2>
+            </div>
             <div class="proj-grid">
                 <div class="proj-card">
-                    <img src="https://images.unsplash.com/photo-1545209463-e2825498edbf?w=800&q=80" alt="Appartement" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1545209463-e2825498edbf?w=800&q=80" alt="Projet appartement" loading="lazy" width="400" height="500">
                     <div class="proj-content">
                         <div class="proj-tags">
                             <span class="tag">Appartement</span>
@@ -350,7 +397,7 @@
                     </div>
                 </div>
                 <div class="proj-card">
-                    <img src="https://images.unsplash.com/photo-1497440001374-f26997328c4b?w=800&q=80" alt="Maison" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1497440001374-f26997328c4b?w=800&q=80" alt="Projet maison" loading="lazy" width="400" height="500">
                     <div class="proj-content">
                         <div class="proj-tags">
                             <span class="tag">Maison</span>
@@ -362,7 +409,7 @@
                     </div>
                 </div>
                 <div class="proj-card">
-                    <img src="https://images.unsplash.com/photo-1559302504-68aae4197a7f?w=800&q=80" alt="Entreprise" loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1559302504-68aae4197a7f?w=800&q=80" alt="Projet entreprise" loading="lazy" width="400" height="500">
                     <div class="proj-content">
                         <div class="proj-tags">
                             <span class="tag">Entreprise</span>
@@ -396,26 +443,19 @@
             <span class="eyebrow">Prêt à commencer ?</span>
             <h2 class="display-xl">Accueillez la prochaine coupure avec la lumière.</h2>
             <p>Laissez votre numéro — un ingénieur vous rappellera sous 15 minutes en heures ouvrables et choisira gratuitement le système adapté.</p>
-            <button class="btn btn-dark" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Obtenir une consultation</button>
+            <button class="btn btn-primary" style="padding: 14px 28px; font-size: 17px;">Obtenir une consultation</button>
         </div>
     </section>
 
     <!-- FOOTER -->
     <footer>
-        <div class="container footer-inner">
+        <div class="footer-inner">
             <div class="logo">SOLAR<span>.</span></div>
             <div>© 2026 SOLAR. Tous droits réservés.</div>
         </div>
     </footer>
 
     <script>
-        // Simple scroll effect for header
-        window.addEventListener('scroll', () => {
-            const header = document.getElementById('main-header');
-            if (window.scrollY > 50) header.classList.add('scrolled');
-            else header.classList.remove('scrolled');
-        });
-
         // Simple tab interaction for simulator
         document.querySelectorAll('.sim-opt').forEach(btn => {
             btn.addEventListener('click', function() {
