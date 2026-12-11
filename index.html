@@ -5,7 +5,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body {
       margin: 0;
@@ -17,50 +17,139 @@
     [hidden] {
       display: none !important;
     }
+
+    /* Hero Entrance Animations (Matches Screen Recording Choreography) */
+    @keyframes heroCardExpand {
+      0% {
+        transform: scale(0.94);
+        opacity: 0.85;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes heroBgZoom {
+      0% {
+        transform: scale(1.14);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes heroTextReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heroCtaReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heroNavReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .anim-hero-card {
+      animation: heroCardExpand 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-hero-bg {
+      animation: heroBgZoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-hero-text {
+      opacity: 0;
+      animation: heroTextReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
+    }
+
+    .anim-hero-cta {
+      opacity: 0;
+      animation: heroCtaReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.85s forwards;
+    }
+
+    .anim-hero-nav {
+      opacity: 0;
+      animation: heroNavReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 2.55s forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-hero-card,
+      .anim-hero-bg,
+      .anim-hero-text,
+      .anim-hero-cta,
+      .anim-hero-nav {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
   </style>
 </head>
-<body class="bg-white text-[#111827] antialiased">
-  <div class="w-full max-w-[1440px] mx-auto">
+<body class="bg-white text-[#111827] antialiased overflow-x-hidden">
+  <div class="w-full">
 
     <!-- 1. Hero Section -->
-    <div id="top" class="px-3 pt-3 sm:px-6 sm:pt-5">
-      <section aria-label="ASB SOLAR Hero" class="relative w-full min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] overflow-hidden rounded-[20px] sm:rounded-[24px] bg-slate-900 flex flex-col justify-between">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbaP6u2DjoQKePza6Er_RCc2lAvKxv8e7a97v6zGvOtG0344Eku-6U4IRqVlNpO0S5HH-BMh2U90F7pcz6-wJkULQ_wuWMzCSc_DMX_oTpKKpqiO2W7L-m2-zDFjvZwJxa7I8CNSliSyyyvgXTywWZG4XSsHUlps_hjNMzw0076_1GQurMHuWthDaIcW-hHTP8K-WRsAaG9ZWYXJ-PXcbSpvDqY9mC3OiIQi6-e_8RtlbamMzpyL5dHObUfg" alt="Aerial view of solar panel arrays along the Moroccan coast" class="absolute inset-0 h-full w-full object-cover object-center" data-stitch-original-src="c1faef85420df671===../../images/asb_solar_hero_bg.jpg">
+    <div id="top" class="p-3 sm:p-5 lg:p-5">
+      <section aria-label="ASB SOLAR Hero" class="anim-hero-card relative w-full h-[calc(100svh-1.5rem)] min-h-[600px] sm:h-auto sm:min-h-[680px] lg:h-[calc(100vh-2.5rem)] lg:min-h-[680px] overflow-hidden rounded-[20px] sm:rounded-[28px] bg-slate-900 flex flex-col justify-between">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCp7IrNCHCz3LEaj2UZKv_VpaCePbEDAv1WtZI5j3NzkAqt95fl6N0HjswukzwxlbVvBwstuOPfVyoUU6-txMMPnWhymPKnY9a3mJZvcsUqJ5T1__kMWUBtgiXXNrfncGipBNZYsZsnQziLsS9aNB87GrV-C8FwhVV9Pkfog_-kFL8dLTAlbvVetNZQdTmGS9-zlx_m7kw8BZD26z7gi_PDpU5R4tqwpdXNQsc2Pbj7mQkfH91rQBr9QD1ZGg" alt="Aerial view of solar panel arrays along the Moroccan coast" class="anim-hero-bg absolute inset-0 h-full w-full object-cover object-center">
 
         <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/55"></div>
 
         <!-- Top Navigation Bar -->
-        <header class="relative z-20 flex items-center justify-between px-5 pt-5 sm:px-10 sm:pt-7">
+        <header class="anim-hero-nav relative z-20 flex items-center justify-between px-5 pt-5 sm:px-10 sm:pt-7 lg:px-12 lg:pt-8">
           <div class="flex items-center gap-8 lg:gap-12">
-            <a href="#top" class="inline-flex items-center gap-2 text-white no-underline">
-              <svg class="h-5 w-5 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <a href="#top" class="inline-flex items-center gap-2.5 text-white no-underline">
+              <svg class="h-5 w-5 lg:h-6 lg:w-6 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M13 2L4.09 12.69a1 1 0 0 0 .77 1.64H11v7.67l8.91-10.69a1 1 0 0 0-.77-1.64H13V2z"></path>
               </svg>
-              <span class="text-[18px] sm:text-[20px] font-semibold tracking-tight leading-none">
+              <span class="text-[18px] sm:text-[21px] lg:text-[24px] font-semibold tracking-tight leading-none">
                 ASB SOLAR
               </span>
             </a>
 
-            <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-[14px] font-medium text-white/95">
+            <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-[14px] lg:text-[16px] font-medium text-white/95">
               <a href="#residential" class="hover:text-white/75 transition-colors">Residential</a>
               <a href="#commercial" class="hover:text-white/75 transition-colors">Commercial</a>
             </nav>
           </div>
 
           <div class="flex items-center gap-5 sm:gap-7">
-            <span id="morocco-clock" class="hidden sm:inline-block text-[12px] font-medium tracking-[0.04em] text-white/95 uppercase">
+            <span id="morocco-clock" class="hidden sm:inline-block text-[12px] lg:text-[14px] font-medium tracking-[0.04em] text-white/95 uppercase">
               4:08 PM GMT+1 / CASABLANCA
             </span>
 
-            <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" class="h-10 w-10 rounded-full bg-white/30 backdrop-blur-md flex flex-col items-center justify-center gap-[4px] hover:bg-white/40 transition cursor-pointer">
-              <span class="block w-4 h-[1.5px] bg-white rounded-full"></span>
-              <span class="block w-4 h-[1.5px] bg-white rounded-full"></span>
-              <span class="block w-4 h-[1.5px] bg-white rounded-full"></span>
+            <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" class="h-10 w-10 lg:h-12 lg:w-12 rounded-full bg-white/30 backdrop-blur-md flex flex-col items-center justify-center gap-[4px] hover:bg-white/40 transition cursor-pointer">
+              <span class="block w-4 lg:w-5 h-[1.5px] bg-white rounded-full"></span>
+              <span class="block w-4 lg:w-5 h-[1.5px] bg-white rounded-full"></span>
+              <span class="block w-4 lg:w-5 h-[1.5px] bg-white rounded-full"></span>
             </button>
           </div>
 
           <!-- Compact Dropdown Menu -->
-          <div id="menu-drawer" class="hidden absolute right-5 top-16 sm:right-10 sm:top-20 w-56 rounded-2xl bg-slate-900/85 backdrop-blur-xl border border-white/15 p-3 text-white shadow-2xl">
+          <div id="menu-drawer" class="hidden absolute right-5 top-16 sm:right-10 sm:top-20 lg:right-12 w-56 rounded-2xl bg-slate-900/85 backdrop-blur-xl border border-white/15 p-3 text-white shadow-2xl">
             <div class="flex flex-col gap-1 text-[14px] font-medium">
               <a href="#residential" class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Residential</a>
               <a href="#commercial" class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Commercial</a>
@@ -73,23 +162,23 @@
         </header>
 
         <!-- Bottom Hero Content -->
-        <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6 px-5 pb-6 pt-24 sm:px-10 sm:pb-9 sm:pt-32">
-          <div class="max-w-[820px] flex flex-col items-start gap-4 sm:gap-5">
-            <div class="rounded-xl bg-white/25 backdrop-blur-md px-4 py-3 sm:px-5 sm:py-3.5 max-w-[460px]">
-              <p class="text-[13px] sm:text-[14.5px] leading-[1.42] text-white/95 font-normal">
+        <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6 px-5 pb-6 pt-24 sm:px-10 sm:pb-9 lg:px-12 lg:pb-11">
+          <div class="anim-hero-text max-w-[960px] flex flex-col items-start gap-4 sm:gap-5 lg:gap-6">
+            <div class="rounded-xl lg:rounded-2xl bg-white/25 backdrop-blur-md px-4 py-3 sm:px-5 sm:py-3.5 lg:px-6 lg:py-4.5 max-w-[540px]">
+              <p class="text-[13px] sm:text-[15px] lg:text-[17px] leading-[1.45] text-white/95 font-normal">
                 Say goodbye to traditional electricity bills and hello to a brighter and greener lifestyle with our solar panel solutions
               </p>
             </div>
 
-            <h1 class="text-[32px] sm:text-[42px] lg:text-[48px] font-medium tracking-[-0.025em] leading-[1.08] text-white">
+            <h1 class="text-[32px] sm:text-[46px] lg:text-[64px] font-medium tracking-[-0.025em] leading-[1.05] text-white">
               Light Up Your Home or Business<br class="hidden sm:inline"> with Solar Energy
             </h1>
           </div>
 
-          <div class="shrink-0 w-full sm:w-auto">
-            <a href="#contact" class="inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-3.5 rounded-xl bg-white px-5 py-3.5 sm:px-6 sm:py-4 text-[14px] font-medium text-slate-900 shadow-lg hover:bg-slate-50 active:scale-[0.98] transition">
+          <div class="anim-hero-cta shrink-0 w-full sm:w-auto">
+            <a href="#contact" class="inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-4 rounded-xl lg:rounded-2xl bg-white px-5 py-3.5 sm:px-6 sm:py-4 lg:px-8 lg:py-5 text-[14px] lg:text-[16px] font-medium text-slate-900 shadow-lg hover:bg-slate-50 active:scale-[0.98] transition">
               <span>Order installation</span>
-              <svg class="h-4 w-4 text-[#2563EB] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2563EB] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"></path>
                 <path d="m12 5 7 7-7 7"></path>
               </svg>
@@ -100,50 +189,50 @@
     </div>
 
     <!-- 2. About Us Section -->
-    <section id="about" aria-label="About ASB SOLAR" class="w-full bg-white px-5 py-12 sm:px-10 sm:py-16 lg:py-20">
+    <section id="about" aria-label="About ASB SOLAR" class="w-full bg-white px-5 py-16 sm:px-10 sm:py-22 lg:px-14 lg:py-28">
       <div class="w-full">
-        <p class="text-[12px] sm:text-[13px] font-medium tracking-[0.04em] uppercase text-[#2F80ED]">
+        <p class="text-[12px] sm:text-[13px] lg:text-[15px] font-medium tracking-[0.04em] uppercase text-[#2F80ED]">
           ABOUT COMPANY
         </p>
 
-        <h2 class="mt-3 max-w-[1060px] text-[26px] sm:text-[34px] lg:text-[40px] font-normal tracking-[-0.025em] leading-[1.18] text-[#111827]">
+        <h2 class="mt-4 max-w-[1360px] text-[26px] sm:text-[38px] lg:text-[54px] font-normal tracking-[-0.025em] leading-[1.15] text-[#111827]">
           Our company dedicated to harnessing the power of the sun<br class="hidden lg:inline">
           to provide sustainable and eco-friendly energy solutions
         </h2>
 
-        <div class="mt-10 sm:mt-14 lg:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10">
-          <div class="flex items-baseline gap-3">
-            <span class="text-[72px] sm:text-[92px] lg:text-[108px] font-normal leading-[0.9] tracking-[-0.04em] text-[#2F80ED] tabular-nums">
+        <div class="mt-12 sm:mt-16 lg:mt-24 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10">
+          <div class="flex items-baseline gap-4">
+            <span class="text-[72px] sm:text-[104px] lg:text-[148px] font-normal leading-[0.88] tracking-[-0.04em] text-[#2F80ED] tabular-nums">
               14
             </span>
-            <span class="text-[13px] sm:text-[14px] font-normal text-[#6B7280]">
+            <span class="text-[13px] sm:text-[15px] lg:text-[17px] font-normal text-[#6B7280]">
               years of work
             </span>
           </div>
 
-          <div class="flex items-baseline gap-3">
-            <span class="text-[72px] sm:text-[92px] lg:text-[108px] font-normal leading-[0.9] tracking-[-0.04em] text-[#2F80ED] tabular-nums">
+          <div class="flex items-baseline gap-4">
+            <span class="text-[72px] sm:text-[104px] lg:text-[148px] font-normal leading-[0.88] tracking-[-0.04em] text-[#2F80ED] tabular-nums">
               380
             </span>
-            <span class="text-[13px] sm:text-[14px] font-normal text-[#6B7280]">
+            <span class="text-[13px] sm:text-[15px] lg:text-[17px] font-normal text-[#6B7280]">
               clients
             </span>
           </div>
 
-          <div class="flex items-baseline gap-3">
-            <span class="text-[72px] sm:text-[92px] lg:text-[108px] font-normal leading-[0.9] tracking-[-0.04em] text-[#2F80ED] tabular-nums">
+          <div class="flex items-baseline gap-4">
+            <span class="text-[72px] sm:text-[104px] lg:text-[148px] font-normal leading-[0.88] tracking-[-0.04em] text-[#2F80ED] tabular-nums">
               50
             </span>
-            <span class="text-[13px] sm:text-[14px] font-normal text-[#6B7280]">
+            <span class="text-[13px] sm:text-[15px] lg:text-[17px] font-normal text-[#6B7280]">
               workers
             </span>
           </div>
         </div>
 
-        <div class="mt-10 sm:mt-14 lg:mt-16">
-          <a href="#advantages" class="inline-flex items-center gap-2.5 rounded-xl border border-[#2F80ED]/65 px-5 py-3 text-[13px] sm:text-[14px] font-medium text-[#2F80ED] hover:bg-[#2F80ED]/5 active:scale-[0.99] transition">
+        <div class="mt-12 sm:mt-16 lg:mt-24">
+          <a href="#advantages" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl border border-[#2F80ED]/65 px-5 py-3 lg:px-7 lg:py-4 text-[13px] sm:text-[15px] lg:text-[16px] font-medium text-[#2F80ED] hover:bg-[#2F80ED]/5 active:scale-[0.99] transition">
             <span>More About Us</span>
-            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="h-4 w-4 lg:h-5 lg:w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14"></path>
               <path d="m12 5 7 7-7 7"></path>
             </svg>
@@ -153,30 +242,30 @@
     </section>
 
     <!-- 3. We Work With Section -->
-    <section id="residential" aria-label="We Work With" class="w-full bg-white px-5 py-12 sm:px-10 sm:py-16 lg:py-20">
+    <section id="residential" aria-label="We Work With" class="w-full bg-white px-5 py-16 sm:px-10 sm:py-22 lg:px-14 lg:py-28">
       <div class="w-full">
-        <p class="text-[12px] sm:text-[13px] font-medium tracking-[0.04em] uppercase text-[#2F80ED]">
+        <p class="text-[12px] sm:text-[13px] lg:text-[15px] font-medium tracking-[0.04em] uppercase text-[#2F80ED]">
           WE WORK WITH
         </p>
 
-        <h2 class="mt-3 max-w-[1060px] text-[26px] sm:text-[34px] lg:text-[40px] font-normal tracking-[-0.025em] leading-[1.18] text-[#111827]">
+        <h2 class="mt-4 max-w-[1360px] text-[26px] sm:text-[38px] lg:text-[54px] font-normal tracking-[-0.025em] leading-[1.15] text-[#111827]">
           We install high-quality solar panels both in homes and<br class="hidden lg:inline">
           in large-scale industries
         </h2>
 
-        <div class="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-          <article class="group relative overflow-hidden rounded-[16px] sm:rounded-[20px] min-h-[280px] sm:min-h-[340px] lg:min-h-[380px] flex flex-col justify-between p-6 sm:p-8 bg-slate-200">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbBccQAUDoMJpM2SZogTxs0EEsvRP00tHSh_7D5-DWrT5mrPYC-JqZCXyZfN9a3NiYlTHjOg4-_P2wr5JHLSGwHuuXxtoPRNFEqx-ilgEwVPV0GhFWurPGxO-c5KB424cWUNTy8jsIFsfVELaOqWCXUzC7QhML3nOcdvZb1uM34fnnP-DM9l0YjqYdSywmCF4obI4x4ae7gSdGTfHSZ4bWMiaZI_GqLPVUJicWMB3KIJcWBGpxKsrdYgc" alt="Residential house roof equipped with solar panels" class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]" data-stitch-original-src="d3d51cdbff6c8f7e===../../images/asb_solar_house.jpg">
+        <div class="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
+          <article class="group relative overflow-hidden rounded-[20px] sm:rounded-[26px] min-h-[320px] sm:min-h-[420px] lg:min-h-[540px] flex flex-col justify-between p-6 sm:p-8 lg:p-11 bg-slate-200">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbBccQAUDoMJpM2SZogTxs0EEsvRP00tHSh_7D5-DWrT5mrPYC-JqZCXyZfN9a3NiYlTHjOg4-_P2wr5JHLSGwHuuXxtoPRNFEqx-ilgEwVPV0GhFWurPGxO-c5KB424cWUNTy8jsIFsfVELaOqWCXUzC7QhML3nOcdvZb1uM34fnnP-DM9l0YjqYdSywmCF4obI4x4ae7gSdGTfHSZ4bWMiaZI_GqLPVUJicWMB3KIJcWBGpxKsrdYgc" alt="Residential house roof equipped with solar panels" class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]">
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/15"></div>
 
-            <h3 class="relative z-10 text-[24px] sm:text-[28px] font-normal tracking-[-0.02em] leading-tight text-white">
+            <h3 class="relative z-10 text-[24px] sm:text-[30px] lg:text-[38px] font-normal tracking-[-0.02em] leading-tight text-white">
               House
             </h3>
 
             <div class="relative z-10">
-              <a href="#advantages" class="inline-flex items-center gap-2.5 rounded-xl bg-white px-4 py-3 sm:px-5 sm:py-3.5 text-[13px] sm:text-[14px] font-medium text-[#111827] shadow-md hover:bg-slate-50 active:scale-[0.98] transition">
+              <a href="#advantages" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl bg-white px-4 py-3 sm:px-5 sm:py-3.5 lg:px-7 lg:py-4.5 text-[13px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-md hover:bg-slate-50 active:scale-[0.98] transition">
                 <span>Learn More</span>
-                <svg class="h-4 w-4 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14"></path>
                   <path d="m12 5 7 7-7 7"></path>
                 </svg>
@@ -184,18 +273,18 @@
             </div>
           </article>
 
-          <article id="commercial" class="group relative overflow-hidden rounded-[16px] sm:rounded-[20px] min-h-[280px] sm:min-h-[340px] lg:min-h-[380px] flex flex-col justify-between p-6 sm:p-8 bg-sky-700">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZ-LfBchKIPmwTqLWpyuaBphgEaw-cmEvd5QH8kT1ZsxFewVP8izyXpbWzzHd6AK3iTfHA5_5hiG361U6S11EHcd4KPBnjZn68kGsgvaBdxB4uLVOJOis5aAKoDo_V4o268xa7UZ6z1fHcpxmUijQQeBXHQ8o0MSi1Unfyvf-MRcEM2_sa3FhzQ5XNjV4ZEeEQavO0jwDrsYL8HGvgdvlcDQi3DyBdc6GqmuhAUOPUzFLnIIBV2JvIG_hzuynT" alt="Large-scale commercial solar panel array installation" class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]" data-stitch-original-src="1037fdf5b65d0536===../../images/asb_solar_commercial.jpg">
+          <article id="commercial" class="group relative overflow-hidden rounded-[20px] sm:rounded-[26px] min-h-[320px] sm:min-h-[420px] lg:min-h-[540px] flex flex-col justify-between p-6 sm:p-8 lg:p-11 bg-sky-700">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGDCyVt7MjiKgVllqRcAsPm49ehQ-elTkDzRoYhSRdLOWAVUFR0EeTu-zsGUMs-Z62FrJFe6RO5ntbVCt2RQ57gH_Ct6gOitrQaCgF47GgIEtiEiz6KuKpZ8QRHzPj0hn3TtrPH2WaKeJHVhrsQsTM7qGUQacII2PlqkV3Gf1skqj5Ld3aGS0AW-mv8FRBdNzydkxf9T5VjSDMOGTaZetUXc4KymBCIDdZo-mB0WbSxqbmqz_DB8GZ2c2IpoXK" alt="Large-scale commercial solar panel array installation" class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]">
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/15"></div>
 
-            <h3 class="relative z-10 text-[24px] sm:text-[28px] font-normal tracking-[-0.02em] leading-tight text-white">
+            <h3 class="relative z-10 text-[24px] sm:text-[30px] lg:text-[38px] font-normal tracking-[-0.02em] leading-tight text-white">
               Commercial facilities
             </h3>
 
             <div class="relative z-10">
-              <a href="#advantages" class="inline-flex items-center gap-2.5 rounded-xl bg-white px-4 py-3 sm:px-5 sm:py-3.5 text-[13px] sm:text-[14px] font-medium text-[#111827] shadow-md hover:bg-slate-50 active:scale-[0.98] transition">
+              <a href="#advantages" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl bg-white px-4 py-3 sm:px-5 sm:py-3.5 lg:px-7 lg:py-4.5 text-[13px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-md hover:bg-slate-50 active:scale-[0.98] transition">
                 <span>Learn More</span>
-                <svg class="h-4 w-4 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14"></path>
                   <path d="m12 5 7 7-7 7"></path>
                 </svg>
@@ -207,124 +296,124 @@
     </section>
 
     <!-- 4. Advantages Section -->
-    <section id="advantages" aria-label="Advantages" class="w-full bg-white px-5 py-10 sm:px-10 sm:py-14 lg:py-16">
-      <div class="w-full border-t border-slate-200 pt-8 sm:pt-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
+    <section id="advantages" aria-label="Advantages" class="w-full bg-white px-5 py-14 sm:px-10 sm:py-18 lg:px-14 lg:py-24">
+      <div class="w-full border-t border-slate-200 pt-10 sm:pt-14 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
         <div class="md:col-span-6">
-          <p class="text-[12px] sm:text-[13px] font-semibold tracking-[0.04em] uppercase text-[#2F80ED]">
+          <p class="text-[12px] sm:text-[13px] lg:text-[15px] font-semibold tracking-[0.04em] uppercase text-[#2F80ED]">
             ADVANTAGES
           </p>
         </div>
 
         <div class="md:col-span-6 divide-y divide-slate-200 border-b border-slate-200" id="advantages-accordion">
-          <div class="pb-5 pt-0" data-accordion-item>
+          <div class="pb-7 pt-0" data-accordion-item>
             <button type="button" aria-expanded="true" class="flex w-full items-center justify-between gap-4 py-2 text-left cursor-pointer group">
-              <span class="text-[17px] sm:text-[19px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+              <span class="text-[18px] sm:text-[21px] lg:text-[25px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
                 Saves money on electricity bills
               </span>
-              <span class="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
-                <svg class="h-4 w-4 transition-transform duration-200 rotate-45" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <span class="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                <svg class="h-4 w-4 lg:h-5 lg:w-5 transition-transform duration-200 rotate-45" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
                   <path d="M12 5v14"></path>
                   <path d="M5 12h14"></path>
                 </svg>
               </span>
             </button>
-            <div class="pt-2 pr-12" data-panel>
-              <p class="text-[14px] sm:text-[15px] leading-[1.55] text-[#4B5563]">
+            <div class="pt-3 pr-14" data-panel>
+              <p class="text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.55] text-[#4B5563]">
                 Solar energy is a clean and renewable form of energy, unlike fossil fuels that release harmful emissions. By installing solar panels, individuals and businesses contribute to a greener future and a cleaner environment
               </p>
             </div>
           </div>
 
-          <div class="py-3.5 sm:py-4" data-accordion-item>
+          <div class="py-5 sm:py-6" data-accordion-item>
             <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
-              <span class="text-[17px] sm:text-[19px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+              <span class="text-[18px] sm:text-[21px] lg:text-[25px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
                 Renewable and sustainable energy source
               </span>
-              <span class="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
-                <svg class="h-4 w-4 transition-transform duration-200" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <span class="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                <svg class="h-4 w-4 lg:h-5 lg:w-5 transition-transform duration-200" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
                   <path d="M12 5v14"></path>
                   <path d="M5 12h14"></path>
                 </svg>
               </span>
             </button>
-            <div class="pt-2 pr-12 hidden" data-panel>
-              <p class="text-[14px] sm:text-[15px] leading-[1.55] text-[#4B5563]">
+            <div class="pt-3 pr-14 hidden" data-panel>
+              <p class="text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.55] text-[#4B5563]">
                 Morocco benefits from abundant year-round sunshine, giving homes and businesses a reliable, inexhaustible source of clean electricity.
               </p>
             </div>
           </div>
 
-          <div class="py-3.5 sm:py-4" data-accordion-item>
+          <div class="py-5 sm:py-6" data-accordion-item>
             <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
-              <span class="text-[17px] sm:text-[19px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+              <span class="text-[18px] sm:text-[21px] lg:text-[25px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
                 Long-term investment
               </span>
-              <span class="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
-                <svg class="h-4 w-4 transition-transform duration-200" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <span class="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                <svg class="h-4 w-4 lg:h-5 lg:w-5 transition-transform duration-200" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
                   <path d="M12 5v14"></path>
                   <path d="M5 12h14"></path>
                 </svg>
               </span>
             </button>
-            <div class="pt-2 pr-12 hidden" data-panel>
-              <p class="text-[14px] sm:text-[15px] leading-[1.55] text-[#4B5563]">
+            <div class="pt-3 pr-14 hidden" data-panel>
+              <p class="text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.55] text-[#4B5563]">
                 High-efficiency solar installations increase property value and lock in predictable energy costs for decades.
               </p>
             </div>
           </div>
 
-          <div class="py-3.5 sm:py-4" data-accordion-item>
+          <div class="py-5 sm:py-6" data-accordion-item>
             <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
-              <span class="text-[17px] sm:text-[19px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+              <span class="text-[18px] sm:text-[21px] lg:text-[25px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
                 Positive environmental impact
               </span>
-              <span class="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
-                <svg class="h-4 w-4 transition-transform duration-200" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <span class="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                <svg class="h-4 w-4 lg:h-5 lg:w-5 transition-transform duration-200" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
                   <path d="M12 5v14"></path>
                   <path d="M5 12h14"></path>
                 </svg>
               </span>
             </button>
-            <div class="pt-2 pr-12 hidden" data-panel>
-              <p class="text-[14px] sm:text-[15px] leading-[1.55] text-[#4B5563]">
+            <div class="pt-3 pr-14 hidden" data-panel>
+              <p class="text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.55] text-[#4B5563]">
                 Each solar system significantly lowers carbon emissions and reduces reliance on conventional grid power.
               </p>
             </div>
           </div>
 
-          <div class="py-3.5 sm:py-4" data-accordion-item>
+          <div class="py-5 sm:py-6" data-accordion-item>
             <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
-              <span class="text-[17px] sm:text-[19px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+              <span class="text-[18px] sm:text-[21px] lg:text-[25px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
                 Low maintenance
               </span>
-              <span class="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
-                <svg class="h-4 w-4 transition-transform duration-200" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <span class="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                <svg class="h-4 w-4 lg:h-5 lg:w-5 transition-transform duration-200" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
                   <path d="M12 5v14"></path>
                   <path d="M5 12h14"></path>
                 </svg>
               </span>
             </button>
-            <div class="pt-2 pr-12 hidden" data-panel>
-              <p class="text-[14px] sm:text-[15px] leading-[1.55] text-[#4B5563]">
+            <div class="pt-3 pr-14 hidden" data-panel>
+              <p class="text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.55] text-[#4B5563]">
                 With no moving parts and durable weather-tested panels, routine cleaning and simple inspections keep systems performing smoothly.
               </p>
             </div>
           </div>
 
-          <div class="py-3.5 sm:py-4" data-accordion-item>
+          <div class="py-5 sm:py-6" data-accordion-item>
             <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
-              <span class="text-[17px] sm:text-[19px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+              <span class="text-[18px] sm:text-[21px] lg:text-[25px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
                 Good ROI
               </span>
-              <span class="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
-                <svg class="h-4 w-4 transition-transform duration-200" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <span class="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                <svg class="h-4 w-4 lg:h-5 lg:w-5 transition-transform duration-200" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
                   <path d="M12 5v14"></path>
                   <path d="M5 12h14"></path>
                 </svg>
               </span>
             </button>
-            <div class="pt-2 pr-12 hidden" data-panel>
-              <p class="text-[14px] sm:text-[15px] leading-[1.55] text-[#4B5563]">
+            <div class="pt-3 pr-14 hidden" data-panel>
+              <p class="text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.55] text-[#4B5563]">
                 Monthly utility savings rapidly offset installation costs, delivering strong, measurable returns over the lifetime of your system.
               </p>
             </div>
@@ -334,21 +423,21 @@
     </section>
 
     <!-- 5. Energy Generated Banner Section -->
-    <div class="px-3 py-8 sm:px-6 sm:py-12">
-      <section id="learn-more" aria-label="Solar Energy Generated" class="relative w-full overflow-hidden rounded-[20px] sm:rounded-[24px] bg-slate-200 pt-12 sm:pt-16 px-5 sm:px-10 flex flex-col items-center justify-between">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBA0b-Q0wkalhB7doCkOXTRmbc-OlzT2CJGljcl2F8yzs07lelAkKhYMYSSErBTy7vtOv84QwUnPQS_-fkRCRFsdjRDx16-blL-xrZ64pVIJMvKmmZGj6NK48Xlx1vCfIwc_em5SQyMI7PN1Y06SADBolZwIBS0aCA0bRmsrMQOaQ3mDs0tL6qrILzT-XyRqnln2bfnPeouyFxOgMK7fMbcc-CLj6BRT1xWGnJ6jifIL09nPnaE57A-pRsYkY5s7PpcVQ" alt="Lush green mountain cliffs and waterfall under a bright misty sky" class="absolute inset-0 h-full w-full object-cover object-center" data-stitch-original-src="90b07ab1ec7487ad===../../images/asb_solar_nature_banner.jpg">
+    <div class="px-3 py-10 sm:px-6 sm:py-14 lg:px-5 lg:py-16">
+      <section id="learn-more" aria-label="Solar Energy Generated" class="relative w-full overflow-hidden rounded-[20px] sm:rounded-[28px] bg-slate-200 pt-16 sm:pt-22 lg:pt-28 px-5 sm:px-10 flex flex-col items-center justify-between">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUJDQk-2dN_PHgDyQdxx_8RFnDVL_6OWftlpie_pWaPXLegpZm6xHj2N79rx87W1fAX8GuwV_w2mW_r2ZY7Pv0q_ddy7Vtusz7VYEEeAkaTxWMzu3qz5fqUE8LWRMzWwjIiW-jDW_zyCeojyigiWNeE9AzTIQj25OVFBK-G-bP5HAaRdABM7Rh2XZ0k6PqeS5UaD5V7Q4JFUXLNgl2orzYXfwU3Qu8nntTOGZmMseCG-IN3iPlEDi1v58HEaYF9R94ew" alt="Lush green mountain cliffs and waterfall under a bright misty sky" class="absolute inset-0 h-full w-full object-cover object-center">
 
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-white/75 via-white/35 to-transparent"></div>
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-white/75 via-white/35 to-transparent"></div>
 
         <div class="relative z-10 flex flex-col items-center text-center">
-          <h2 class="max-w-[780px] text-[24px] sm:text-[30px] lg:text-[34px] font-normal tracking-[-0.02em] leading-[1.2] text-[#111827]">
+          <h2 class="max-w-[960px] text-[26px] sm:text-[36px] lg:text-[48px] font-normal tracking-[-0.02em] leading-[1.18] text-[#111827]">
             Are you ready not to pay for electricity anymore?
           </h2>
 
-          <div class="mt-5 sm:mt-6">
-            <a href="#contact" class="inline-flex items-center gap-2.5 rounded-xl bg-white px-5 py-3 text-[13px] sm:text-[14px] font-medium text-[#111827] shadow-md hover:bg-slate-50 active:scale-[0.98] transition">
+          <div class="mt-6 sm:mt-8">
+            <a href="#contact" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl bg-white px-5 py-3 lg:px-7 lg:py-4 text-[13px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-md hover:bg-slate-50 active:scale-[0.98] transition">
               <span>Learn More</span>
-              <svg class="h-4 w-4 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"></path>
                 <path d="m12 5 7 7-7 7"></path>
               </svg>
@@ -356,31 +445,31 @@
           </div>
         </div>
 
-        <div class="relative z-10 mt-8 sm:mt-10 w-full max-w-[360px] sm:max-w-[390px] rounded-t-[20px] sm:rounded-t-[24px] bg-[#2F80ED] px-6 pt-7 pb-7 sm:px-8 sm:pt-8 sm:pb-8 text-center text-white shadow-xl">
-          <p class="text-[13px] sm:text-[14px] font-normal text-white/90">
+        <div class="relative z-10 mt-12 sm:mt-16 lg:mt-20 w-full max-w-[400px] sm:max-w-[480px] lg:max-w-[520px] rounded-t-[24px] sm:rounded-t-[28px] bg-[#2F80ED] px-6 pt-9 pb-9 sm:px-10 sm:pt-11 sm:pb-11 text-center text-white shadow-xl">
+          <p class="text-[13px] sm:text-[15px] lg:text-[16px] font-normal text-white/90">
             Solar energy generated:
           </p>
 
-          <div class="mt-2 flex items-baseline justify-center gap-1.5">
-            <span id="energy-value" class="text-[44px] sm:text-[52px] font-medium leading-none tracking-[-0.03em] tabular-nums">
+          <div class="mt-3 flex items-baseline justify-center gap-2">
+            <span id="energy-value" class="text-[50px] sm:text-[62px] lg:text-[74px] font-medium leading-none tracking-[-0.03em] tabular-nums">
               50
             </span>
-            <span class="text-[14px] sm:text-[15px] font-normal text-white/90">
+            <span class="text-[14px] sm:text-[16px] lg:text-[18px] font-normal text-white/90">
               kw/h
             </span>
           </div>
 
-          <div class="mt-6 flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Energy timeframe">
-            <button type="button" role="tab" aria-selected="true" data-period="today" data-value="50" class="rounded-full px-4 py-1.5 text-[13px] font-medium bg-white text-[#111827] transition cursor-pointer">
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3" role="tablist" aria-label="Energy timeframe">
+            <button type="button" role="tab" aria-selected="true" data-period="today" data-value="50" class="rounded-full px-5 py-2 text-[13px] lg:text-[15px] font-medium bg-white text-[#111827] transition cursor-pointer">
               Today
             </button>
-            <button type="button" role="tab" aria-selected="false" data-period="week" data-value="350" class="rounded-full px-4 py-1.5 text-[13px] font-normal border border-white/55 text-white/95 hover:bg-white/10 transition cursor-pointer">
+            <button type="button" role="tab" aria-selected="false" data-period="week" data-value="350" class="rounded-full px-5 py-2 text-[13px] lg:text-[15px] font-normal border border-white/55 text-white/95 hover:bg-white/10 transition cursor-pointer">
               Week
             </button>
-            <button type="button" role="tab" aria-selected="false" data-period="month" data-value="1,480" class="rounded-full px-4 py-1.5 text-[13px] font-normal border border-white/55 text-white/95 hover:bg-white/10 transition cursor-pointer">
+            <button type="button" role="tab" aria-selected="false" data-period="month" data-value="1,480" class="rounded-full px-5 py-2 text-[13px] lg:text-[15px] font-normal border border-white/55 text-white/95 hover:bg-white/10 transition cursor-pointer">
               Month
             </button>
-            <button type="button" role="tab" aria-selected="false" data-period="year" data-value="18,250" class="rounded-full px-4 py-1.5 text-[13px] font-normal border border-white/55 text-white/95 hover:bg-white/10 transition cursor-pointer">
+            <button type="button" role="tab" aria-selected="false" data-period="year" data-value="18,250" class="rounded-full px-5 py-2 text-[13px] lg:text-[15px] font-normal border border-white/55 text-white/95 hover:bg-white/10 transition cursor-pointer">
               Year
             </button>
           </div>
@@ -389,19 +478,19 @@
     </div>
 
     <!-- 6. Footer Section -->
-    <footer id="contact" aria-label="ASB SOLAR Footer" class="w-full bg-white px-5 pt-10 pb-0 sm:px-10 sm:pt-12 overflow-hidden">
-      <div class="w-full border-t border-slate-200 pt-7 sm:pt-9">
+    <footer id="contact" aria-label="ASB SOLAR Footer" class="w-full bg-white px-5 pt-12 pb-6 sm:px-10 sm:pt-16 lg:px-14 lg:pb-8 overflow-hidden">
+      <div class="w-full border-t border-slate-200 pt-9 sm:pt-12">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <a href="#top" class="inline-flex items-center gap-2 text-[#2F80ED] no-underline shrink-0">
-            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <a href="#top" class="inline-flex items-center gap-2.5 text-[#2F80ED] no-underline shrink-0">
+            <svg class="h-5 w-5 lg:h-6 lg:w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M13 2L4.09 12.69a1 1 0 0 0 .77 1.64H11v7.67l8.91-10.69a1 1 0 0 0-.77-1.64H13V2z"></path>
             </svg>
-            <span class="text-[18px] sm:text-[20px] font-semibold tracking-tight leading-none">
+            <span class="text-[18px] sm:text-[21px] lg:text-[24px] font-semibold tracking-tight leading-none">
               ASB SOLAR
             </span>
           </a>
 
-          <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-8 text-[13.5px] sm:text-[14px] font-medium text-[#111827]">
+          <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-10 text-[13.5px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827]">
             <a href="#residential" class="hover:text-[#2F80ED] transition-colors">Residential</a>
             <a href="#commercial" class="hover:text-[#2F80ED] transition-colors">Commercial</a>
             <a href="#about" class="hover:text-[#2F80ED] transition-colors">About Us</a>
@@ -409,9 +498,9 @@
           </nav>
 
           <div class="shrink-0">
-            <a href="#contact" class="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl bg-[#2F80ED] px-5 py-3 text-[13.5px] sm:text-[14px] font-medium text-white shadow-sm hover:bg-[#2563EB] active:scale-[0.98] transition">
+            <a href="#contact" class="inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-xl lg:rounded-2xl bg-[#2F80ED] px-5 py-3 lg:px-7 lg:py-4 text-[13.5px] sm:text-[15px] lg:text-[16px] font-medium text-white shadow-sm hover:bg-[#2563EB] active:scale-[0.98] transition">
               <span>Book a call</span>
-              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="h-4 w-4 lg:h-5 lg:w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"></path>
                 <path d="m12 5 7 7-7 7"></path>
               </svg>
@@ -419,7 +508,7 @@
           </div>
         </div>
 
-        <div class="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-3 items-center gap-2 text-[13px] text-[#9CA3AF]">
+        <div class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-3 items-center gap-2 text-[13px] lg:text-[15px] text-[#9CA3AF]">
           <div>
             <a href="#privacy" class="hover:text-[#4B5563] transition-colors">Privacy policy</a>
           </div>
@@ -429,23 +518,23 @@
           <div class="hidden sm:block" aria-hidden="true"></div>
         </div>
 
-        <div class="mt-6 sm:mt-8 flex items-start justify-between gap-6">
+        <div class="mt-8 sm:mt-10 flex items-start justify-between gap-6">
           <div>
-            <p class="text-[12.5px] sm:text-[13px] text-[#9CA3AF]">Designed by:</p>
-            <p class="mt-1 text-[14px] sm:text-[15px] font-medium text-[#111827]">Abdessamad.</p>
+            <p class="text-[12.5px] sm:text-[14px] text-[#9CA3AF]">Designed by:</p>
+            <p class="mt-1 text-[14px] sm:text-[16px] font-medium text-[#111827]">Abdessamad.</p>
           </div>
 
           <div class="text-right">
-            <p class="text-[12.5px] sm:text-[13px] text-[#9CA3AF]">Development:</p>
-            <p class="mt-1 text-[14px] sm:text-[15px] font-medium text-[#111827]">Abdessamad.</p>
+            <p class="text-[12.5px] sm:text-[14px] text-[#9CA3AF]">Development:</p>
+            <p class="mt-1 text-[14px] sm:text-[16px] font-medium text-[#111827]">Abdessamad.</p>
           </div>
         </div>
 
-        <div class="mt-8 sm:mt-10 flex items-center justify-center gap-3 sm:gap-6 text-[#2F80ED] select-none pb-2 sm:pb-3" aria-hidden="true">
-          <svg class="shrink-0 w-[clamp(2.2rem,10.5vw,9rem)] h-[clamp(2.2rem,10.5vw,9rem)]" viewBox="0 0 24 24" fill="currentColor">
+        <div class="mt-10 sm:mt-14 flex items-center justify-center gap-3 sm:gap-6 text-[#2F80ED] select-none pb-2" aria-hidden="true">
+          <svg class="shrink-0 w-[clamp(2.2rem,9.8vw,9.5rem)] h-[clamp(2.2rem,9.8vw,9.5rem)]" viewBox="0 0 24 24" fill="currentColor">
             <path d="M13 2L4.09 12.69a1 1 0 0 0 .77 1.64H11v7.67l8.91-10.69a1 1 0 0 0-.77-1.64H13V2z"></path>
           </svg>
-          <span class="font-semibold tracking-[-0.04em] leading-[0.82] whitespace-nowrap text-[clamp(2.5rem,13.5vw,11.2rem)]">
+          <span class="font-semibold tracking-[-0.04em] leading-[0.88] whitespace-nowrap text-[clamp(2.5rem,12.5vw,12rem)]">
             ASB SOLAR
           </span>
         </div>
@@ -516,10 +605,10 @@
         tab.addEventListener('click', function () {
           tabs.forEach(function (t) {
             t.setAttribute('aria-selected', 'false');
-            t.className = 'rounded-full px-4 py-1.5 text-[13px] font-normal border border-white/55 text-white/95 hover:bg-white/10 transition cursor-pointer';
+            t.className = 'rounded-full px-5 py-2 text-[13px] lg:text-[15px] font-normal border border-white/55 text-white/95 hover:bg-white/10 transition cursor-pointer';
           });
           tab.setAttribute('aria-selected', 'true');
-          tab.className = 'rounded-full px-4 py-1.5 text-[13px] font-medium bg-white text-[#111827] transition cursor-pointer';
+          tab.className = 'rounded-full px-5 py-2 text-[13px] lg:text-[15px] font-medium bg-white text-[#111827] transition cursor-pointer';
           if (valueEl) {
             valueEl.textContent = tab.getAttribute('data-value') || '50';
           }
@@ -527,6 +616,5 @@
       });
     })();
   </script>
-
 
 </body></html>
