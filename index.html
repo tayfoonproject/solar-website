@@ -1,735 +1,723 @@
-<!DOCTYPE html>
-<!-- ABDESSAMAD — Solar Energy, Morocco · index.html 
-     Merged: Hero + About/Stats + Services -->
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ABDESSAMAD — Solar Energy in Morocco</title>
-<meta name="description" content="ABDESSAMAD installs solar power for homes, businesses and farms across Morocco. 14 years of work, 380 clients, 50 specialists in clean energy.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101815'/%3E%3Cpath d='M35 10 17 36h12l-3 18 21-28H34l1-16z' fill='%23ffffff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* ============ TOKENS (shared) ============ */
-:root{
-  --bg:#f3f2ee;
-  --ink:#101815;
-  --ink-2:#14181d;
-  --muted:#9aa1a9;
-  --accent:#4c5df5;        /* hero periwinkle: arrows, focus */
-  --accent-soft:#8fa0ff;
-  --blue:#3f83f8;          /* about azure: kicker, numbers, button */
-  --blue-deep:#1f66e0;
-  --blue-line:#a9c7fa;
-  --amber:#f5b544;         /* faint sun wash */
-  --glass:rgba(255,255,255,.14);
-  --radius:28px;
-  --pad:clamp(20px,3.4vw,48px);
-  --font:'Inter Tight',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scrollbar-width:thin;scrollbar-color:#22302a #eceae4}
-::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-track{background:#eceae4}
-::-webkit-scrollbar-thumb{background:#22302a;border-radius:99px;border:2px solid #eceae4}
-::-webkit-scrollbar-thumb:hover{background:var(--accent)}
-::selection{background:var(--accent);color:#fff}
-body{
-  background:var(--bg);
-  font-family:var(--font);
-  color:var(--ink);
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-  overflow-x:hidden;
-}
-body.locked{overflow:hidden}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 
-/* ============ AMBIENT PAGE BACKGROUND ============ */
-.ambient{
-  position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(46% 38% at 88% 6%, rgba(245,181,68,.14), rgba(245,181,68,0) 70%),
-    radial-gradient(52% 44% at 4% 96%, rgba(63,131,248,.10), rgba(63,131,248,0) 72%);
-  animation:wash 26s ease-in-out infinite alternate;
-}
-.texture{
-  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-@keyframes wash{
-  from{transform:translate3d(0,0,0) scale(1)}
-  to{transform:translate3d(-2%,1.5%,0) scale(1.06)}
-}
 
-/* ============ PAGE / HERO CARD ============ */
-.page{padding:18px;position:relative;z-index:2}
-.hero{
-  position:relative;
-  height:calc(100svh - 36px);
-  min-height:620px;
-  border-radius:var(--radius);
-  overflow:hidden;
-  isolation:isolate;
-  background:#1d3a4a;
-}
 
-/* ---- hero media ---- */
-.hero-media{position:absolute;inset:0;z-index:0}
-.media-fallback{
-  position:absolute;inset:0;
-  background:
-    radial-gradient(60% 50% at 82% 12%, rgba(255,214,140,.38), rgba(255,214,140,0) 70%),
-    linear-gradient(158deg,#2c5038 0%,#1e3d4d 46%,#33586e 72%,#5d8199 100%);
-}
-.photo-wrap{
-  position:absolute;inset:-24px;
-  transform:scale(1.07);
-  will-change:transform;
-}
-.photo-wrap img{
-  width:100%;height:100%;object-fit:cover;display:block;
-  opacity:0;transition:opacity 1.4s ease;
-  animation:drift 32s ease-in-out infinite alternate;
-}
-.photo-wrap img.loaded{opacity:1}
-.scrim{
-  position:absolute;inset:0;
-  background:
-    linear-gradient(180deg,rgba(8,12,10,.34) 0%,rgba(8,12,10,0) 22%,rgba(8,12,10,0) 44%,rgba(8,12,10,.62) 100%),
-    linear-gradient(100deg,rgba(8,12,10,.30) 0%,rgba(8,12,10,0) 55%);
-}
-.grain{
-  position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+Icône HTML
+asb_solar_landing_page-v2
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASB SOLAR — Solar Energy Solutions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #ffffff;
+      color: #111827;
+    }
+    [hidden] {
+      display: none !important;
+    }
 
-/* ---- hero nav ---- */
-.nav{
-  position:absolute;top:0;left:0;right:0;z-index:7;
-  display:flex;align-items:center;gap:28px;
-  padding:22px var(--pad);
-  color:#fff;
-  animation:fadeDown .8s .15s cubic-bezier(.2,.7,.2,1) both;
-}
-.brand{
-  display:flex;align-items:center;gap:10px;
-  color:#fff;text-decoration:none;
-  font-size:19px;font-weight:600;letter-spacing:.01em;
-}
-.brand svg{width:20px;height:20px;flex-shrink:0}
-.links{display:flex;gap:36px;margin-left:clamp(8px,4vw,64px)}
-.links a{
-  color:rgba(255,255,255,.92);text-decoration:none;
-  font-size:15px;font-weight:400;
-  padding:6px 2px;position:relative;
-}
-.links a::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;
-  background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .3s ease;
-}
-.links a:hover::after{transform:scaleX(1)}
-.nav-right{margin-left:auto;display:flex;align-items:center;gap:18px}
-.clock{
-  font-size:12.5px;letter-spacing:.08em;white-space:nowrap;
-  color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums;
-}
-.burger{
-  width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
-  background:rgba(255,255,255,.95);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  transition:transform .3s ease,background .3s ease;
-  position:relative;z-index:9;flex-shrink:0;
-}
-.burger:hover{transform:scale(1.07);background:#fff}
-.burger span{
-  display:block;width:18px;height:2px;border-radius:2px;background:#101815;
-  transition:transform .35s ease,opacity .25s ease;
-}
-.burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-.burger.open span:nth-child(2){opacity:0;transform:scaleX(.2)}
-.burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+    /* Hero Image: Slow, grounding one-shot zoom-out then gentle zoom-in settle */
+    @keyframes heroImageBreatheSettle {
+      0% {
+        transform: scale(1.11);
+      }
+      55% {
+        transform: scale(1.0);
+      }
+      100% {
+        transform: scale(1.035);
+      }
+    }
 
-/* ---- hero menu overlay ---- */
-.menu{
-  position:absolute;inset:0;z-index:6;
-  background:rgba(9,14,12,.80);
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-  display:flex;align-items:center;
-  padding:70px var(--pad) 30px;
-  opacity:0;visibility:hidden;
-  transition:opacity .45s ease,visibility .45s ease;
-}
-.menu.open{opacity:1;visibility:visible}
-.menu-inner{width:100%;max-width:780px;color:#fff}
-.menu-kicker{
-  font-size:12px;letter-spacing:.24em;text-transform:uppercase;
-  color:rgba(255,255,255,.55);margin-bottom:16px;
-}
-.menu-link{
-  display:flex;align-items:center;gap:22px;width:100%;
-  border-top:1px solid rgba(255,255,255,.14);
-  padding:20px 4px;color:#fff;text-decoration:none;
-  transition:padding .3s ease;
-}
-.menu-link:last-of-type{border-bottom:1px solid rgba(255,255,255,.14)}
-.menu-link:hover{padding-left:16px}
-.menu-link .idx{font-size:12px;letter-spacing:.12em;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
-.menu-link .txt{
-  display:flex;flex-direction:column;
-  font-size:clamp(26px,4vw,40px);font-weight:500;letter-spacing:-.02em;line-height:1.1;
-}
-.menu-link .txt small{font-size:13px;font-weight:400;letter-spacing:0;color:rgba(255,255,255,.6);margin-top:5px}
-.menu-link svg{
-  width:26px;height:26px;margin-left:auto;flex-shrink:0;
-  color:rgba(255,255,255,.5);transition:transform .3s ease,color .3s ease;
-}
-.menu-link:hover svg{transform:translateX(6px);color:var(--accent-soft)}
-.menu.open .menu-link{animation:riseIn .55s cubic-bezier(.2,.7,.2,1) both}
-.menu.open .menu-link:nth-of-type(1){animation-delay:.08s}
-.menu.open .menu-link:nth-of-type(2){animation-delay:.16s}
-.menu-foot{
-  display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:26px;
-  font-size:13px;color:rgba(255,255,255,.65);
-}
-.menu-foot a{color:#fff;text-decoration:underline;text-underline-offset:3px}
-.menu-foot .clock{font-size:12px}
+    .hero-bg-animate {
+      transform: scale(1.11);
+      will-change: transform;
+      animation: heroImageBreatheSettle 9.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
 
-/* ---- hero bottom content ---- */
-.hero-content{
-  position:absolute;left:0;right:0;bottom:0;z-index:4;
-  display:flex;align-items:flex-end;justify-content:space-between;gap:28px;
-  padding:0 var(--pad) var(--pad);
-}
-.hero-copy{max-width:1200px;min-width:0}
-.chip{
-  display:inline-block;
-  background:var(--glass);
-  border:1px solid rgba(255,255,255,.22);
-  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
-  border-radius:14px;padding:14px 18px;
-  color:#fff;font-size:14.5px;line-height:1.45;
-  max-width:540px;margin-bottom:26px;
-  animation:riseIn .8s .45s cubic-bezier(.2,.7,.2,1) both;
-}
-h1{
-  color:#fff;font-weight:500;
-  font-size:clamp(42px,5.5vw,84px);
-  line-height:1.04;letter-spacing:-.025em;
-  max-width:1200px;
-}
-h1 .line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
-h1 .line>span{display:block;animation:lineUp .95s cubic-bezier(.2,.7,.2,1) both}
-h1 .line:nth-child(1)>span{animation-delay:.55s}
-h1 .line:nth-child(2)>span{animation-delay:.68s}
-.cta{
-  display:inline-flex;align-items:center;gap:10px;flex-shrink:0;
-  background:#fff;color:#101815;border:0;border-radius:999px;
-  padding:15px 24px;font-size:15px;font-weight:500;cursor:pointer;
-  text-decoration:none;white-space:nowrap;
-  box-shadow:0 12px 32px rgba(0,0,0,.28);
-  transition:transform .3s ease,box-shadow .3s ease;
-  animation:riseIn .8s .85s cubic-bezier(.2,.7,.2,1) both;
-}
-.cta:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.32)}
-.cta:active{transform:translateY(-1px) scale(.98)}
-.cta svg{width:18px;height:18px;color:var(--accent);transition:transform .3s ease}
-.cta:hover svg{transform:translateX(4px)}
+    /* Soft Luxury Fade-In for Header Elements & Action Button */
+    @keyframes heroSoftFade {
+      0% {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-/* ============ SECTION 02: ABOUT / STATS ============ */
-.about{position:relative}
-.wrap{
-  max-width:1440px;margin:0 auto;
-  padding:clamp(64px,8.8vw,120px) clamp(20px,4.5vw,64px);
-}
-.kicker{
-  display:inline-flex;align-items:center;gap:10px;
-  color:var(--blue);font-size:13px;font-weight:500;
-  letter-spacing:.18em;text-transform:uppercase;
-}
-.kicker::before{
-  content:"";width:22px;height:1.5px;background:var(--blue);
-  transform-origin:left;
-}
-h2{
-  margin-top:18px;
-  max-width:1060px;
-  font-size:clamp(28px,2.8vw,40px);
-  font-weight:500;line-height:1.16;letter-spacing:-.02em;
-  color:var(--ink-2);
-}
-h2 .line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
-h2 .line>span{display:block}
-.stats{
-  display:flex;justify-content:space-between;align-items:baseline;
-  gap:40px;flex-wrap:wrap;
-  margin-top:clamp(48px,5.5vw,84px);
-}
-.stat{
-  display:flex;align-items:baseline;gap:18px;
-  transition:transform .35s cubic-bezier(.2,.7,.2,1);
-}
-.stat:hover{transform:translateY(-5px)}
-.stat .num{
-  font-size:clamp(88px,12vw,172px);
-  font-weight:500;line-height:1;letter-spacing:-.025em;
-  color:var(--blue);
-  font-variant-numeric:tabular-nums;
-  transition:color .35s ease;
-}
-.stat:hover .num{color:var(--blue-deep)}
-.stat .lbl{
-  font-size:15px;color:var(--muted);white-space:nowrap;
-  transition:color .35s ease;
-}
-.stat:hover .lbl{color:#5d656e}
-.more{
-  display:inline-flex;align-items:center;gap:10px;
-  margin-top:clamp(44px,4.8vw,68px);
-  padding:16px 26px;
-  border:1px solid var(--blue-line);border-radius:12px;
-  background:transparent;color:var(--blue);
-  font-size:15px;font-weight:500;text-decoration:none;
-  transition:background .3s ease,color .3s ease,border-color .3s ease,transform .3s ease,box-shadow .3s ease;
-}
-.more svg{width:17px;height:17px;transition:transform .3s ease}
-.more:hover{
-  background:var(--blue);border-color:var(--blue);color:#fff;
-  transform:translateY(-2px);
-  box-shadow:0 14px 30px rgba(63,131,248,.28);
-}
-.more:hover svg{transform:translateX(4px)}
-.more:active{transform:translateY(0) scale(.98)}
+    @keyframes heroCtaSoftFade {
+      0% {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-/* ============ SECTION 03: SERVICES ============ */
-.services {
-  background: var(--bg);
-}
-.cards-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-top: clamp(48px, 5vw, 72px);
-}
-.card {
-  position: relative;
-  display: block;
-  border-radius: var(--radius);
-  overflow: hidden;
-  aspect-ratio: 1.35 / 1;
-  text-decoration: none;
-  isolation: isolate;
-}
-.card img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.8s cubic-bezier(.2,.7,.2,1);
-}
-.card:hover img {
-  transform: scale(1.04);
-}
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.15) 100%);
-  z-index: 1;
-  transition: opacity 0.4s ease;
-}
-.card-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  padding: clamp(24px, 3vw, 40px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.card h3 {
-  color: #fff;
-  font-size: clamp(24px, 2.4vw, 32px);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  margin: 0;
-  text-shadow: 0 2px 12px rgba(0,0,0,0.15);
-}
-.card-btn {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #fff;
-  color: var(--ink);
-  padding: 14px 22px;
-  border-radius: 14px;
-  font-size: 15px;
-  font-weight: 500;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.card-btn svg {
-  width: 16px;
-  height: 16px;
-  color: var(--blue);
-  transition: transform 0.3s ease;
-}
-.card:hover .card-btn {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.18);
-}
-.card:hover .card-btn svg {
-  transform: translateX(4px);
-}
+    .hero-header-fade {
+      opacity: 0;
+      animation: heroSoftFade 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
 
-/* ---- about & services entrance (JS-gated) ---- */
-.js .reveal{opacity:0}
-.js .in-view .reveal{animation:riseIn .8s cubic-bezier(.2,.7,.2,1) both}
-.js .in-view .kicker.reveal{animation-delay:.05s}
-.js .in-view .kicker.reveal::before{animation:grow .7s .35s cubic-bezier(.2,.7,.2,1) both}
-.js .in-view h2 .line>span{animation:lineUp .9s cubic-bezier(.2,.7,.2,1) both}
-.js .in-view h2 .line:nth-child(1)>span{animation-delay:.18s}
-.js .in-view h2 .line:nth-child(2)>span{animation-delay:.30s}
-.js .in-view .stats.reveal{animation-delay:.42s}
-.js .in-view .more.reveal{animation-delay:.58s}
-.js .in-view .cards-grid.reveal{animation-delay:.42s}
+    .hero-cta-fade {
+      opacity: 0;
+      animation: heroCtaSoftFade 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+    }
 
-/* ============ KEYFRAMES ============ */
-@keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
-@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes lineUp{from{opacity:0;transform:translateY(112%)}to{opacity:1;transform:none}}
-@keyframes drift{from{transform:scale(1)}to{transform:scale(1.05)}}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    /* Subtle typing caret */
+    .typing-caret::after {
+      content: "";
+      display: inline-block;
+      width: 1.5px;
+      height: 0.92em;
+      margin-left: 2px;
+      vertical-align: -0.08em;
+      background-color: currentColor;
+      opacity: 0.85;
+      animation: caretBlink 0.85s ease-in-out infinite;
+    }
 
-/* ============ RESPONSIVE ============ */
-@media (min-width:1280px){
-  h1{font-size:clamp(64px,5vw,74px)}
-}
-@media (max-width:1279px){
-  .hero-content{flex-direction:column;align-items:flex-start;gap:22px}
-  .chip{margin-bottom:20px}
-}
-@media (max-width:980px){
-  .links{display:none}
-}
-@media (max-width:760px){
-  .stats{flex-direction:column;align-items:flex-start;gap:26px}
-  .stat .num{font-size:clamp(72px,20vw,120px)}
-  .stat{gap:14px}
-  h2{font-size:clamp(26px,6.4vw,34px)}
-  .cards-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .card {
-    aspect-ratio: 1.5 / 1;
-  }
-}
-@media (max-width:680px){
-  .page{padding:12px}
-  .hero{height:calc(100svh - 24px);min-height:560px;border-radius:20px}
-  .clock{display:none}
-  .menu .clock{display:inline}
-  .nav{padding-top:16px}
-  .chip{font-size:13.5px;padding:12px 14px;border-radius:12px}
-  h1{font-size:clamp(38px,11vw,56px)}
-  .menu-link{padding:16px 4px;gap:16px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  h1 .line>span{transform:none}
-  .js .reveal{opacity:1}
-  .js .in-view h2 .line>span{transform:none;opacity:1}
-}
-</style>
+    @keyframes caretBlink {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg-animate,
+      .hero-header-fade,
+      .hero-cta-fade {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="bg-white text-[#111827] antialiased">
+  <div class="w-full max-w-[1440px] mx-auto">
 
-<div class="ambient" aria-hidden="true"></div>
-<div class="texture" aria-hidden="true"></div>
+    <!-- 1. Hero Section -->
+    <div id="top" class="px-3 pt-3 sm:px-6 sm:pt-5">
+      <section aria-label="ASB SOLAR Hero" class="relative w-full min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] overflow-hidden rounded-[20px] sm:rounded-[24px] bg-slate-900 flex flex-col justify-between">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbaP6u2DjoQKePza6Er_RCc2lAvKxv8e7a97v6zGvOtG0344Eku-6U4IRqVlNpO0S5HH-BMh2U90F7pcz6-wJkULQ_wuWMzCSc_DMX_oTpKKpqiO2W7L-m2-zDFjvZwJxa7I8CNSliSyyyvgXTywWZG4XSsHUlps_hjNMzw0076_1GQurMHuWthDaIcW-hHTP8K-WRsAaG9ZWYXJ-PXcbSpvDqY9mC3OiIQi6-e_8RtlbamMzpyL5dHObUfg" alt="Aerial view of solar panel arrays along the Moroccan coast" class="hero-bg-animate absolute inset-0 h-full w-full object-cover object-center">
 
-<div class="page">
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/55"></div>
 
-  <!-- ============ SECTION 01: HERO ============ -->
-  <section class="hero" id="top" aria-label="ABDESSAMAD solar energy hero">
+        <!-- Top Navigation Bar -->
+        <header class="hero-header-fade relative z-20 flex items-center justify-between px-5 pt-5 sm:px-10 sm:pt-7">
+          <div class="flex items-center gap-8 lg:gap-12">
+            <a href="#top" class="inline-flex items-center gap-2 text-white no-underline">
+              <svg class="h-5 w-5 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13 2L4.09 12.69a1 1 0 0 0 .77 1.64H11v7.67l8.91-10.69a1 1 0 0 0-.77-1.64H13V2z"></path>
+              </svg>
+              <span class="text-[18px] sm:text-[20px] font-semibold tracking-tight leading-none">
+                ASB SOLAR
+              </span>
+            </a>
 
-    <div class="hero-media" aria-hidden="true">
-      <div class="media-fallback"></div>
-      <div class="photo-wrap" id="photoWrap">
-        <img id="heroPhoto"
-             src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2400&q=80"
-             alt="" fetchpriority="high" decoding="async">
-      </div>
-      <div class="scrim"></div>
-      <div class="grain"></div>
+            <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-[14px] font-medium text-white/95">
+              <a href="#residential" class="hover:text-white/75 transition-colors">Residential</a>
+              <a href="#commercial" class="hover:text-white/75 transition-colors">Commercial</a>
+            </nav>
+          </div>
+
+          <div class="flex items-center gap-5 sm:gap-7">
+            <span id="morocco-clock" class="hidden sm:inline-block text-[12px] font-medium tracking-[0.04em] text-white/95 uppercase">
+              4:08 PM GMT+1 / CASABLANCA
+            </span>
+
+            <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" class="h-10 w-10 rounded-full bg-white/30 backdrop-blur-md flex flex-col items-center justify-center gap-[4px] hover:bg-white/40 transition cursor-pointer">
+              <span class="block w-4 h-[1.5px] bg-white rounded-full"></span>
+              <span class="block w-4 h-[1.5px] bg-white rounded-full"></span>
+              <span class="block w-4 h-[1.5px] bg-white rounded-full"></span>
+            </button>
+          </div>
+
+          <!-- Compact Dropdown Menu -->
+          <div id="menu-drawer" class="hidden absolute right-5 top-16 sm:right-10 sm:top-20 w-56 rounded-2xl bg-slate-900/85 backdrop-blur-xl border border-white/15 p-3 text-white shadow-2xl">
+            <div class="flex flex-col gap-1 text-[14px] font-medium">
+              <a href="#residential" class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Residential</a>
+              <a href="#commercial" class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Commercial</a>
+              <a href="#contact" class="rounded-lg px-3 py-2 text-blue-300 hover:bg-white/10 transition-colors">Order installation</a>
+            </div>
+            <div class="mt-2 pt-2 border-t border-white/15 px-3 py-1 text-[11px] tracking-[0.04em] text-white/70 uppercase sm:hidden">
+              <span id="morocco-clock-mobile">4:08 PM GMT+1 / CASABLANCA</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Bottom Hero Content -->
+        <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6 px-5 pb-6 pt-24 sm:px-10 sm:pb-9 sm:pt-32">
+          <div class="max-w-[820px] flex flex-col items-start gap-4 sm:gap-5">
+            <div class="rounded-xl bg-white/25 backdrop-blur-md px-4 py-3 sm:px-5 sm:py-3.5 max-w-[460px]">
+              <p id="hero-subtitle-type" class="text-[13px] sm:text-[14.5px] leading-[1.42] text-white/95 font-normal">
+                Say goodbye to traditional electricity bills and hello to a brighter and greener lifestyle with our solar panel solutions
+              </p>
+            </div>
+
+            <h1 id="hero-title-type" class="text-[32px] sm:text-[42px] lg:text-[48px] font-medium tracking-[-0.025em] leading-[1.08] text-white">
+              Light Up Your Home or Business<br class="hidden sm:inline"> with Solar Energy
+            </h1>
+          </div>
+
+          <div class="hero-cta-fade shrink-0 w-full sm:w-auto">
+            <a href="#contact" class="inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-3.5 rounded-xl bg-white px-5 py-3.5 sm:px-6 sm:py-4 text-[14px] font-medium text-slate-900 shadow-lg hover:bg-slate-50 active:scale-[0.98] transition">
+              <span>Order installation</span>
+              <svg class="h-4 w-4 text-[#2563EB] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <header class="nav">
-      <a class="brand" href="#top" aria-label="ABDESSAMAD home">
-        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          <path d="M11.3 1.05A1 1 0 0 1 12 2v5h4a1 1 0 0 1 .82 1.57l-7 10A1 1 0 0 1 8 18v-5H4a1 1 0 0 1-.82-1.57l7-10a1 1 0 0 1 1.12-.38z"/>
-        </svg>
-        <span>ABDESSAMAD</span>
-      </a>
-      <nav class="links" aria-label="Segments">
-        <a href="residential.html">Residential</a>
-        <a href="commercial.html">Commercial</a>
-      </nav>
-      <div class="nav-right">
-        <span class="clock" data-clock>—:— / CASABLANCA</span>
-        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </header>
+    <!-- 2. About Us Section -->
+    <section id="about" aria-label="About ASB SOLAR" class="w-full bg-white px-5 py-12 sm:px-10 sm:py-16 lg:py-20">
+      <div class="w-full">
+        <p class="text-[12px] sm:text-[13px] font-medium tracking-[0.04em] uppercase text-[#2F80ED]">
+          ABOUT COMPANY
+        </p>
 
-    <div class="menu" id="menu" aria-hidden="true">
-      <div class="menu-inner">
-        <p class="menu-kicker">What we power</p>
-        <a class="menu-link" href="residential.html">
-          <span class="idx">01</span>
-          <span class="txt">Residential<small>Rooftop systems for villas &amp; homes</small></span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="menu-link" href="commercial.html">
-          <span class="idx">02</span>
-          <span class="txt">Commercial<small>Factories, hotels &amp; offices</small></span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <div class="menu-foot">
-          <a href="mailto:contact@abdessamad.ma">contact@abdessamad.ma</a>
-          <span>Casablanca · Morocco</span>
-          <span class="clock" data-clock>—:—</span>
-        </div>
-      </div>
-    </div>
+        <h2 class="mt-3 max-w-[1060px] text-[26px] sm:text-[34px] lg:text-[40px] font-normal tracking-[-0.025em] leading-[1.18] text-[#111827]">
+          Our company dedicated to harnessing the power of the sun<br class="hidden lg:inline">
+          to provide sustainable and eco-friendly energy solutions
+        </h2>
 
-    <div class="hero-content">
-      <div class="hero-copy">
-        <p class="chip">Say goodbye to traditional electricity bills and hello to a brighter, greener lifestyle — powered by 300 days of Moroccan sun.</p>
-        <h1>
-          <span class="line"><span>Light Up Your Home or Business</span></span>
-          <span class="line"><span>with Solar Energy</span></span>
-        </h1>
-      </div>
-      <a class="cta" href="order.html">
-        Order installation
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
-
-  </section>
-
-  <!-- ============ SECTION 02: ABOUT / STATS ============ -->
-  <section class="about" id="about" aria-label="About ABDESSAMAD">
-    <div class="wrap">
-
-      <p class="kicker reveal">About ABDESSAMAD · Morocco</p>
-
-      <h2>
-        <span class="line"><span>Our company dedicated to harnessing the power of the sun</span></span>
-        <span class="line"><span>to provide sustainable and eco-friendly energy solutions</span></span>
-      </h2>
-
-      <div class="stats reveal" id="stats">
-        <div class="stat">
-          <span class="num" data-target="14">14</span>
-          <span class="lbl">years of work</span>
-        </div>
-        <div class="stat">
-          <span class="num" data-target="380">380</span>
-          <span class="lbl">clients</span>
-        </div>
-        <div class="stat">
-          <span class="num" data-target="50">50</span>
-          <span class="lbl">workers</span>
-        </div>
-      </div>
-
-      <a class="more reveal" href="about.html">
-        More About Us
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-
-    </div>
-  </section>
-
-  <!-- ============ SECTION 03: SERVICES ============ -->
-  <section class="services" id="services" aria-label="Our services">
-    <div class="wrap">
-      
-      <p class="kicker reveal">We work with</p>
-
-      <h2 class="reveal">
-        <span class="line"><span>We install high-quality solar panels</span></span>
-        <span class="line"><span>both in homes and in large-scale industries</span></span>
-      </h2>
-
-      <div class="cards-grid reveal">
-        
-        <!-- Card 1: Residential -->
-        <a href="residential.html" class="card">
-          <img src="https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=1600&q=80" 
-               alt="Solar panels installed on a residential house roof" 
-               loading="lazy" decoding="async">
-          <div class="card-overlay">
-            <h3>Residential</h3>
-            <span class="card-btn">
-              Learn More 
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <div class="mt-10 sm:mt-14 lg:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10">
+          <div class="flex items-baseline gap-3">
+            <span class="text-[72px] sm:text-[92px] lg:text-[108px] font-normal leading-[0.9] tracking-[-0.04em] text-[#2F80ED] tabular-nums">
+              14
+            </span>
+            <span class="text-[13px] sm:text-[14px] font-normal text-[#6B7280]">
+              years of work
             </span>
           </div>
-        </a>
 
-        <!-- Card 2: Commercial -->
-        <a href="commercial.html" class="card">
-          <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1600&q=80" 
-               alt="Large scale commercial solar farm under blue sky" 
-               loading="lazy" decoding="async">
-          <div class="card-overlay">
-            <h3>Commercial</h3>
-            <span class="card-btn">
-              Learn More 
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <div class="flex items-baseline gap-3">
+            <span class="text-[72px] sm:text-[92px] lg:text-[108px] font-normal leading-[0.9] tracking-[-0.04em] text-[#2F80ED] tabular-nums">
+              380
+            </span>
+            <span class="text-[13px] sm:text-[14px] font-normal text-[#6B7280]">
+              clients
             </span>
           </div>
-        </a>
 
+          <div class="flex items-baseline gap-3">
+            <span class="text-[72px] sm:text-[92px] lg:text-[108px] font-normal leading-[0.9] tracking-[-0.04em] text-[#2F80ED] tabular-nums">
+              50
+            </span>
+            <span class="text-[13px] sm:text-[14px] font-normal text-[#6B7280]">
+              workers
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-10 sm:mt-14 lg:mt-16">
+          <a href="#advantages" class="inline-flex items-center gap-2.5 rounded-xl border border-[#2F80ED]/65 px-5 py-3 text-[13px] sm:text-[14px] font-medium text-[#2F80ED] hover:bg-[#2F80ED]/5 active:scale-[0.99] transition">
+            <span>More About Us</span>
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
       </div>
+    </section>
+
+    <!-- 3. We Work With Section -->
+    <section id="residential" aria-label="We Work With" class="w-full bg-white px-5 py-12 sm:px-10 sm:py-16 lg:py-20">
+      <div class="w-full">
+        <p class="text-[12px] sm:text-[13px] font-medium tracking-[0.04em] uppercase text-[#2F80ED]">
+          WE WORK WITH
+        </p>
+
+        <h2 class="mt-3 max-w-[1060px] text-[26px] sm:text-[34px] lg:text-[40px] font-normal tracking-[-0.025em] leading-[1.18] text-[#111827]">
+          We install high-quality solar panels both in homes and<br class="hidden lg:inline">
+          in large-scale industries
+        </h2>
+
+        <div class="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          <article class="group relative overflow-hidden rounded-[16px] sm:rounded-[20px] min-h-[280px] sm:min-h-[340px] lg:min-h-[380px] flex flex-col justify-between p-6 sm:p-8 bg-slate-200">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbBccQAUDoMJpM2SZogTxs0EEsvRP00tHSh_7D5-DWrT5mrPYC-JqZCXyZfN9a3NiYlTHjOg4-_P2wr5JHLSGwHuuXxtoPRNFEqx-ilgEwVPV0GhFWurPGxO-c5KB424cWUNTy8jsIFsfVELaOqWCXUzC7QhML3nOcdvZb1uM34fnnP-DM9l0YjqYdSywmCF4obI4x4ae7gSdGTfHSZ4bWMiaZI_GqLPVUJicWMB3KIJcWBGpxKsrdYgc" alt="Residential house roof equipped with solar panels" class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]">
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/15"></div>
+
+            <h3 class="relative z-10 text-[24px] sm:text-[28px] font-normal tracking-[-0.02em] leading-tight text-white">
+              House
+            </h3>
+
+            <div class="relative z-10">
+              <a href="#advantages" class="inline-flex items-center gap-2.5 rounded-xl bg-white px-4 py-3 sm:px-5 sm:py-3.5 text-[13px] sm:text-[14px] font-medium text-[#111827] shadow-md hover:bg-slate-50 active:scale-[0.98] transition">
+                <span>Learn More</span>
+                <svg class="h-4 w-4 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article id="commercial" class="group relative overflow-hidden rounded-[16px] sm:rounded-[20px] min-h-[280px] sm:min-h-[340px] lg:min-h-[380px] flex flex-col justify-between p-6 sm:p-8 bg-sky-700">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZ-LfBchKIPmwTqLWpyuaBphgEaw-cmEvd5QH8kT1ZsxFewVP8izyXpbWzzHd6AK3iTfHA5_5hiG361U6S11EHcd4KPBnjZn68kGsgvaBdxB4uLVOJOis5aAKoDo_V4o268xa7UZ6z1fHcpxmUijQQeBXHQ8o0MSi1Unfyvf-MRcEM2_sa3FhzQ5XNjV4ZEeEQavO0jwDrsYL8HGvgdvlcDQi3DyBdc6GqmuhAUOPUzFLnIIBV2JvIG_hzuynT" alt="Large-scale commercial solar panel array installation" class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]">
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/15"></div>
+
+            <h3 class="relative z-10 text-[24px] sm:text-[28px] font-normal tracking-[-0.02em] leading-tight text-white">
+              Commercial facilities
+            </h3>
+
+            <div class="relative z-10">
+              <a href="#advantages" class="inline-flex items-center gap-2.5 rounded-xl bg-white px-4 py-3 sm:px-5 sm:py-3.5 text-[13px] sm:text-[14px] font-medium text-[#111827] shadow-md hover:bg-slate-50 active:scale-[0.98] transition">
+                <span>Learn More</span>
+                <svg class="h-4 w-4 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Advantages Section -->
+    <section id="advantages" aria-label="Advantages" class="w-full bg-white px-5 py-10 sm:px-10 sm:py-14 lg:py-16">
+      <div class="w-full border-t border-slate-200 pt-8 sm:pt-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
+        <div class="md:col-span-6">
+          <p class="text-[12px] sm:text-[13px] font-semibold tracking-[0.04em] uppercase text-[#2F80ED]">
+            ADVANTAGES
+          </p>
+        </div>
+
+        <div class="md:col-span-6 divide-y divide-slate-200 border-b border-slate-200" id="advantages-accordion">
+          <div class="pb-5 pt-0" data-accordion-item>
+            <button type="button" aria-expanded="true" class="flex w-full items-center justify-between gap-4 py-2 text-left cursor-pointer group">
+              <span class="text-[17px] sm:text-[19px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+                Saves money on electricity bills
+              </span>
+              <span class="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                <svg class="h-4 w-4 transition-transform duration-200 rotate-45" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 5v14"></path>
+                  <path d="M5 12h14"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="pt-2 pr-12" data-panel>
+              <p class="text-[14px] sm:text-[15px] leading-[1.55] text-[#4B5563]">
+                Solar energy is a clean and renewable form of energy, unlike fossil fuels that release harmful emissions. By installing solar panels, individuals and businesses contribute to a greener future and a cleaner environment
+              </p>
+            </div>
+          </div>
+
+          <div class="py-3.5 sm:py-4" data-accordion-item>
+            <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
+              <span class="text-[17px] sm:text-[19px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+                Renewable and sustainable energy source
+              </span>
+              <span class="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                <svg class="h-4 w-4 transition-transform duration-200" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 5v14"></path>
+                  <path d="M5 12h14"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="pt-2 pr-12 hidden" data-panel>
+              <p class="text-[14px] sm:text-[15px] leading-[1.55] text-[#4B5563]">
+                Morocco benefits from abundant year-round sunshine, giving homes and businesses a reliable, inexhaustible source of clean electricity.
+              </p>
+            </div>
+          </div>
+
+          <div class="py-3.5 sm:py-4" data-accordion-item>
+            <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
+              <span class="text-[17px] sm:text-[19px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+                Long-term investment
+              </span>
+              <span class="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                <svg class="h-4 w-4 transition-transform duration-200" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 5v14"></path>
+                  <path d="M5 12h14"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="pt-2 pr-12 hidden" data-panel>
+              <p class="text-[14px] sm:text-[15px] leading-[1.55] text-[#4B5563]">
+                High-efficiency solar installations increase property value and lock in predictable energy costs for decades.
+              </p>
+            </div>
+          </div>
+
+          <div class="py-3.5 sm:py-4" data-accordion-item>
+            <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
+              <span class="text-[17px] sm:text-[19px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+                Positive environmental impact
+              </span>
+              <span class="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                <svg class="h-4 w-4 transition-transform duration-200" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 5v14"></path>
+                  <path d="M5 12h14"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="pt-2 pr-12 hidden" data-panel>
+              <p class="text-[14px] sm:text-[15px] leading-[1.55] text-[#4B5563]">
+                Each solar system significantly lowers carbon emissions and reduces reliance on conventional grid power.
+              </p>
+            </div>
+          </div>
+
+          <div class="py-3.5 sm:py-4" data-accordion-item>
+            <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
+              <span class="text-[17px] sm:text-[19px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+                Low maintenance
+              </span>
+              <span class="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                <svg class="h-4 w-4 transition-transform duration-200" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 5v14"></path>
+                  <path d="M5 12h14"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="pt-2 pr-12 hidden" data-panel>
+              <p class="text-[14px] sm:text-[15px] leading-[1.55] text-[#4B5563]">
+                With no moving parts and durable weather-tested panels, routine cleaning and simple inspections keep systems performing smoothly.
+              </p>
+            </div>
+          </div>
+
+          <div class="py-3.5 sm:py-4" data-accordion-item>
+            <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
+              <span class="text-[17px] sm:text-[19px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+                Good ROI
+              </span>
+              <span class="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                <svg class="h-4 w-4 transition-transform duration-200" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 5v14"></path>
+                  <path d="M5 12h14"></path>
+                </svg>
+              </span>
+            </button>
+            <div class="pt-2 pr-12 hidden" data-panel>
+              <p class="text-[14px] sm:text-[15px] leading-[1.55] text-[#4B5563]">
+                Monthly utility savings rapidly offset installation costs, delivering strong, measurable returns over the lifetime of your system.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Energy Generated Banner Section -->
+    <div class="px-3 py-8 sm:px-6 sm:py-12">
+      <section id="learn-more" aria-label="Solar Energy Generated" class="relative w-full overflow-hidden rounded-[20px] sm:rounded-[24px] bg-slate-200 pt-12 sm:pt-16 px-5 sm:px-10 flex flex-col items-center justify-between">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBA0b-Q0wkalhB7doCkOXTRmbc-OlzT2CJGljcl2F8yzs07lelAkKhYMYSSErBTy7vtOv84QwUnPQS_-fkRCRFsdjRDx16-blL-xrZ64pVIJMvKmmZGj6NK48Xlx1vCfIwc_em5SQyMI7PN1Y06SADBolZwIBS0aCA0bRmsrMQOaQ3mDs0tL6qrILzT-XyRqnln2bfnPeouyFxOgMK7fMbcc-CLj6BRT1xWGnJ6jifIL09nPnaE57A-pRsYkY5s7PpcVQ" alt="Lush green mountain cliffs and waterfall under a bright misty sky" class="absolute inset-0 h-full w-full object-cover object-center">
+
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-white/75 via-white/35 to-transparent"></div>
+
+        <div class="relative z-10 flex flex-col items-center text-center">
+          <h2 class="max-w-[780px] text-[24px] sm:text-[30px] lg:text-[34px] font-normal tracking-[-0.02em] leading-[1.2] text-[#111827]">
+            Are you ready not to pay for electricity anymore?
+          </h2>
+
+          <div class="mt-5 sm:mt-6">
+            <a href="#contact" class="inline-flex items-center gap-2.5 rounded-xl bg-white px-5 py-3 text-[13px] sm:text-[14px] font-medium text-[#111827] shadow-md hover:bg-slate-50 active:scale-[0.98] transition">
+              <span>Learn More</span>
+              <svg class="h-4 w-4 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="relative z-10 mt-8 sm:mt-10 w-full max-w-[360px] sm:max-w-[390px] rounded-t-[20px] sm:rounded-t-[24px] bg-[#2F80ED] px-6 pt-7 pb-7 sm:px-8 sm:pt-8 sm:pb-8 text-center text-white shadow-xl">
+          <p class="text-[13px] sm:text-[14px] font-normal text-white/90">
+            Solar energy generated:
+          </p>
+
+          <div class="mt-2 flex items-baseline justify-center gap-1.5">
+            <span id="energy-value" class="text-[44px] sm:text-[52px] font-medium leading-none tracking-[-0.03em] tabular-nums">
+              50
+            </span>
+            <span class="text-[14px] sm:text-[15px] font-normal text-white/90">
+              kw/h
+            </span>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Energy timeframe">
+            <button type="button" role="tab" aria-selected="true" data-period="today" data-value="50" class="rounded-full px-4 py-1.5 text-[13px] font-medium bg-white text-[#111827] transition cursor-pointer">
+              Today
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-period="week" data-value="350" class="rounded-full px-4 py-1.5 text-[13px] font-normal border border-white/55 text-white/95 hover:bg-white/10 transition cursor-pointer">
+              Week
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-period="month" data-value="1,480" class="rounded-full px-4 py-1.5 text-[13px] font-normal border border-white/55 text-white/95 hover:bg-white/10 transition cursor-pointer">
+              Month
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-period="year" data-value="18,250" class="rounded-full px-4 py-1.5 text-[13px] font-normal border border-white/55 text-white/95 hover:bg-white/10 transition cursor-pointer">
+              Year
+            </button>
+          </div>
+        </div>
+      </section>
     </div>
-  </section>
 
-</div>
+    <!-- 6. Footer Section -->
+    <footer id="contact" aria-label="ASB SOLAR Footer" class="w-full bg-white px-5 pt-10 pb-0 sm:px-10 sm:pt-12 overflow-hidden">
+      <div class="w-full border-t border-slate-200 pt-7 sm:pt-9">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <a href="#top" class="inline-flex items-center gap-2 text-[#2F80ED] no-underline shrink-0">
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13 2L4.09 12.69a1 1 0 0 0 .77 1.64H11v7.67l8.91-10.69a1 1 0 0 0-.77-1.64H13V2z"></path>
+            </svg>
+            <span class="text-[18px] sm:text-[20px] font-semibold tracking-tight leading-none">
+              ASB SOLAR
+            </span>
+          </a>
 
-<script>
-(function(){
-  'use strict';
-  document.documentElement.classList.add('js');
-  var $ = function(s){ return document.querySelector(s); };
-  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-8 text-[13.5px] sm:text-[14px] font-medium text-[#111827]">
+            <a href="#residential" class="hover:text-[#2F80ED] transition-colors">Residential</a>
+            <a href="#commercial" class="hover:text-[#2F80ED] transition-colors">Commercial</a>
+            <a href="#about" class="hover:text-[#2F80ED] transition-colors">About Us</a>
+            <a href="#contact" class="hover:text-[#2F80ED] transition-colors">Contact</a>
+          </nav>
 
-  /* ---------- Live Casablanca clock ---------- */
-  var clockEls = $$('[data-clock]');
-  var timeFmt, offFmt;
-  try{
-    timeFmt = new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Casablanca',hour:'numeric',minute:'2-digit',hour12:true});
-    offFmt  = new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Casablanca',timeZoneName:'shortOffset'});
-  }catch(e){ timeFmt = null; }
-  function tick(){
-    var now = new Date(), t, off = 'GMT+1';
-    if(timeFmt){
-      t = timeFmt.format(now);
-      try{
-        var part = offFmt.formatToParts(now).filter(function(p){return p.type==='timeZoneName';})[0];
-        if(part) off = part.value;
-      }catch(e){}
-    }else{
-      t = now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-    }
-    var s = t + ' ' + off + ' / CASABLANCA';
-    clockEls.forEach(function(el){ el.textContent = s; });
-  }
-  tick();
-  setInterval(tick, 1000);
+          <div class="shrink-0">
+            <a href="#contact" class="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl bg-[#2F80ED] px-5 py-3 text-[13.5px] sm:text-[14px] font-medium text-white shadow-sm hover:bg-[#2563EB] active:scale-[0.98] transition">
+              <span>Book a call</span>
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
 
-  /* ---------- Hero image: fade-in + graceful fallback chain ---------- */
-  var img = $('#heroPhoto');
-  var sources = [
-    'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2400&q=80',
-    'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=2400&q=80'
-  ];
-  var srcIdx = 0;
-  img.addEventListener('load', function(){ img.classList.add('loaded'); });
-  img.addEventListener('error', function(){
-    if(srcIdx < sources.length - 1){ srcIdx++; img.src = sources[srcIdx]; }
-    else{ img.style.display = 'none'; } /* gradient fallback remains */
-  });
-  if(img.complete && img.naturalWidth > 0) img.classList.add('loaded');
+        <div class="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-3 items-center gap-2 text-[13px] text-[#9CA3AF]">
+          <div>
+            <a href="#privacy" class="hover:text-[#4B5563] transition-colors">Privacy policy</a>
+          </div>
+          <div class="sm:text-center">
+            © All rights reserved / ASB SOLAR 2026
+          </div>
+          <div class="hidden sm:block" aria-hidden="true"></div>
+        </div>
 
-  /* ---------- Gentle pointer parallax on the hero photo ---------- */
-  var hero = $('.hero'), wrap = $('#photoWrap');
-  if(window.matchMedia('(pointer: fine)').matches && !reduced){
-    var tx=0, ty=0, cx=0, cy=0;
-    hero.addEventListener('mousemove', function(e){
-      var r = hero.getBoundingClientRect();
-      tx = ((e.clientX - r.left)/r.width - .5) * 12;
-      ty = ((e.clientY - r.top)/r.height - .5) * 9;
-    });
-    hero.addEventListener('mouseleave', function(){ tx = 0; ty = 0; });
-    (function loop(){
-      cx += (tx - cx) * .06;
-      cy += (ty - cy) * .06;
-      wrap.style.transform = 'translate(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px) scale(1.07)';
-      requestAnimationFrame(loop);
-    })();
-  }
+        <div class="mt-6 sm:mt-8 flex items-start justify-between gap-6">
+          <div>
+            <p class="text-[12.5px] sm:text-[13px] text-[#9CA3AF]">Designed by:</p>
+            <p class="mt-1 text-[14px] sm:text-[15px] font-medium text-[#111827]">Abdessamad.</p>
+          </div>
 
-  /* ---------- Hero menu overlay ---------- */
-  var burger = $('#burger'), menu = $('#menu'), menuOpen = false;
-  function setMenu(open){
-    menuOpen = open;
-    burger.classList.toggle('open', open);
-    burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    menu.classList.toggle('open', open);
-    menu.setAttribute('aria-hidden', String(!open));
-    document.body.classList.toggle('locked', open);
-  }
-  burger.addEventListener('click', function(){ setMenu(!menuOpen); });
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && menuOpen) setMenu(false);
-  });
+          <div class="text-right">
+            <p class="text-[12.5px] sm:text-[13px] text-[#9CA3AF]">Development:</p>
+            <p class="mt-1 text-[14px] sm:text-[15px] font-medium text-[#111827]">Abdessamad.</p>
+          </div>
+        </div>
 
-  /* ---------- Global Reveal Animations & Count-up on scroll ---------- */
-  var sections = $$('.services, .about'); 
-  var counted = false;
-  var nums = $$('#stats .num');
-  
-  function countUp(el, delay){
-    var target = parseInt(el.getAttribute('data-target'), 10);
-    if(reduced){ el.textContent = target; return; }
-    var duration = 1800, start = null;
-    el.textContent = '0';
-    function frame(ts){
-      if(start === null) start = ts;
-      var t = Math.min(1, (ts - start) / duration);
-      var eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
-      el.textContent = Math.round(target * eased);
-      if(t < 1) requestAnimationFrame(frame);
-      else el.textContent = target;
-    }
-    setTimeout(function(){ requestAnimationFrame(frame); }, delay);
-  }
+        <div class="mt-8 sm:mt-10 flex items-center justify-center gap-3 sm:gap-6 text-[#2F80ED] select-none pb-2 sm:pb-3" aria-hidden="true">
+          <svg class="shrink-0 w-[clamp(2.2rem,10.5vw,9rem)] h-[clamp(2.2rem,10.5vw,9rem)]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 2L4.09 12.69a1 1 0 0 0 .77 1.64H11v7.67l8.91-10.69a1 1 0 0 0-.77-1.64H13V2z"></path>
+          </svg>
+          <span class="font-semibold tracking-[-0.04em] leading-[0.82] whitespace-nowrap text-[clamp(2.5rem,13.5vw,11.2rem)]">
+            ASB SOLAR
+          </span>
+        </div>
+      </div>
+    </footer>
 
-  function activateSection(section) {
-    section.classList.add('in-view');
-    // Only run count-up if it's the about section and hasn't run yet
-    if(section.id === 'about' && !counted) {
-      counted = true;
-      nums.forEach(function(el, i){ countUp(el, i * 140); });
-    }
-  }
+  </div>
 
-  if('IntersectionObserver' in window && !reduced){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          activateSection(entry.target);
-          io.unobserve(entry.target); // Stop observing once animated
+  <script>
+    (function () {
+      // Hero menu toggle
+      const toggle = document.getElementById('menu-toggle');
+      const drawer = document.getElementById('menu-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          const isOpen = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden');
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+        document.addEventListener('click', function (e) {
+          if (!toggle.contains(e.target) && !drawer.contains(e.target)) {
+            drawer.classList.add('hidden');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Hero Casablanca live clock
+      function updateCasablancaClock() {
+        try {
+          const now = new Date();
+          const timeStr = now.toLocaleTimeString('en-US', {
+            timeZone: 'Africa/Casablanca',
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true,
+          });
+          const label = timeStr + ' GMT+1 / CASABLANCA';
+          const desktopEl = document.getElementById('morocco-clock');
+          const mobileEl = document.getElementById('morocco-clock-mobile');
+          if (desktopEl) desktopEl.textContent = label;
+          if (mobileEl) mobileEl.textContent = label;
+        } catch (_) {}
+      }
+      updateCasablancaClock();
+      setInterval(updateCasablancaClock, 30000);
+
+      // Hero sequential typewriter reveal (subtitle first, then main title)
+      (function initHeroTypewriter() {
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const subtitleEl = document.getElementById('hero-subtitle-type');
+        const titleEl = document.getElementById('hero-title-type');
+        if (!subtitleEl || !titleEl || prefersReduced) return;
+
+        function prepareElement(el) {
+          // Lock height/width before clearing text so glass card & hero layout never jump or reflow
+          const rect = el.getBoundingClientRect();
+          if (rect.height > 0) {
+            el.style.minHeight = rect.height + 'px';
+          }
+
+          const nodes = [];
+          function walk(node) {
+            node.childNodes.forEach(function (child) {
+              if (child.nodeType === Node.TEXT_NODE) {
+                const normalized = child.textContent.replace(/\s+/g, ' ');
+                if (normalized.length > 0) {
+                  nodes.push({ type: 'text', value: normalized });
+                }
+              } else if (child.nodeType === Node.ELEMENT_NODE) {
+                if (child.tagName === 'BR') {
+                  nodes.push({ type: 'br', className: child.className || '' });
+                } else {
+                  walk(child);
+                }
+              }
+            });
+          }
+          walk(el);
+
+          // Trim leading/trailing edge whitespace from HTML indentation
+          if (nodes.length && nodes[0].type === 'text') {
+            nodes[0].value = nodes[0].value.replace(/^\s+/, '');
+          }
+          if (nodes.length && nodes[nodes.length - 1].type === 'text') {
+            nodes[nodes.length - 1].value = nodes[nodes.length - 1].value.replace(/\s+$/, '');
+          }
+
+          el.innerHTML = '';
+          return nodes;
         }
+
+        function typeSequence(el, tokens, speedMs, onComplete) {
+          el.classList.add('typing-caret');
+          let tokenIdx = 0;
+          let charIdx = 0;
+          let currentTextNode = null;
+
+          function step() {
+            if (tokenIdx >= tokens.length) {
+              setTimeout(function () {
+                el.classList.remove('typing-caret');
+                el.style.minHeight = '';
+                if (onComplete) onComplete();
+              }, 350);
+              return;
+            }
+
+            const token = tokens[tokenIdx];
+            if (token.type === 'br') {
+              const br = document.createElement('br');
+              if (token.className) br.className = token.className;
+              el.appendChild(br);
+              currentTextNode = null;
+              tokenIdx++;
+              charIdx = 0;
+              setTimeout(step, speedMs);
+              return;
+            }
+
+            if (!currentTextNode) {
+              currentTextNode = document.createTextNode('');
+              el.appendChild(currentTextNode);
+            }
+
+            currentTextNode.textContent += token.value.charAt(charIdx);
+            charIdx++;
+
+            if (charIdx >= token.value.length) {
+              tokenIdx++;
+              charIdx = 0;
+              currentTextNode = null;
+            }
+
+            setTimeout(step, speedMs);
+          }
+
+          step();
+        }
+
+        const subtitleTokens = prepareElement(subtitleEl);
+        const titleTokens = prepareElement(titleEl);
+
+        setTimeout(function () {
+          typeSequence(subtitleEl, subtitleTokens, 16, function () {
+            setTimeout(function () {
+              typeSequence(titleEl, titleTokens, 26, null);
+            }, 180);
+          });
+        }, 450);
+      })();
+
+      // Advantages accordion
+      const items = document.querySelectorAll('[data-accordion-item]');
+      items.forEach(function (item) {
+        const btn = item.querySelector('button');
+        const panel = item.querySelector('[data-panel]');
+        const icon = item.querySelector('[data-icon]');
+        if (!btn || !panel || !icon) return;
+
+        btn.addEventListener('click', function () {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!isOpen));
+          panel.classList.toggle('hidden', isOpen);
+          icon.classList.toggle('rotate-45', !isOpen);
+        });
       });
-    }, { threshold: 0.2 });
-    
-    sections.forEach(function(sec){ io.observe(sec); });
-  } else {
-    sections.forEach(function(sec){ activateSection(sec); });
-  }
-})();
-</script>
-</body>
-</html>
+
+      // Energy generated timeframe tabs
+      const valueEl = document.getElementById('energy-value');
+      const tabs = document.querySelectorAll('[data-period]');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'rounded-full px-4 py-1.5 text-[13px] font-normal border border-white/55 text-white/95 hover:bg-white/10 transition cursor-pointer';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'rounded-full px-4 py-1.5 text-[13px] font-medium bg-white text-[#111827] transition cursor-pointer';
+          if (valueEl) {
+            valueEl.textContent = tab.getAttribute('data-value') || '50';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
+Analyse…
