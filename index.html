@@ -17,86 +17,6 @@
     [hidden] {
       display: none !important;
     }
-
-    /* Hero Image: Slow, grounding one-shot zoom-out then gentle zoom-in settle */
-    @keyframes heroImageBreatheSettle {
-      0% {
-        transform: scale(1.11);
-      }
-      55% {
-        transform: scale(1.0);
-      }
-      100% {
-        transform: scale(1.035);
-      }
-    }
-
-    .hero-bg-animate {
-      transform: scale(1.11);
-      will-change: transform;
-      animation: heroImageBreatheSettle 9.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* Soft Luxury Fade-In for Header Elements & Action Button */
-    @keyframes heroSoftFade {
-      0% {
-        opacity: 0;
-        transform: translateY(-6px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes heroCtaSoftFade {
-      0% {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .hero-header-fade {
-      opacity: 0;
-      animation: heroSoftFade 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
-    }
-
-    .hero-cta-fade {
-      opacity: 0;
-      animation: heroCtaSoftFade 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
-    }
-
-    /* Subtle typing caret */
-    .typing-caret::after {
-      content: "";
-      display: inline-block;
-      width: 1.5px;
-      height: 0.92em;
-      margin-left: 2px;
-      vertical-align: -0.08em;
-      background-color: currentColor;
-      opacity: 0.85;
-      animation: caretBlink 0.85s ease-in-out infinite;
-    }
-
-    @keyframes caretBlink {
-      0%, 100% { opacity: 0.85; }
-      50% { opacity: 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero-bg-animate,
-      .hero-header-fade,
-      .hero-cta-fade {
-        animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-      }
-    }
   </style>
 </head>
 <body class="bg-white text-[#111827] antialiased">
@@ -105,12 +25,12 @@
     <!-- 1. Hero Section -->
     <div id="top" class="px-3 pt-3 sm:px-6 sm:pt-5">
       <section aria-label="ASB SOLAR Hero" class="relative w-full min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] overflow-hidden rounded-[20px] sm:rounded-[24px] bg-slate-900 flex flex-col justify-between">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbaP6u2DjoQKePza6Er_RCc2lAvKxv8e7a97v6zGvOtG0344Eku-6U4IRqVlNpO0S5HH-BMh2U90F7pcz6-wJkULQ_wuWMzCSc_DMX_oTpKKpqiO2W7L-m2-zDFjvZwJxa7I8CNSliSyyyvgXTywWZG4XSsHUlps_hjNMzw0076_1GQurMHuWthDaIcW-hHTP8K-WRsAaG9ZWYXJ-PXcbSpvDqY9mC3OiIQi6-e_8RtlbamMzpyL5dHObUfg" alt="Aerial view of solar panel arrays along the Moroccan coast" class="hero-bg-animate absolute inset-0 h-full w-full object-cover object-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbaP6u2DjoQKePza6Er_RCc2lAvKxv8e7a97v6zGvOtG0344Eku-6U4IRqVlNpO0S5HH-BMh2U90F7pcz6-wJkULQ_wuWMzCSc_DMX_oTpKKpqiO2W7L-m2-zDFjvZwJxa7I8CNSliSyyyvgXTywWZG4XSsHUlps_hjNMzw0076_1GQurMHuWthDaIcW-hHTP8K-WRsAaG9ZWYXJ-PXcbSpvDqY9mC3OiIQi6-e_8RtlbamMzpyL5dHObUfg" alt="Aerial view of solar panel arrays along the Moroccan coast" class="absolute inset-0 h-full w-full object-cover object-center" data-stitch-original-src="c1faef85420df671===../../images/asb_solar_hero_bg.jpg">
 
         <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/55"></div>
 
         <!-- Top Navigation Bar -->
-        <header class="hero-header-fade relative z-20 flex items-center justify-between px-5 pt-5 sm:px-10 sm:pt-7">
+        <header class="relative z-20 flex items-center justify-between px-5 pt-5 sm:px-10 sm:pt-7">
           <div class="flex items-center gap-8 lg:gap-12">
             <a href="#top" class="inline-flex items-center gap-2 text-white no-underline">
               <svg class="h-5 w-5 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -156,17 +76,17 @@
         <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6 px-5 pb-6 pt-24 sm:px-10 sm:pb-9 sm:pt-32">
           <div class="max-w-[820px] flex flex-col items-start gap-4 sm:gap-5">
             <div class="rounded-xl bg-white/25 backdrop-blur-md px-4 py-3 sm:px-5 sm:py-3.5 max-w-[460px]">
-              <p id="hero-subtitle-type" class="text-[13px] sm:text-[14.5px] leading-[1.42] text-white/95 font-normal">
+              <p class="text-[13px] sm:text-[14.5px] leading-[1.42] text-white/95 font-normal">
                 Say goodbye to traditional electricity bills and hello to a brighter and greener lifestyle with our solar panel solutions
               </p>
             </div>
 
-            <h1 id="hero-title-type" class="text-[32px] sm:text-[42px] lg:text-[48px] font-medium tracking-[-0.025em] leading-[1.08] text-white">
+            <h1 class="text-[32px] sm:text-[42px] lg:text-[48px] font-medium tracking-[-0.025em] leading-[1.08] text-white">
               Light Up Your Home or Business<br class="hidden sm:inline"> with Solar Energy
             </h1>
           </div>
 
-          <div class="hero-cta-fade shrink-0 w-full sm:w-auto">
+          <div class="shrink-0 w-full sm:w-auto">
             <a href="#contact" class="inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-3.5 rounded-xl bg-white px-5 py-3.5 sm:px-6 sm:py-4 text-[14px] font-medium text-slate-900 shadow-lg hover:bg-slate-50 active:scale-[0.98] transition">
               <span>Order installation</span>
               <svg class="h-4 w-4 text-[#2563EB] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -246,7 +166,7 @@
 
         <div class="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           <article class="group relative overflow-hidden rounded-[16px] sm:rounded-[20px] min-h-[280px] sm:min-h-[340px] lg:min-h-[380px] flex flex-col justify-between p-6 sm:p-8 bg-slate-200">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbBccQAUDoMJpM2SZogTxs0EEsvRP00tHSh_7D5-DWrT5mrPYC-JqZCXyZfN9a3NiYlTHjOg4-_P2wr5JHLSGwHuuXxtoPRNFEqx-ilgEwVPV0GhFWurPGxO-c5KB424cWUNTy8jsIFsfVELaOqWCXUzC7QhML3nOcdvZb1uM34fnnP-DM9l0YjqYdSywmCF4obI4x4ae7gSdGTfHSZ4bWMiaZI_GqLPVUJicWMB3KIJcWBGpxKsrdYgc" alt="Residential house roof equipped with solar panels" class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbBccQAUDoMJpM2SZogTxs0EEsvRP00tHSh_7D5-DWrT5mrPYC-JqZCXyZfN9a3NiYlTHjOg4-_P2wr5JHLSGwHuuXxtoPRNFEqx-ilgEwVPV0GhFWurPGxO-c5KB424cWUNTy8jsIFsfVELaOqWCXUzC7QhML3nOcdvZb1uM34fnnP-DM9l0YjqYdSywmCF4obI4x4ae7gSdGTfHSZ4bWMiaZI_GqLPVUJicWMB3KIJcWBGpxKsrdYgc" alt="Residential house roof equipped with solar panels" class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]" data-stitch-original-src="d3d51cdbff6c8f7e===../../images/asb_solar_house.jpg">
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/15"></div>
 
             <h3 class="relative z-10 text-[24px] sm:text-[28px] font-normal tracking-[-0.02em] leading-tight text-white">
@@ -265,7 +185,7 @@
           </article>
 
           <article id="commercial" class="group relative overflow-hidden rounded-[16px] sm:rounded-[20px] min-h-[280px] sm:min-h-[340px] lg:min-h-[380px] flex flex-col justify-between p-6 sm:p-8 bg-sky-700">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZ-LfBchKIPmwTqLWpyuaBphgEaw-cmEvd5QH8kT1ZsxFewVP8izyXpbWzzHd6AK3iTfHA5_5hiG361U6S11EHcd4KPBnjZn68kGsgvaBdxB4uLVOJOis5aAKoDo_V4o268xa7UZ6z1fHcpxmUijQQeBXHQ8o0MSi1Unfyvf-MRcEM2_sa3FhzQ5XNjV4ZEeEQavO0jwDrsYL8HGvgdvlcDQi3DyBdc6GqmuhAUOPUzFLnIIBV2JvIG_hzuynT" alt="Large-scale commercial solar panel array installation" class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZ-LfBchKIPmwTqLWpyuaBphgEaw-cmEvd5QH8kT1ZsxFewVP8izyXpbWzzHd6AK3iTfHA5_5hiG361U6S11EHcd4KPBnjZn68kGsgvaBdxB4uLVOJOis5aAKoDo_V4o268xa7UZ6z1fHcpxmUijQQeBXHQ8o0MSi1Unfyvf-MRcEM2_sa3FhzQ5XNjV4ZEeEQavO0jwDrsYL8HGvgdvlcDQi3DyBdc6GqmuhAUOPUzFLnIIBV2JvIG_hzuynT" alt="Large-scale commercial solar panel array installation" class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]" data-stitch-original-src="1037fdf5b65d0536===../../images/asb_solar_commercial.jpg">
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/15"></div>
 
             <h3 class="relative z-10 text-[24px] sm:text-[28px] font-normal tracking-[-0.02em] leading-tight text-white">
@@ -416,7 +336,7 @@
     <!-- 5. Energy Generated Banner Section -->
     <div class="px-3 py-8 sm:px-6 sm:py-12">
       <section id="learn-more" aria-label="Solar Energy Generated" class="relative w-full overflow-hidden rounded-[20px] sm:rounded-[24px] bg-slate-200 pt-12 sm:pt-16 px-5 sm:px-10 flex flex-col items-center justify-between">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBA0b-Q0wkalhB7doCkOXTRmbc-OlzT2CJGljcl2F8yzs07lelAkKhYMYSSErBTy7vtOv84QwUnPQS_-fkRCRFsdjRDx16-blL-xrZ64pVIJMvKmmZGj6NK48Xlx1vCfIwc_em5SQyMI7PN1Y06SADBolZwIBS0aCA0bRmsrMQOaQ3mDs0tL6qrILzT-XyRqnln2bfnPeouyFxOgMK7fMbcc-CLj6BRT1xWGnJ6jifIL09nPnaE57A-pRsYkY5s7PpcVQ" alt="Lush green mountain cliffs and waterfall under a bright misty sky" class="absolute inset-0 h-full w-full object-cover object-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBA0b-Q0wkalhB7doCkOXTRmbc-OlzT2CJGljcl2F8yzs07lelAkKhYMYSSErBTy7vtOv84QwUnPQS_-fkRCRFsdjRDx16-blL-xrZ64pVIJMvKmmZGj6NK48Xlx1vCfIwc_em5SQyMI7PN1Y06SADBolZwIBS0aCA0bRmsrMQOaQ3mDs0tL6qrILzT-XyRqnln2bfnPeouyFxOgMK7fMbcc-CLj6BRT1xWGnJ6jifIL09nPnaE57A-pRsYkY5s7PpcVQ" alt="Lush green mountain cliffs and waterfall under a bright misty sky" class="absolute inset-0 h-full w-full object-cover object-center" data-stitch-original-src="90b07ab1ec7487ad===../../images/asb_solar_nature_banner.jpg">
 
         <div class="pointer-events-none absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-white/75 via-white/35 to-transparent"></div>
 
@@ -572,111 +492,6 @@
       }
       updateCasablancaClock();
       setInterval(updateCasablancaClock, 30000);
-
-      // Hero sequential typewriter reveal (subtitle first, then main title)
-      (function initHeroTypewriter() {
-        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const subtitleEl = document.getElementById('hero-subtitle-type');
-        const titleEl = document.getElementById('hero-title-type');
-        if (!subtitleEl || !titleEl || prefersReduced) return;
-
-        function prepareElement(el) {
-          // Lock height/width before clearing text so glass card & hero layout never jump or reflow
-          const rect = el.getBoundingClientRect();
-          if (rect.height > 0) {
-            el.style.minHeight = rect.height + 'px';
-          }
-
-          const nodes = [];
-          function walk(node) {
-            node.childNodes.forEach(function (child) {
-              if (child.nodeType === Node.TEXT_NODE) {
-                const normalized = child.textContent.replace(/\s+/g, ' ');
-                if (normalized.length > 0) {
-                  nodes.push({ type: 'text', value: normalized });
-                }
-              } else if (child.nodeType === Node.ELEMENT_NODE) {
-                if (child.tagName === 'BR') {
-                  nodes.push({ type: 'br', className: child.className || '' });
-                } else {
-                  walk(child);
-                }
-              }
-            });
-          }
-          walk(el);
-
-          // Trim leading/trailing edge whitespace from HTML indentation
-          if (nodes.length && nodes[0].type === 'text') {
-            nodes[0].value = nodes[0].value.replace(/^\s+/, '');
-          }
-          if (nodes.length && nodes[nodes.length - 1].type === 'text') {
-            nodes[nodes.length - 1].value = nodes[nodes.length - 1].value.replace(/\s+$/, '');
-          }
-
-          el.innerHTML = '';
-          return nodes;
-        }
-
-        function typeSequence(el, tokens, speedMs, onComplete) {
-          el.classList.add('typing-caret');
-          let tokenIdx = 0;
-          let charIdx = 0;
-          let currentTextNode = null;
-
-          function step() {
-            if (tokenIdx >= tokens.length) {
-              setTimeout(function () {
-                el.classList.remove('typing-caret');
-                el.style.minHeight = '';
-                if (onComplete) onComplete();
-              }, 350);
-              return;
-            }
-
-            const token = tokens[tokenIdx];
-            if (token.type === 'br') {
-              const br = document.createElement('br');
-              if (token.className) br.className = token.className;
-              el.appendChild(br);
-              currentTextNode = null;
-              tokenIdx++;
-              charIdx = 0;
-              setTimeout(step, speedMs);
-              return;
-            }
-
-            if (!currentTextNode) {
-              currentTextNode = document.createTextNode('');
-              el.appendChild(currentTextNode);
-            }
-
-            currentTextNode.textContent += token.value.charAt(charIdx);
-            charIdx++;
-
-            if (charIdx >= token.value.length) {
-              tokenIdx++;
-              charIdx = 0;
-              currentTextNode = null;
-            }
-
-            setTimeout(step, speedMs);
-          }
-
-          step();
-        }
-
-        const subtitleTokens = prepareElement(subtitleEl);
-        const titleTokens = prepareElement(titleEl);
-
-        setTimeout(function () {
-          typeSequence(subtitleEl, subtitleTokens, 16, function () {
-            setTimeout(function () {
-              typeSequence(titleEl, titleTokens, 26, null);
-            }, 180);
-          });
-        }, 450);
-      })();
 
       // Advantages accordion
       const items = document.querySelectorAll('[data-accordion-item]');
