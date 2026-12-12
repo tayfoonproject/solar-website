@@ -120,7 +120,31 @@
       animation: heroNavReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) 2.0s both;
     }
 
-    /* 2. About Us Section — Exact Hero Text Reveal Logic + Odometer Stat Choreography */
+    /* Fast post-morph hero reveal so content glides in right after the card morph finishes */
+    .hero-stage.is-morphed .anim-hero-card {
+      opacity: 1 !important;
+      animation: none !important;
+      clip-path: none !important;
+    }
+
+    .hero-stage.is-morphed .anim-hero-bg {
+      animation: none !important;
+      transform: scale(1) !important;
+    }
+
+    .hero-stage.is-morphed .anim-hero-nav {
+      animation: heroNavReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+    }
+
+    .hero-stage.is-morphed .anim-hero-text {
+      animation: heroTextReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+    }
+
+    .hero-stage.is-morphed .anim-hero-cta {
+      animation: heroCtaReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+    }
+
+    /* 2. About Us Section — Hero Text Reveal Logic + Odometer Stat Choreography */
     .about-eyebrow-reveal,
     .about-title-reveal {
       opacity: 0;
@@ -136,7 +160,7 @@
       animation: heroTextReveal 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
     }
 
-    /* 3. We Work With Section — Exact Hero / About Text Reveal Logic */
+    /* 3. We Work With Section — Text Reveal Logic */
     .work-eyebrow-reveal,
     .work-title-reveal {
       opacity: 0;
@@ -152,14 +176,15 @@
       animation: heroTextReveal 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
     }
 
-    /* 4. Advantages Section — Smooth Intrinsic-Height Accordion Drop-Down */
+    /* 4. Advantages & FAQ Accordions — Smooth Intrinsic-Height Drop-Down */
     .accordion-panel {
       display: grid;
       grid-template-rows: 0fr;
       transition: grid-template-rows 0.48s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    [data-accordion-item].is-open .accordion-panel {
+    [data-accordion-item].is-open .accordion-panel,
+    [data-faq-item].is-open .accordion-panel {
       grid-template-rows: 1fr;
     }
 
@@ -177,17 +202,20 @@
       will-change: opacity, transform;
     }
 
-    [data-accordion-item].is-open .accordion-panel-content {
+    [data-accordion-item].is-open .accordion-panel-content,
+    [data-faq-item].is-open .accordion-panel-content {
       opacity: 1;
       transform: translateY(0);
       transition-delay: 0.05s, 0s;
     }
 
-    [data-accordion-item] [data-icon] {
+    [data-accordion-item] [data-icon],
+    [data-faq-item] [data-faq-icon] {
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    [data-accordion-item].is-open [data-icon] {
+    [data-accordion-item].is-open [data-icon],
+    [data-faq-item].is-open [data-faq-icon] {
       transform: rotate(45deg);
     }
 
@@ -388,413 +416,1041 @@
       text-align: center;
     }
 
+    /* 6. Residential Section Header & Staggered Card Reveals */
+    .reveal-eyebrow,
+    .reveal-title {
+      opacity: 0;
+      transform: translateY(22px);
+      will-change: transform, opacity;
+    }
 
+    .section-active .reveal-eyebrow {
+      animation: heroTextReveal 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+    }
+
+    .section-active .reveal-title {
+      animation: heroTextReveal 1.0s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+    }
+
+    .stagger-card {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .section-active .stagger-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 7. Testimonial Smooth Crossfade */
+    .testimonial-fade {
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .testimonial-fade.is-switching {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    /* 8. Make Your Choice — Bottom-Up Rising Bars */
+    .choice-bar-rise {
+      transform: scaleY(0);
+      transform-origin: bottom center;
+      transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--bar-delay, 180ms);
+      will-change: transform;
+    }
+
+    .choice-active .choice-bar-rise {
+      transform: scaleY(1);
+    }
+
+    /* 9. Shared-Element FLIP Morph Layer */
+    .view-fade {
+      transition: opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .morph-ghost {
+      position: fixed;
+      z-index: 9999;
+      overflow: hidden;
+      pointer-events: none;
+      margin: 0;
+      box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.28);
+      will-change: top, left, width, height, border-radius, opacity;
+      transition:
+        top 0.82s cubic-bezier(0.16, 1, 0.3, 1),
+        left 0.82s cubic-bezier(0.16, 1, 0.3, 1),
+        width 0.82s cubic-bezier(0.16, 1, 0.3, 1),
+        height 0.82s cubic-bezier(0.16, 1, 0.3, 1),
+        border-radius 0.82s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .morph-ghost img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: object-position 0.82s cubic-bezier(0.16, 1, 0.3, 1), transform 0.82s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .morph-ghost .morph-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: opacity 0.82s cubic-bezier(0.16, 1, 0.3, 1);
+    }
   </style>
 </head>
 <body class="bg-white text-[#111827] antialiased overflow-x-hidden">
   <div class="w-full">
 
-    <!-- 1. Hero Section -->
-    <div id="top" class="hero-stage p-3 sm:p-5 lg:p-5">
-      <section aria-label="ASB SOLAR Hero" class="anim-hero-card relative w-full h-[calc(100svh-1.5rem)] min-h-[600px] sm:h-auto sm:min-h-[680px] lg:h-[calc(100vh-2.5rem)] lg:min-h-[680px] overflow-hidden rounded-[20px] sm:rounded-[28px] bg-sky-950 flex flex-col justify-between">
-        <img id="hero-bg-img" src="hero-bg.jpg" alt="Aerial view of solar panel arrays along the Moroccan coast" fetchpriority="high" decoding="async" class="anim-hero-bg absolute inset-0 h-full w-full object-cover object-center">
+    <!-- =========================================================
+         VIEW 1: HOME PAGE
+         ========================================================= -->
+    <main id="view-home" class="view-fade">
 
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/55"></div>
+      <!-- 1. Home Hero Section -->
+      <div id="top" class="hero-stage p-3 sm:p-5 lg:p-5">
+        <section aria-label="ASB SOLAR Hero" class="anim-hero-card relative w-full h-[calc(100svh-1.5rem)] min-h-[600px] sm:h-auto sm:min-h-[680px] lg:h-[calc(100vh-2.5rem)] lg:min-h-[680px] overflow-hidden rounded-[20px] sm:rounded-[28px] bg-sky-950 flex flex-col justify-between">
+          <img id="hero-bg-img" src="hero-bg.jpg" alt="Aerial view of solar panel arrays along the Moroccan coast" fetchpriority="high" decoding="async" class="anim-hero-bg absolute inset-0 h-full w-full object-cover object-center">
 
-        <!-- Top Navigation Bar -->
-        <header class="anim-hero-nav relative z-20 flex items-center justify-between px-5 pt-5 sm:px-10 sm:pt-7 lg:px-12 lg:pt-8">
-          <div class="flex items-center gap-8 lg:gap-12">
-            <a href="#top" class="inline-flex items-center gap-2.5 text-white no-underline">
-              <svg class="h-5 w-5 lg:h-6 lg:w-6 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M13 2L4.09 12.69a1 1 0 0 0 .77 1.64H11v7.67l8.91-10.69a1 1 0 0 0-.77-1.64H13V2z"></path>
-              </svg>
-              <span class="text-[18px] sm:text-[21px] lg:text-[24px] font-semibold tracking-tight leading-none">
-                ASB SOLAR
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/55"></div>
+
+          <!-- Top Navigation Bar -->
+          <header class="anim-hero-nav relative z-20 flex items-center justify-between px-5 pt-5 sm:px-10 sm:pt-7 lg:px-12 lg:pt-8">
+            <div class="flex items-center gap-8 lg:gap-12">
+              <a href="#top" data-nav-home class="inline-flex items-center gap-2.5 text-white no-underline">
+                <svg class="h-5 w-5 lg:h-6 lg:w-6 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13 2L4.09 12.69a1 1 0 0 0 .77 1.64H11v7.67l8.91-10.69a1 1 0 0 0-.77-1.64H13V2z"></path>
+                </svg>
+                <span class="text-[18px] sm:text-[21px] lg:text-[24px] font-semibold tracking-tight leading-none">
+                  ASB SOLAR
+                </span>
+              </a>
+
+              <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-[14px] lg:text-[16px] font-medium text-white/95">
+                <a href="#residential" data-open-residential class="hover:text-white/75 transition-colors">Residential</a>
+                <a href="#commercial" class="hover:text-white/75 transition-colors">Commercial</a>
+              </nav>
+            </div>
+
+            <div class="flex items-center gap-5 sm:gap-7">
+              <span data-morocco-clock class="hidden sm:inline-block text-[12px] lg:text-[14px] font-medium tracking-[0.04em] text-white/95 uppercase">
+                4:08 PM GMT+1 / CASABLANCA
               </span>
-            </a>
 
-            <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-[14px] lg:text-[16px] font-medium text-white/95">
-              <a href="#residential" class="hover:text-white/75 transition-colors">Residential</a>
-              <a href="#commercial" class="hover:text-white/75 transition-colors">Commercial</a>
-            </nav>
-          </div>
-
-          <div class="flex items-center gap-5 sm:gap-7">
-            <span id="morocco-clock" class="hidden sm:inline-block text-[12px] lg:text-[14px] font-medium tracking-[0.04em] text-white/95 uppercase">
-              4:08 PM GMT+1 / CASABLANCA
-            </span>
-
-            <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" class="h-10 w-10 lg:h-12 lg:w-12 rounded-full bg-white/30 backdrop-blur-md flex flex-col items-center justify-center gap-[4px] hover:bg-white/40 transition cursor-pointer">
-              <span class="block w-4 lg:w-5 h-[1.5px] bg-white rounded-full"></span>
-              <span class="block w-4 lg:w-5 h-[1.5px] bg-white rounded-full"></span>
-              <span class="block w-4 lg:w-5 h-[1.5px] bg-white rounded-full"></span>
-            </button>
-          </div>
-
-          <!-- Compact Dropdown Menu -->
-          <div id="menu-drawer" class="hidden absolute right-5 top-16 sm:right-10 sm:top-20 lg:right-12 w-56 rounded-2xl bg-slate-900/85 backdrop-blur-xl border border-white/15 p-3 text-white shadow-2xl">
-            <div class="flex flex-col gap-1 text-[14px] font-medium">
-              <a href="#residential" class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Residential</a>
-              <a href="#commercial" class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Commercial</a>
-              <a href="#contact" class="rounded-lg px-3 py-2 text-blue-300 hover:bg-white/10 transition-colors">Order installation</a>
+              <button data-menu-toggle type="button" aria-label="Open menu" aria-expanded="false" class="h-10 w-10 lg:h-12 lg:w-12 rounded-full bg-white/30 backdrop-blur-md flex flex-col items-center justify-center gap-[4px] hover:bg-white/40 transition cursor-pointer">
+                <span class="block w-4 lg:w-5 h-[1.5px] bg-white rounded-full"></span>
+                <span class="block w-4 lg:w-5 h-[1.5px] bg-white rounded-full"></span>
+                <span class="block w-4 lg:w-5 h-[1.5px] bg-white rounded-full"></span>
+              </button>
             </div>
-            <div class="mt-2 pt-2 border-t border-white/15 px-3 py-1 text-[11px] tracking-[0.04em] text-white/70 uppercase sm:hidden">
-              <span id="morocco-clock-mobile">4:08 PM GMT+1 / CASABLANCA</span>
+
+            <!-- Compact Dropdown Menu -->
+            <div data-menu-drawer class="hidden absolute right-5 top-16 sm:right-10 sm:top-20 lg:right-12 w-56 rounded-2xl bg-slate-900/85 backdrop-blur-xl border border-white/15 p-3 text-white shadow-2xl">
+              <div class="flex flex-col gap-1 text-[14px] font-medium">
+                <a href="#residential" data-open-residential class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Residential</a>
+                <a href="#commercial" class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Commercial</a>
+                <a href="#contact" class="rounded-lg px-3 py-2 text-blue-300 hover:bg-white/10 transition-colors">Order installation</a>
+              </div>
+              <div class="mt-2 pt-2 border-t border-white/15 px-3 py-1 text-[11px] tracking-[0.04em] text-white/70 uppercase sm:hidden">
+                <span data-morocco-clock-mobile>4:08 PM GMT+1 / CASABLANCA</span>
+              </div>
+            </div>
+          </header>
+
+          <!-- Bottom Hero Content -->
+          <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6 px-5 pb-6 pt-24 sm:px-10 sm:pb-9 lg:px-12 lg:pb-11">
+            <div class="anim-hero-text max-w-[960px] flex flex-col items-start gap-4 sm:gap-5 lg:gap-6">
+              <div class="rounded-xl lg:rounded-2xl bg-white/25 backdrop-blur-md px-4 py-3 sm:px-5 sm:py-3.5 lg:px-6 lg:py-4.5 max-w-[540px]">
+                <p class="text-[13px] sm:text-[15px] lg:text-[17px] leading-[1.45] text-white/95 font-normal">
+                  Say goodbye to traditional electricity bills and hello to a brighter and greener lifestyle with our solar panel solutions
+                </p>
+              </div>
+
+              <h1 class="text-[32px] sm:text-[46px] lg:text-[64px] font-medium tracking-[-0.025em] leading-[1.05] text-white">
+                Light Up Your Home or Business<br class="hidden sm:inline"> with Solar Energy
+              </h1>
+            </div>
+
+            <div class="anim-hero-cta shrink-0 w-full sm:w-auto">
+              <a href="#contact" class="inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-4 rounded-xl lg:rounded-2xl bg-white px-5 py-3.5 sm:px-6 sm:py-4 lg:px-8 lg:py-5 text-[14px] lg:text-[16px] font-medium text-slate-900 shadow-lg hover:bg-slate-50 active:scale-[0.98] transition">
+                <span>Order installation</span>
+                <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2563EB] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
             </div>
           </div>
-        </header>
+        </section>
+      </div>
 
-        <!-- Bottom Hero Content -->
-        <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6 px-5 pb-6 pt-24 sm:px-10 sm:pb-9 lg:px-12 lg:pb-11">
-          <div class="anim-hero-text max-w-[960px] flex flex-col items-start gap-4 sm:gap-5 lg:gap-6">
-            <div class="rounded-xl lg:rounded-2xl bg-white/25 backdrop-blur-md px-4 py-3 sm:px-5 sm:py-3.5 lg:px-6 lg:py-4.5 max-w-[540px]">
-              <p class="text-[13px] sm:text-[15px] lg:text-[17px] leading-[1.45] text-white/95 font-normal">
+      <!-- 2. About Us Section -->
+      <section id="about" aria-label="About ASB SOLAR" class="w-full bg-white px-5 py-16 sm:px-10 sm:py-22 lg:px-14 lg:py-28">
+        <div class="w-full">
+          <div id="about-header-block">
+            <p class="about-eyebrow-reveal text-[12px] sm:text-[13px] lg:text-[15px] font-medium tracking-[0.04em] uppercase text-[#2F80ED]">
+              ABOUT COMPANY
+            </p>
+
+            <h2 class="about-title-reveal mt-4 max-w-[1360px] text-[26px] sm:text-[38px] lg:text-[54px] font-normal tracking-[-0.025em] leading-[1.15] text-[#111827]">
+              Our company dedicated to harnessing the power of the sun<br class="hidden lg:inline">
+              to provide sustainable and eco-friendly energy solutions
+            </h2>
+          </div>
+
+          <div id="about-stats-block">
+            <div class="mt-12 sm:mt-16 lg:mt-24 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10">
+              <div class="about-stat-item flex items-baseline gap-4" style="--delay: 0ms;">
+                <span class="odometer-row text-[72px] sm:text-[104px] lg:text-[148px] font-normal tracking-[-0.04em] text-[#2F80ED]" data-odometer-target="14" data-odometer-delay="180" data-odometer-duration="2200" aria-label="14">
+                  14
+                </span>
+                <span class="about-stat-label text-[13px] sm:text-[15px] lg:text-[17px] font-normal text-[#6B7280]">
+                  years of work
+                </span>
+              </div>
+
+              <div class="about-stat-item flex items-baseline gap-4" style="--delay: 160ms;">
+                <span class="odometer-row text-[72px] sm:text-[104px] lg:text-[148px] font-normal tracking-[-0.04em] text-[#2F80ED]" data-odometer-target="380" data-odometer-delay="340" data-odometer-duration="2550" aria-label="380">
+                  380
+                </span>
+                <span class="about-stat-label text-[13px] sm:text-[15px] lg:text-[17px] font-normal text-[#6B7280]">
+                  clients
+                </span>
+              </div>
+
+              <div class="about-stat-item flex items-baseline gap-4" style="--delay: 320ms;">
+                <span class="odometer-row text-[72px] sm:text-[104px] lg:text-[148px] font-normal tracking-[-0.04em] text-[#2F80ED]" data-odometer-target="50" data-odometer-delay="500" data-odometer-duration="2350" aria-label="50">
+                  50
+                </span>
+                <span class="about-stat-label text-[13px] sm:text-[15px] lg:text-[17px] font-normal text-[#6B7280]">
+                  workers
+                </span>
+              </div>
+            </div>
+
+            <div class="about-cta-reveal mt-12 sm:mt-16 lg:mt-24">
+              <a href="#advantages" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl border border-[#2F80ED]/65 px-5 py-3 lg:px-7 lg:py-4 text-[13px] sm:text-[15px] lg:text-[16px] font-medium text-[#2F80ED] hover:bg-[#2F80ED]/5 active:scale-[0.99] transition">
+                <span>More About Us</span>
+                <svg class="h-4 w-4 lg:h-5 lg:w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. We Work With Section (Residential Card is the FLIP Morph Source!) -->
+      <section id="residential" aria-label="We Work With" class="w-full bg-white px-5 py-16 sm:px-10 sm:py-22 lg:px-14 lg:py-28">
+        <div class="w-full">
+          <div id="work-header-block">
+            <p class="work-eyebrow-reveal text-[12px] sm:text-[13px] lg:text-[15px] font-medium tracking-[0.04em] uppercase text-[#2F80ED]">
+              WE WORK WITH
+            </p>
+
+            <h2 class="work-title-reveal mt-4 max-w-[1360px] text-[26px] sm:text-[38px] lg:text-[54px] font-normal tracking-[-0.025em] leading-[1.15] text-[#111827]">
+              We install high-quality solar panels both in homes and<br class="hidden lg:inline">
+              in large-scale industries
+            </h2>
+          </div>
+
+          <div class="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
+            <!-- Residential ("House") Card — Shared-Element Morph Source -->
+            <article id="home-residential-card" data-open-residential role="button" tabindex="0" aria-label="Explore Residential Solar" class="group relative overflow-hidden rounded-[20px] sm:rounded-[26px] min-h-[320px] sm:min-h-[420px] lg:min-h-[540px] flex flex-col justify-between p-6 sm:p-8 lg:p-11 bg-[#6FB9FF] cursor-pointer">
+              <img id="home-residential-img" src="1residentiel-hero.jpg" alt="Residential house roof equipped with solar panels" class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]">
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/15"></div>
+
+              <h3 class="relative z-10 text-[24px] sm:text-[30px] lg:text-[38px] font-normal tracking-[-0.02em] leading-tight text-white">
+                House
+              </h3>
+
+              <div class="relative z-10">
+                <a href="#residential-page" data-open-residential class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl bg-white px-4 py-3 sm:px-5 sm:py-3.5 lg:px-7 lg:py-4.5 text-[13px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-md hover:bg-slate-50 active:scale-[0.98] transition">
+                  <span>Learn More</span>
+                  <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <article id="commercial" class="group relative overflow-hidden rounded-[20px] sm:rounded-[26px] min-h-[320px] sm:min-h-[420px] lg:min-h-[540px] flex flex-col justify-between p-6 sm:p-8 lg:p-11 bg-sky-700">
+              <img src="1industriel.jpg" alt="Large-scale commercial solar panel array installation" class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]">
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/15"></div>
+
+              <h3 class="relative z-10 text-[24px] sm:text-[30px] lg:text-[38px] font-normal tracking-[-0.02em] leading-tight text-white">
+                Commercial facilities
+              </h3>
+
+              <div class="relative z-10">
+                <a href="#advantages" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl bg-white px-4 py-3 sm:px-5 sm:py-3.5 lg:px-7 lg:py-4.5 text-[13px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-md hover:bg-slate-50 active:scale-[0.98] transition">
+                  <span>Learn More</span>
+                  <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Advantages Section -->
+      <section id="advantages" aria-label="Advantages" class="w-full bg-white px-5 py-14 sm:px-10 sm:py-18 lg:px-14 lg:py-24">
+        <div class="w-full border-t border-slate-200 pt-10 sm:pt-14 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
+          <div class="md:col-span-6">
+            <p class="text-[12px] sm:text-[13px] lg:text-[15px] font-semibold tracking-[0.04em] uppercase text-[#2F80ED]">
+              ADVANTAGES
+            </p>
+          </div>
+
+          <div class="md:col-span-6 divide-y divide-slate-200 border-b border-slate-200" id="advantages-accordion">
+            <div class="pb-7 pt-0 is-open" data-accordion-item>
+              <button type="button" aria-expanded="true" class="flex w-full items-center justify-between gap-4 py-2 text-left cursor-pointer group">
+                <span class="text-[18px] sm:text-[21px] lg:text-[25px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+                  Saves money on electricity bills
+                </span>
+                <span class="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                  <svg class="h-4 w-4 lg:h-5 lg:w-5" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 5v14"></path>
+                    <path d="M5 12h14"></path>
+                  </svg>
+                </span>
+              </button>
+              <div class="accordion-panel" data-panel>
+                <div class="accordion-panel-inner">
+                  <div class="accordion-panel-content pt-3 pr-14">
+                    <p class="text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.55] text-[#4B5563]">
+                      Solar energy is a clean and renewable form of energy, unlike fossil fuels that release harmful emissions. By installing solar panels, individuals and businesses contribute to a greener future and a cleaner environment
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="py-5 sm:py-6" data-accordion-item>
+              <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
+                <span class="text-[18px] sm:text-[21px] lg:text-[25px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+                  Renewable and sustainable energy source
+                </span>
+                <span class="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                  <svg class="h-4 w-4 lg:h-5 lg:w-5" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 5v14"></path>
+                    <path d="M5 12h14"></path>
+                  </svg>
+                </span>
+              </button>
+              <div class="accordion-panel" data-panel>
+                <div class="accordion-panel-inner">
+                  <div class="accordion-panel-content pt-3 pr-14">
+                    <p class="text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.55] text-[#4B5563]">
+                      Morocco benefits from abundant year-round sunshine, giving homes and businesses a reliable, inexhaustible source of clean electricity.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="py-5 sm:py-6" data-accordion-item>
+              <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
+                <span class="text-[18px] sm:text-[21px] lg:text-[25px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+                  Long-term investment
+                </span>
+                <span class="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                  <svg class="h-4 w-4 lg:h-5 lg:w-5" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 5v14"></path>
+                    <path d="M5 12h14"></path>
+                  </svg>
+                </span>
+              </button>
+              <div class="accordion-panel" data-panel>
+                <div class="accordion-panel-inner">
+                  <div class="accordion-panel-content pt-3 pr-14">
+                    <p class="text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.55] text-[#4B5563]">
+                      High-efficiency solar installations increase property value and lock in predictable energy costs for decades.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="py-5 sm:py-6" data-accordion-item>
+              <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
+                <span class="text-[18px] sm:text-[21px] lg:text-[25px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+                  Positive environmental impact
+                </span>
+                <span class="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                  <svg class="h-4 w-4 lg:h-5 lg:w-5" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 5v14"></path>
+                    <path d="M5 12h14"></path>
+                  </svg>
+                </span>
+              </button>
+              <div class="accordion-panel" data-panel>
+                <div class="accordion-panel-inner">
+                  <div class="accordion-panel-content pt-3 pr-14">
+                    <p class="text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.55] text-[#4B5563]">
+                      Each solar system significantly lowers carbon emissions and reduces reliance on conventional grid power.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="py-5 sm:py-6" data-accordion-item>
+              <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
+                <span class="text-[18px] sm:text-[21px] lg:text-[25px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+                  Low maintenance
+                </span>
+                <span class="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                  <svg class="h-4 w-4 lg:h-5 lg:w-5" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 5v14"></path>
+                    <path d="M5 12h14"></path>
+                  </svg>
+                </span>
+              </button>
+              <div class="accordion-panel" data-panel>
+                <div class="accordion-panel-inner">
+                  <div class="accordion-panel-content pt-3 pr-14">
+                    <p class="text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.55] text-[#4B5563]">
+                      With no moving parts and durable weather-tested panels, routine cleaning and simple inspections keep systems performing smoothly.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="py-5 sm:py-6" data-accordion-item>
+              <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
+                <span class="text-[18px] sm:text-[21px] lg:text-[25px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+                  Good ROI
+                </span>
+                <span class="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                  <svg class="h-4 w-4 lg:h-5 lg:w-5" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                    <path d="M12 5v14"></path>
+                    <path d="M5 12h14"></path>
+                  </svg>
+                </span>
+              </button>
+              <div class="accordion-panel" data-panel>
+                <div class="accordion-panel-inner">
+                  <div class="accordion-panel-content pt-3 pr-14">
+                    <p class="text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.55] text-[#4B5563]">
+                      Monthly utility savings rapidly offset installation costs, delivering strong, measurable returns over the lifetime of your system.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Energy Generated Banner Section -->
+      <div class="px-3 py-10 sm:px-6 sm:py-14 lg:px-5 lg:py-16">
+        <section id="learn-more" aria-label="Solar Energy Generated" class="relative w-full overflow-hidden rounded-[20px] sm:rounded-[28px] bg-slate-200 pt-16 sm:pt-22 lg:pt-28 px-5 sm:px-10 flex flex-col items-center justify-between">
+          <img src="cta-bg.jpg" alt="Sunlit rocky mountain ridge under a clear bright sky" class="absolute inset-0 h-full w-full object-cover object-center">
+
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-white/75 via-white/35 to-transparent"></div>
+
+          <div class="relative z-10 flex flex-col items-center text-center">
+            <h2 id="energy-heading" class="max-w-[960px] text-[26px] sm:text-[36px] lg:text-[48px] font-normal tracking-[-0.02em] leading-[1.18] text-[#111827]">
+              Are you ready not to pay for electricity anymore?
+            </h2>
+
+            <div class="energy-cta-reveal mt-6 sm:mt-8">
+              <a href="#contact" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl bg-white px-5 py-3 lg:px-7 lg:py-4 text-[13px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-md hover:bg-slate-50 active:scale-[0.98] transition">
+                <span>Learn More</span>
+                <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div id="energy-card" class="relative z-10 mt-12 sm:mt-16 lg:mt-20 w-full max-w-[400px] sm:max-w-[480px] lg:max-w-[520px] rounded-t-[24px] sm:rounded-t-[28px] bg-[#2F80ED] px-6 pt-9 pb-9 sm:px-10 sm:pt-11 sm:pb-11 text-center text-white shadow-xl">
+            <p class="text-[13px] sm:text-[15px] lg:text-[16px] font-normal text-white/90">
+              Solar energy generated:
+            </p>
+
+            <div class="mt-3 flex items-baseline justify-center gap-2">
+              <span id="energy-value" class="odometer-row text-[50px] sm:text-[62px] lg:text-[74px] font-medium tracking-[-0.03em] tabular-nums" aria-label="50">
+                0
+              </span>
+              <span class="text-[14px] sm:text-[16px] lg:text-[18px] font-normal text-white/90">
+                kw/h
+              </span>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3" role="tablist" aria-label="Energy timeframe">
+              <button type="button" role="tab" aria-selected="true" data-period="today" data-value="50" class="rounded-full px-5 py-2 text-[13px] lg:text-[15px] font-medium bg-white text-[#111827] transition cursor-pointer">
+                Today
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-period="week" data-value="350" class="rounded-full px-5 py-2 text-[13px] lg:text-[15px] font-normal border border-white/55 text-white/95 hover:bg-white/10 transition cursor-pointer">
+                Week
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-period="month" data-value="1,480" class="rounded-full px-5 py-2 text-[13px] lg:text-[15px] font-normal border border-white/55 text-white/95 hover:bg-white/10 transition cursor-pointer">
+                Month
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-period="year" data-value="18,250" class="rounded-full px-5 py-2 text-[13px] lg:text-[15px] font-normal border border-white/55 text-white/95 hover:bg-white/10 transition cursor-pointer">
+                Year
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- =========================================================
+         VIEW 2: RESIDENTIAL PAGE (Hero Morph Destination)
+         ========================================================= -->
+    <div id="view-residential" hidden class="view-fade">
+
+      <!-- 1. Residential Services Hero Section -->
+      <div id="res-top" class="hero-stage p-3 sm:p-5 lg:p-5">
+        <section id="res-hero-card" aria-label="Solar for your home" class="anim-hero-card relative w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[660px] overflow-hidden rounded-[20px] sm:rounded-[28px] bg-[#6FB9FF] flex flex-col justify-between">
+          <!-- Uses the exact same image as the Home "House" card for seamless shared-element FLIP morphing -->
+          <img id="res-hero-bg-img" src="1residentiel-hero.jpg" alt="Modern residential roof with sleek dark solar panels under a clear blue sky" decoding="async" class="anim-hero-bg absolute inset-0 h-full w-full object-cover object-right-bottom">
+
+          <!-- Subtle legibility scrim on left/top (and bottom on mobile) for white text -->
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E6CD6]/70 via-[#3B95F5]/25 to-transparent sm:bg-gradient-to-r sm:from-[#3B95F5]/45 sm:via-[#3B95F5]/15 sm:to-transparent"></div>
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/15 to-transparent"></div>
+
+          <!-- Top Navigation Bar (matching Landing Page shell) -->
+          <header class="anim-hero-nav relative z-20 flex items-center justify-between px-5 pt-5 sm:px-10 sm:pt-7 lg:px-12 lg:pt-8">
+            <div class="flex items-center gap-8 lg:gap-12">
+              <a href="#top" data-back-home class="inline-flex items-center gap-2.5 text-white no-underline">
+                <svg class="h-5 w-5 lg:h-6 lg:w-6 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13 2L4.09 12.69a1 1 0 0 0 .77 1.64H11v7.67l8.91-10.69a1 1 0 0 0-.77-1.64H13V2z"></path>
+                </svg>
+                <span class="text-[18px] sm:text-[21px] lg:text-[24px] font-semibold tracking-tight leading-none">
+                  ASB SOLAR
+                </span>
+              </a>
+
+              <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-[14px] lg:text-[16px] font-medium text-white/95">
+                <a href="#res-top" aria-current="page" class="relative pb-1 text-white after:absolute after:inset-x-0 after:bottom-0 after:h-[1.5px] after:bg-white/90">
+                  Residential
+                </a>
+                <a href="#commercial" data-back-home-commercial class="hover:text-white/75 transition-colors pb-1">
+                  Commercial
+                </a>
+              </nav>
+            </div>
+
+            <div class="flex items-center gap-5 sm:gap-7">
+              <span data-morocco-clock class="hidden sm:inline-block text-[12px] lg:text-[14px] font-medium tracking-[0.04em] text-white/95 uppercase">
+                4:08 PM GMT+1 / CASABLANCA
+              </span>
+
+              <button data-menu-toggle type="button" aria-label="Open menu" aria-expanded="false" class="h-10 w-10 lg:h-12 lg:w-12 rounded-full bg-white/30 backdrop-blur-md flex flex-col items-center justify-center gap-[4px] hover:bg-white/40 transition cursor-pointer">
+                <span class="block w-4 lg:w-5 h-[1.5px] bg-white rounded-full"></span>
+                <span class="block w-4 lg:w-5 h-[1.5px] bg-white rounded-full"></span>
+                <span class="block w-4 lg:w-5 h-[1.5px] bg-white rounded-full"></span>
+              </button>
+            </div>
+
+            <!-- Compact Dropdown Menu -->
+            <div data-menu-drawer class="hidden absolute right-5 top-16 sm:right-10 sm:top-20 lg:right-12 w-56 rounded-2xl bg-slate-900/85 backdrop-blur-xl border border-white/15 p-3 text-white shadow-2xl">
+              <div class="flex flex-col gap-1 text-[14px] font-medium">
+                <a href="#top" data-back-home class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Home</a>
+                <a href="#res-top" class="rounded-lg px-3 py-2 bg-white/10 transition-colors">Residential</a>
+                <a href="#commercial" data-back-home-commercial class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Commercial</a>
+                <a href="#your-own-energy" class="rounded-lg px-3 py-2 text-blue-300 hover:bg-white/10 transition-colors">Order installation</a>
+              </div>
+              <div class="mt-2 pt-2 border-t border-white/15 px-3 py-1 text-[11px] tracking-[0.04em] text-white/70 uppercase sm:hidden">
+                <span data-morocco-clock-mobile>4:08 PM GMT+1 / CASABLANCA</span>
+              </div>
+            </div>
+          </header>
+
+          <!-- Hero Content -->
+          <div class="relative z-10 px-5 pb-12 pt-16 sm:px-10 sm:pb-16 sm:pt-20 lg:px-12 lg:pb-20 lg:pt-24">
+            <div class="max-w-[640px] flex flex-col items-start">
+              <button type="button" data-back-home class="anim-hero-text mb-4 inline-flex items-center gap-2 rounded-full bg-white/20 backdrop-blur-md px-3.5 py-1.5 text-[12px] sm:text-[13px] font-medium text-white hover:bg-white/30 transition cursor-pointer">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5"></path>
+                  <path d="m12 19-7-7 7-7"></path>
+                </svg>
+                <span>Back to Home</span>
+              </button>
+
+              <h1 class="anim-hero-text text-[34px] sm:text-[46px] lg:text-[62px] font-medium tracking-[-0.025em] leading-[1.06] text-white">
+                Solar for your home
+              </h1>
+
+              <p class="anim-hero-text mt-4 max-w-[490px] text-[13.5px] sm:text-[15.5px] lg:text-[17px] leading-[1.45] text-white/95 font-normal">
                 Say goodbye to traditional electricity bills and hello to a brighter and greener lifestyle with our solar panel solutions
               </p>
+
+              <div class="anim-hero-cta mt-7 sm:mt-8 w-full sm:w-auto">
+                <a href="#your-own-energy" class="inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-4 rounded-xl lg:rounded-2xl bg-white px-5 py-3.5 sm:px-6 sm:py-4 lg:px-8 lg:py-4.5 text-[14px] lg:text-[16px] font-medium text-slate-900 shadow-lg hover:bg-slate-50 active:scale-[0.98] transition">
+                  <span>Order installation</span>
+                  <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 2. Your Own Energy Section -->
+      <section id="your-own-energy" aria-label="Your Own Energy" class="w-full bg-white px-5 py-14 sm:px-10 sm:py-20 lg:px-14 lg:py-24" data-reveal-section>
+        <div class="w-full">
+          <p class="reveal-eyebrow text-[12px] sm:text-[13px] lg:text-[15px] font-medium tracking-[0.04em] uppercase text-[#2F80ED]">
+            YOUR OWN ENERGY
+          </p>
+
+          <h2 class="reveal-title mt-3.5 max-w-[1120px] text-[26px] sm:text-[36px] lg:text-[48px] font-normal tracking-[-0.025em] leading-[1.15] text-[#111827]">
+            Get on the path to energy independence
+          </h2>
+
+          <!-- 3-Column Bento Grid: 4 Cards Left (2x2) + Tall Photo Right -->
+          <div class="mt-9 sm:mt-12 grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 items-stretch">
+            <!-- Left 2x2 Cards -->
+            <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+              <!-- Card 1: Utility Bills -->
+              <article class="stagger-card rounded-[16px] sm:rounded-[22px] bg-[#F5F6F7] p-6 sm:p-8 lg:p-9 flex flex-col justify-between min-h-[190px] sm:min-h-[220px]" style="--delay: 80ms;">
+                <div class="h-10 w-10 rounded-xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex items-center justify-center text-[#2F80ED]">
+                  <svg class="h-[19px] w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <path d="M14 2v6h6"></path>
+                    <path d="M8 13h8"></path>
+                    <path d="M8 17h5"></path>
+                  </svg>
+                </div>
+                <div class="mt-9">
+                  <h3 class="text-[17px] sm:text-[19px] lg:text-[21px] font-medium text-[#111827]">
+                    Utility Bills
+                  </h3>
+                  <p class="mt-2 text-[13.5px] sm:text-[14.5px] lg:text-[15.5px] leading-[1.55] text-[#4B5563]">
+                    Reduce or in some cases, eliminate your home&#39;s electric bill
+                  </p>
+                </div>
+              </article>
+
+              <!-- Card 2: Good ROI -->
+              <article class="stagger-card rounded-[16px] sm:rounded-[22px] bg-[#F5F6F7] p-6 sm:p-8 lg:p-9 flex flex-col justify-between min-h-[190px] sm:min-h-[220px]" style="--delay: 160ms;">
+                <div class="h-10 w-10 rounded-xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex items-center justify-center text-[#2F80ED]">
+                  <svg class="h-[19px] w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                    <path d="M2 10h20"></path>
+                  </svg>
+                </div>
+                <div class="mt-9">
+                  <h3 class="text-[17px] sm:text-[19px] lg:text-[21px] font-medium text-[#111827]">
+                    Good ROI
+                  </h3>
+                  <p class="mt-2 text-[13.5px] sm:text-[14.5px] lg:text-[15.5px] leading-[1.55] text-[#4B5563]">
+                    Generous incentives lets solar generate long-term savings and quick payback
+                  </p>
+                </div>
+              </article>
+
+              <!-- Card 3: Reliability -->
+              <article class="stagger-card rounded-[16px] sm:rounded-[22px] bg-[#F5F6F7] p-6 sm:p-8 lg:p-9 flex flex-col justify-between min-h-[190px] sm:min-h-[220px]" style="--delay: 240ms;">
+                <div class="h-10 w-10 rounded-xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex items-center justify-center text-[#2F80ED]">
+                  <svg class="h-[19px] w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path>
+                  </svg>
+                </div>
+                <div class="mt-9">
+                  <h3 class="text-[17px] sm:text-[19px] lg:text-[21px] font-medium text-[#111827]">
+                    Reliability
+                  </h3>
+                  <p class="mt-2 text-[13.5px] sm:text-[14.5px] lg:text-[15.5px] leading-[1.55] text-[#4B5563]">
+                    Solar power requires little or no maintenance at all for 25 to 40 years
+                  </p>
+                </div>
+              </article>
+
+              <!-- Card 4: "Green" Champion -->
+              <article class="stagger-card rounded-[16px] sm:rounded-[22px] bg-[#F5F6F7] p-6 sm:p-8 lg:p-9 flex flex-col justify-between min-h-[190px] sm:min-h-[220px]" style="--delay: 320ms;">
+                <div class="h-10 w-10 rounded-xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex items-center justify-center text-[#2F80ED]">
+                  <svg class="h-[19px] w-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M2 12h20"></path>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                </div>
+                <div class="mt-9">
+                  <h3 class="text-[17px] sm:text-[19px] lg:text-[21px] font-medium text-[#111827]">
+                    “Green” Champion
+                  </h3>
+                  <p class="mt-2 text-[13.5px] sm:text-[14.5px] lg:text-[15.5px] leading-[1.55] text-[#4B5563]">
+                    Help curb climate change and reduce our collective dependence on fossil fuel.
+                  </p>
+                </div>
+              </article>
             </div>
 
-            <h1 class="text-[32px] sm:text-[46px] lg:text-[64px] font-medium tracking-[-0.025em] leading-[1.05] text-white">
-              Light Up Your Home or Business<br class="hidden sm:inline"> with Solar Energy
-            </h1>
-          </div>
-
-          <div class="anim-hero-cta shrink-0 w-full sm:w-auto">
-            <a href="#contact" class="inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-4 rounded-xl lg:rounded-2xl bg-white px-5 py-3.5 sm:px-6 sm:py-4 lg:px-8 lg:py-5 text-[14px] lg:text-[16px] font-medium text-slate-900 shadow-lg hover:bg-slate-50 active:scale-[0.98] transition">
-              <span>Order installation</span>
-              <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2563EB] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
-            </a>
+            <!-- Right Tall Photo -->
+            <div class="stagger-card lg:col-span-1 rounded-[16px] sm:rounded-[22px] overflow-hidden min-h-[280px] sm:min-h-[340px] lg:min-h-full bg-slate-200" style="--delay: 260ms;">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwURNstOKbVSFqF0FogScfwLm6jLRFq0pmWVh9yyoWUFI_u32gGZJymtty54cxrZhJU-PGDAgI44ge1v6ye69KVcMKMrm054v3GxY8Cs92tpi8HfT9uTCJEyL7YDAKAwm-uv5U7bTC-QJ-EkNeLesYYoLkHZ_wIeuBS-b2T0_1HdeXjSOgdJC5754wUCECdkTWs6Zzx7TN2HA8whKzDZa6zmWa5gSXj885idp_54hZYxg7piM0nenvik6NMgW0wA" alt="Residential home with sleek black solar panels on a pitched roof" class="h-full w-full object-cover object-center">
+            </div>
           </div>
         </div>
       </section>
-    </div>
 
-    <!-- 2. About Us Section -->
-    <section id="about" aria-label="About ASB SOLAR" class="w-full bg-white px-5 py-16 sm:px-10 sm:py-22 lg:px-14 lg:py-28">
-      <div class="w-full">
-        <div id="about-header-block">
-          <p class="about-eyebrow-reveal text-[12px] sm:text-[13px] lg:text-[15px] font-medium tracking-[0.04em] uppercase text-[#2F80ED]">
-            ABOUT COMPANY
+      <!-- 3. Testimonials / Reviews Section -->
+      <section id="testimonials" aria-label="Testimonials" class="w-full bg-white px-5 py-14 sm:px-10 sm:py-20 lg:px-14 lg:py-24" data-reveal-section>
+        <div class="w-full">
+          <p class="reveal-eyebrow text-[12px] sm:text-[13px] lg:text-[15px] font-medium tracking-[0.04em] uppercase text-[#2F80ED]">
+            TESTIMONIALS
           </p>
 
-          <h2 class="about-title-reveal mt-4 max-w-[1360px] text-[26px] sm:text-[38px] lg:text-[54px] font-normal tracking-[-0.025em] leading-[1.15] text-[#111827]">
-            Our company dedicated to harnessing the power of the sun<br class="hidden lg:inline">
-            to provide sustainable and eco-friendly energy solutions
-          </h2>
-        </div>
-
-        <div id="about-stats-block">
-          <div class="mt-12 sm:mt-16 lg:mt-24 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10">
-            <div class="about-stat-item flex items-baseline gap-4" style="--delay: 0ms;">
-              <span class="odometer-row text-[72px] sm:text-[104px] lg:text-[148px] font-normal tracking-[-0.04em] text-[#2F80ED]" data-odometer-target="14" data-odometer-delay="180" data-odometer-duration="2200" aria-label="14">
-                14
-              </span>
-              <span class="about-stat-label text-[13px] sm:text-[15px] lg:text-[17px] font-normal text-[#6B7280]">
-                years of work
-              </span>
-            </div>
-
-            <div class="about-stat-item flex items-baseline gap-4" style="--delay: 160ms;">
-              <span class="odometer-row text-[72px] sm:text-[104px] lg:text-[148px] font-normal tracking-[-0.04em] text-[#2F80ED]" data-odometer-target="380" data-odometer-delay="340" data-odometer-duration="2550" aria-label="380">
-                380
-              </span>
-              <span class="about-stat-label text-[13px] sm:text-[15px] lg:text-[17px] font-normal text-[#6B7280]">
-                clients
-              </span>
-            </div>
-
-            <div class="about-stat-item flex items-baseline gap-4" style="--delay: 320ms;">
-              <span class="odometer-row text-[72px] sm:text-[104px] lg:text-[148px] font-normal tracking-[-0.04em] text-[#2F80ED]" data-odometer-target="50" data-odometer-delay="500" data-odometer-duration="2350" aria-label="50">
-                50
-              </span>
-              <span class="about-stat-label text-[13px] sm:text-[15px] lg:text-[17px] font-normal text-[#6B7280]">
-                workers
-              </span>
-            </div>
-          </div>
-
-          <div class="about-cta-reveal mt-12 sm:mt-16 lg:mt-24">
-            <a href="#advantages" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl border border-[#2F80ED]/65 px-5 py-3 lg:px-7 lg:py-4 text-[13px] sm:text-[15px] lg:text-[16px] font-medium text-[#2F80ED] hover:bg-[#2F80ED]/5 active:scale-[0.99] transition">
-              <span>More About Us</span>
-              <svg class="h-4 w-4 lg:h-5 lg:w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. We Work With Section -->
-    <section id="residential" aria-label="We Work With" class="w-full bg-white px-5 py-16 sm:px-10 sm:py-22 lg:px-14 lg:py-28">
-      <div class="w-full">
-        <div id="work-header-block">
-          <p class="work-eyebrow-reveal text-[12px] sm:text-[13px] lg:text-[15px] font-medium tracking-[0.04em] uppercase text-[#2F80ED]">
-            WE WORK WITH
-          </p>
-
-          <h2 class="work-title-reveal mt-4 max-w-[1360px] text-[26px] sm:text-[38px] lg:text-[54px] font-normal tracking-[-0.025em] leading-[1.15] text-[#111827]">
-            We install high-quality solar panels both in homes and<br class="hidden lg:inline">
-            in large-scale industries
-          </h2>
-        </div>
-
-        <div class="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
-          <article class="group relative overflow-hidden rounded-[20px] sm:rounded-[26px] min-h-[320px] sm:min-h-[420px] lg:min-h-[540px] flex flex-col justify-between p-6 sm:p-8 lg:p-11 bg-slate-200">
-            <img src="1residentiel-hero.jpg" alt="Residential house roof equipped with solar panels" class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]">
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/15"></div>
-
-            <h3 class="relative z-10 text-[24px] sm:text-[30px] lg:text-[38px] font-normal tracking-[-0.02em] leading-tight text-white">
-              House
-            </h3>
-
-            <div class="relative z-10">
-              <a href="#advantages" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl bg-white px-4 py-3 sm:px-5 sm:py-3.5 lg:px-7 lg:py-4.5 text-[13px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-md hover:bg-slate-50 active:scale-[0.98] transition">
-                <span>Learn More</span>
-                <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg>
-              </a>
-            </div>
-          </article>
-
-          <article id="commercial" class="group relative overflow-hidden rounded-[20px] sm:rounded-[26px] min-h-[320px] sm:min-h-[420px] lg:min-h-[540px] flex flex-col justify-between p-6 sm:p-8 lg:p-11 bg-sky-700">
-            <img src="1industriel.jpg" alt="Large-scale commercial solar panel array installation" class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]">
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/15"></div>
-
-            <h3 class="relative z-10 text-[24px] sm:text-[30px] lg:text-[38px] font-normal tracking-[-0.02em] leading-tight text-white">
-              Commercial facilities
-            </h3>
-
-            <div class="relative z-10">
-              <a href="#advantages" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl bg-white px-4 py-3 sm:px-5 sm:py-3.5 lg:px-7 lg:py-4.5 text-[13px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-md hover:bg-slate-50 active:scale-[0.98] transition">
-                <span>Learn More</span>
-                <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14"></path>
-                  <path d="m12 5 7 7-7 7"></path>
-                </svg>
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Advantages Section -->
-    <section id="advantages" aria-label="Advantages" class="w-full bg-white px-5 py-14 sm:px-10 sm:py-18 lg:px-14 lg:py-24">
-      <div class="w-full border-t border-slate-200 pt-10 sm:pt-14 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
-        <div class="md:col-span-6">
-          <p class="text-[12px] sm:text-[13px] lg:text-[15px] font-semibold tracking-[0.04em] uppercase text-[#2F80ED]">
-            ADVANTAGES
-          </p>
-        </div>
-
-        <div class="md:col-span-6 divide-y divide-slate-200 border-b border-slate-200" id="advantages-accordion">
-          <div class="pb-7 pt-0 is-open" data-accordion-item>
-            <button type="button" aria-expanded="true" class="flex w-full items-center justify-between gap-4 py-2 text-left cursor-pointer group">
-              <span class="text-[18px] sm:text-[21px] lg:text-[25px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
-                Saves money on electricity bills
-              </span>
-              <span class="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
-                <svg class="h-4 w-4 lg:h-5 lg:w-5" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-                  <path d="M12 5v14"></path>
-                  <path d="M5 12h14"></path>
-                </svg>
-              </span>
-            </button>
-            <div class="accordion-panel" data-panel>
-              <div class="accordion-panel-inner">
-                <div class="accordion-panel-content pt-3 pr-14">
-                  <p class="text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.55] text-[#4B5563]">
-                    Solar energy is a clean and renewable form of energy, unlike fossil fuels that release harmful emissions. By installing solar panels, individuals and businesses contribute to a greener future and a cleaner environment
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="py-5 sm:py-6" data-accordion-item>
-            <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
-              <span class="text-[18px] sm:text-[21px] lg:text-[25px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
-                Renewable and sustainable energy source
-              </span>
-              <span class="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
-                <svg class="h-4 w-4 lg:h-5 lg:w-5" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-                  <path d="M12 5v14"></path>
-                  <path d="M5 12h14"></path>
-                </svg>
-              </span>
-            </button>
-            <div class="accordion-panel" data-panel>
-              <div class="accordion-panel-inner">
-                <div class="accordion-panel-content pt-3 pr-14">
-                  <p class="text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.55] text-[#4B5563]">
-                    Morocco benefits from abundant year-round sunshine, giving homes and businesses a reliable, inexhaustible source of clean electricity.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="py-5 sm:py-6" data-accordion-item>
-            <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
-              <span class="text-[18px] sm:text-[21px] lg:text-[25px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
-                Long-term investment
-              </span>
-              <span class="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
-                <svg class="h-4 w-4 lg:h-5 lg:w-5" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-                  <path d="M12 5v14"></path>
-                  <path d="M5 12h14"></path>
-                </svg>
-              </span>
-            </button>
-            <div class="accordion-panel" data-panel>
-              <div class="accordion-panel-inner">
-                <div class="accordion-panel-content pt-3 pr-14">
-                  <p class="text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.55] text-[#4B5563]">
-                    High-efficiency solar installations increase property value and lock in predictable energy costs for decades.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="py-5 sm:py-6" data-accordion-item>
-            <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
-              <span class="text-[18px] sm:text-[21px] lg:text-[25px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
-                Positive environmental impact
-              </span>
-              <span class="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
-                <svg class="h-4 w-4 lg:h-5 lg:w-5" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-                  <path d="M12 5v14"></path>
-                  <path d="M5 12h14"></path>
-                </svg>
-              </span>
-            </button>
-            <div class="accordion-panel" data-panel>
-              <div class="accordion-panel-inner">
-                <div class="accordion-panel-content pt-3 pr-14">
-                  <p class="text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.55] text-[#4B5563]">
-                    Each solar system significantly lowers carbon emissions and reduces reliance on conventional grid power.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="py-5 sm:py-6" data-accordion-item>
-            <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
-              <span class="text-[18px] sm:text-[21px] lg:text-[25px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
-                Low maintenance
-              </span>
-              <span class="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
-                <svg class="h-4 w-4 lg:h-5 lg:w-5" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-                  <path d="M12 5v14"></path>
-                  <path d="M5 12h14"></path>
-                </svg>
-              </span>
-            </button>
-            <div class="accordion-panel" data-panel>
-              <div class="accordion-panel-inner">
-                <div class="accordion-panel-content pt-3 pr-14">
-                  <p class="text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.55] text-[#4B5563]">
-                    With no moving parts and durable weather-tested panels, routine cleaning and simple inspections keep systems performing smoothly.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="py-5 sm:py-6" data-accordion-item>
-            <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer group">
-              <span class="text-[18px] sm:text-[21px] lg:text-[25px] font-medium tracking-[-0.015em] text-[#111827] group-hover:text-[#2F80ED] transition-colors">
-                Good ROI
-              </span>
-              <span class="h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
-                <svg class="h-4 w-4 lg:h-5 lg:w-5" data-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-                  <path d="M12 5v14"></path>
-                  <path d="M5 12h14"></path>
-                </svg>
-              </span>
-            </button>
-            <div class="accordion-panel" data-panel>
-              <div class="accordion-panel-inner">
-                <div class="accordion-panel-content pt-3 pr-14">
-                  <p class="text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.55] text-[#4B5563]">
-                    Monthly utility savings rapidly offset installation costs, delivering strong, measurable returns over the lifetime of your system.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Energy Generated Banner Section -->
-    <div class="px-3 py-10 sm:px-6 sm:py-14 lg:px-5 lg:py-16">
-      <section id="learn-more" aria-label="Solar Energy Generated" class="relative w-full overflow-hidden rounded-[20px] sm:rounded-[28px] bg-slate-200 pt-16 sm:pt-22 lg:pt-28 px-5 sm:px-10 flex flex-col items-center justify-between">
-        <img src="cta-bg.jpg" alt="Sunlit rocky mountain ridge under a clear bright sky" class="absolute inset-0 h-full w-full object-cover object-center">
-
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-white/75 via-white/35 to-transparent"></div>
-
-        <div class="relative z-10 flex flex-col items-center text-center">
-          <h2 id="energy-heading" class="max-w-[960px] text-[26px] sm:text-[36px] lg:text-[48px] font-normal tracking-[-0.02em] leading-[1.18] text-[#111827]">
-            Are you ready not to pay for electricity anymore?
+          <h2 class="reveal-title mt-3.5 max-w-[1120px] text-[26px] sm:text-[36px] lg:text-[48px] font-normal tracking-[-0.025em] leading-[1.15] text-[#111827]">
+            Here’s what customers say about us
           </h2>
 
-          <div class="energy-cta-reveal mt-6 sm:mt-8">
-            <a href="#contact" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl bg-white px-5 py-3 lg:px-7 lg:py-4 text-[13px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-md hover:bg-slate-50 active:scale-[0.98] transition">
-              <span>Learn More</span>
-              <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
-            </a>
-          </div>
-        </div>
+          <div class="stagger-card mt-9 sm:mt-12 rounded-[16px] sm:rounded-[24px] bg-[#2F80ED] px-6 py-8 sm:px-10 sm:py-12 lg:px-14 lg:py-14 text-white" style="--delay: 140ms;">
+            <blockquote id="testimonial-quote" class="testimonial-fade text-[18px] sm:text-[24px] lg:text-[30px] font-normal leading-[1.4] tracking-[-0.015em] text-white/95">
+              “I highly recommend ASB SOLAR to anyone considering solar power. Not only have they transformed my home into an eco-friendly haven, but they have also provided exceptional customer support throughout the entire process. Investing in solar panels has been one of the best decisions I have made for both my wallet and the environment!”
+            </blockquote>
 
-        <div id="energy-card" class="relative z-10 mt-12 sm:mt-16 lg:mt-20 w-full max-w-[400px] sm:max-w-[480px] lg:max-w-[520px] rounded-t-[24px] sm:rounded-t-[28px] bg-[#2F80ED] px-6 pt-9 pb-9 sm:px-10 sm:pt-11 sm:pb-11 text-center text-white shadow-xl">
-          <p class="text-[13px] sm:text-[15px] lg:text-[16px] font-normal text-white/90">
-            Solar energy generated:
-          </p>
+            <div class="mt-8 sm:mt-11 flex items-center justify-between gap-4">
+              <div id="testimonial-meta" class="testimonial-fade flex items-center gap-3.5 sm:gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDjluBN20eXBqdlCAypiHBAlxeTuRU8xGC-1re__gL9tEpgKws6A2-ZzopgTf8-0EyuE2iLrRT_2wWnVcBby0B6Cx01JferU-cO1JdU4FjmOi-Hk5fy3VAYPLmkExrLnQWkvFppC2EmeIVPQc5o2k0lF5BSzMiuLWXObHQZ0xu9DYVbKl1weccvl33T7xt-7VqYFLQ2YJwGtsxT4bMDjnP_zktekd1PzTf3PHPnK3jiIK5nLOAAmn4_0MCmsUk" alt="Karim Bennani portrait" class="h-11 w-11 sm:h-12 sm:w-12 rounded-full object-cover shrink-0 bg-white/20">
+                <div>
+                  <p id="testimonial-author" class="text-[14px] sm:text-[16px] font-medium leading-tight text-white">
+                    Karim Bennani
+                  </p>
+                  <p id="testimonial-role" class="mt-0.5 text-[12.5px] sm:text-[14px] text-white/80">
+                    Doctor
+                  </p>
+                </div>
+              </div>
 
-          <div class="mt-3 flex items-baseline justify-center gap-2">
-            <span id="energy-value" class="odometer-row text-[50px] sm:text-[62px] lg:text-[74px] font-medium tracking-[-0.03em] tabular-nums" aria-label="50">
-              0
-            </span>
-            <span class="text-[14px] sm:text-[16px] lg:text-[18px] font-normal text-white/90">
-              kw/h
-            </span>
-          </div>
-
-          <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3" role="tablist" aria-label="Energy timeframe">
-            <button type="button" role="tab" aria-selected="true" data-period="today" data-value="50" class="rounded-full px-5 py-2 text-[13px] lg:text-[15px] font-medium bg-white text-[#111827] transition cursor-pointer">
-              Today
-            </button>
-            <button type="button" role="tab" aria-selected="false" data-period="week" data-value="350" class="rounded-full px-5 py-2 text-[13px] lg:text-[15px] font-normal border border-white/55 text-white/95 hover:bg-white/10 transition cursor-pointer">
-              Week
-            </button>
-            <button type="button" role="tab" aria-selected="false" data-period="month" data-value="1,480" class="rounded-full px-5 py-2 text-[13px] lg:text-[15px] font-normal border border-white/55 text-white/95 hover:bg-white/10 transition cursor-pointer">
-              Month
-            </button>
-            <button type="button" role="tab" aria-selected="false" data-period="year" data-value="18,250" class="rounded-full px-5 py-2 text-[13px] lg:text-[15px] font-normal border border-white/55 text-white/95 hover:bg-white/10 transition cursor-pointer">
-              Year
-            </button>
+              <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                <button id="testimonial-prev" type="button" aria-label="Previous review" class="h-10 w-10 sm:h-11 sm:w-11 rounded-full bg-white text-[#2F80ED] flex items-center justify-center shadow-sm hover:bg-slate-50 active:scale-[0.96] transition cursor-pointer">
+                  <svg class="h-4 w-4 lg:h-5 lg:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5"></path>
+                    <path d="m12 19-7-7 7-7"></path>
+                  </svg>
+                </button>
+                <button id="testimonial-next" type="button" aria-label="Next review" class="h-10 w-10 sm:h-11 sm:w-11 rounded-full bg-white text-[#2F80ED] flex items-center justify-center shadow-sm hover:bg-slate-50 active:scale-[0.96] transition cursor-pointer">
+                  <svg class="h-4 w-4 lg:h-5 lg:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
+
+      <!-- 4. How & Why Section -->
+      <section id="how-and-why" aria-label="How and Why" class="w-full bg-white px-5 py-14 sm:px-10 sm:py-20 lg:px-14 lg:py-24" data-reveal-section>
+        <div class="w-full">
+          <h2 class="reveal-title text-[26px] sm:text-[36px] lg:text-[48px] font-normal tracking-[-0.025em] leading-[1.15] text-[#111827]">
+            How &amp; Why
+          </h2>
+
+          <div class="mt-9 sm:mt-12 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-stretch">
+            <article class="stagger-card rounded-[16px] sm:rounded-[22px] bg-[#F5F6F7] p-6 sm:p-9 lg:p-11 flex flex-col justify-between" style="--delay: 100ms;">
+              <div>
+                <p class="text-[12px] sm:text-[13px] lg:text-[14px] font-medium tracking-[0.04em] uppercase text-[#2F80ED]">
+                  WHY CHOOSE ASB SOLAR?
+                </p>
+                <h3 class="mt-3 text-[22px] sm:text-[28px] lg:text-[34px] font-normal tracking-[-0.02em] leading-[1.18] text-[#111827]">
+                  Expertise and Premium Service
+                </h3>
+                <p class="mt-4 text-[13.5px] sm:text-[15px] lg:text-[16px] leading-[1.6] text-[#4B5563]">
+                  Our experience engineering and installing high quality solar systems and our uncompromising service has made us a growing industry leader. Our professional installation teams have extensive experience and will build your system to our high standards. We have installed numerous systems across Morocco, saving homeowners thousands, and most of all, protecting the environment.
+                </p>
+              </div>
+
+              <div class="mt-8 sm:mt-10">
+                <a href="#faq" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl border border-[#2F80ED]/65 px-5 py-3 lg:px-7 lg:py-4 text-[13.5px] sm:text-[15px] lg:text-[16px] font-medium text-[#2F80ED] hover:bg-[#2F80ED]/5 active:scale-[0.98] transition">
+                  <span>Learn More</span>
+                  <svg class="h-4 w-4 lg:h-5 lg:w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="stagger-card rounded-[16px] sm:rounded-[22px] bg-[#2F80ED] p-6 sm:p-9 lg:p-11 flex flex-col justify-between text-white" style="--delay: 220ms;">
+              <div>
+                <p class="text-[12px] sm:text-[13px] lg:text-[14px] font-medium tracking-[0.04em] uppercase text-white/75">
+                  HOW WE DO IT!
+                </p>
+                <h3 class="mt-3 text-[22px] sm:text-[28px] lg:text-[34px] font-normal tracking-[-0.02em] leading-[1.18] text-white">
+                  Your full turnkey solar system installer
+                </h3>
+                <p class="mt-4 text-[13.5px] sm:text-[15px] lg:text-[16px] leading-[1.6] text-white/90">
+                  ASB SOLAR is an all-in-one service provider, with everything you need to power your home with clean solar energy. We will oversee your entire project and provide a single point of contact and accountability throughout the life of your system. Our in-house engineering team will custom design your solar system based on your roof architecture and your projected power usage needs. Get in touch with our solar team!
+                </p>
+              </div>
+
+              <div class="mt-8 sm:mt-10">
+                <a href="#contact" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl bg-white px-5 py-3 lg:px-7 lg:py-4 text-[13.5px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-sm hover:bg-slate-50 active:scale-[0.98] transition">
+                  <span>Let’s get started</span>
+                  <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="stagger-card mt-5 sm:mt-6 relative overflow-hidden rounded-[16px] sm:rounded-[24px] min-h-[260px] sm:min-h-[340px] lg:min-h-[420px] flex items-center justify-center bg-emerald-950" style="--delay: 280ms;">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7JEiJ4pSLoqTq1AFikDBNRt_tAZCkAjt_WxfHqp74l50xh9iCwlG0ZOLJjWIkVSPgV4XTRrNLW5oNcv1yJYWLKQN_tDJxbFjO3nECZfyt6vynTIBou7z7NIoq_Uzscq9MwZx9QlCRgEky2PB1azE5hmGIsKl95BYEe8Mb4w89dQ_Kj1xMxCoHypqbOotGjAsrC9UA9B25vQh3WUXZp4T_b8TbH0BGpxiTUkfRNhTI1poNl3xiaUm7zsrYagbdSAWUgQ" alt="Aerial view of a lush green forest canopy with a winding road" class="absolute inset-0 h-full w-full object-cover object-center">
+            <div class="pointer-events-none absolute inset-0 bg-black/30"></div>
+
+            <div class="relative z-10 text-center px-5">
+              <p class="text-[13px] sm:text-[15px] lg:text-[17px] font-normal tracking-wide text-white/95">
+                With Love For Nature
+              </p>
+              <div class="mt-2.5 inline-flex items-center justify-center gap-3 sm:gap-4 text-white">
+                <svg class="h-8 w-8 sm:h-11 sm:w-11 lg:h-13 lg:w-13 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13 2L4.09 12.69a1 1 0 0 0 .77 1.64H11v7.67l8.91-10.69a1 1 0 0 0-.77-1.64H13V2z"></path>
+                </svg>
+                <span class="text-[34px] sm:text-[48px] lg:text-[62px] font-semibold tracking-tight leading-none">
+                  ASB SOLAR
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. FAQ & Make Your Choice Section -->
+      <section id="faq" aria-label="FAQ and Make Your Choice" class="w-full bg-white px-5 py-14 sm:px-10 sm:py-20 lg:px-14 lg:py-24" data-reveal-section>
+        <div class="w-full">
+          <div>
+            <h2 class="reveal-title text-[26px] sm:text-[36px] lg:text-[48px] font-normal tracking-[-0.025em] leading-[1.15] text-[#111827]">
+              FAQ
+            </h2>
+
+            <div class="mt-8 sm:mt-11 grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-14">
+              <div class="divide-y divide-slate-200 border-b border-slate-200">
+                <div class="py-4 sm:py-5" data-faq-item>
+                  <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 text-left cursor-pointer group">
+                    <span class="text-[15.5px] sm:text-[17.5px] lg:text-[19px] font-normal text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+                      Why ASB SOLAR?
+                    </span>
+                    <span class="h-9 w-9 sm:h-10 sm:w-10 lg:h-11 lg:w-11 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                      <svg class="h-4 w-4 lg:h-5 lg:w-5" data-faq-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                        <path d="M12 5v14"></path>
+                        <path d="M5 12h14"></path>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="accordion-panel" data-faq-panel>
+                    <div class="accordion-panel-inner">
+                      <div class="accordion-panel-content pt-3 pr-12">
+                        <p class="text-[14px] sm:text-[15px] lg:text-[16px] leading-[1.58] text-[#4B5563]">
+                          We deliver turnkey residential and commercial solar installations across Morocco backed by 14+ years of engineering experience and dedicated local support.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="py-4 sm:py-5" data-faq-item>
+                  <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 text-left cursor-pointer group">
+                    <span class="text-[15.5px] sm:text-[17.5px] lg:text-[19px] font-normal text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+                      How much will solar panel maintenance cost?
+                    </span>
+                    <span class="h-9 w-9 sm:h-10 sm:w-10 lg:h-11 lg:w-11 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                      <svg class="h-4 w-4 lg:h-5 lg:w-5" data-faq-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                        <path d="M12 5v14"></path>
+                        <path d="M5 12h14"></path>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="accordion-panel" data-faq-panel>
+                    <div class="accordion-panel-inner">
+                      <div class="accordion-panel-content pt-3 pr-12">
+                        <p class="text-[14px] sm:text-[15px] lg:text-[16px] leading-[1.58] text-[#4B5563]">
+                          Solar systems have no moving parts and require minimal upkeep—typically just occasional panel rinsing and an annual inspection.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="py-4 sm:py-5" data-faq-item>
+                  <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 text-left cursor-pointer group">
+                    <span class="text-[15.5px] sm:text-[17.5px] lg:text-[19px] font-normal text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+                      How do solar photovoltaic (PV) panels work?
+                    </span>
+                    <span class="h-9 w-9 sm:h-10 sm:w-10 lg:h-11 lg:w-11 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                      <svg class="h-4 w-4 lg:h-5 lg:w-5" data-faq-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                        <path d="M12 5v14"></path>
+                        <path d="M5 12h14"></path>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="accordion-panel" data-faq-panel>
+                    <div class="accordion-panel-inner">
+                      <div class="accordion-panel-content pt-3 pr-12">
+                        <p class="text-[14px] sm:text-[15px] lg:text-[16px] leading-[1.58] text-[#4B5563]">
+                          PV cells convert sunlight into direct current (DC) electricity, which an inverter transforms into alternating current (AC) to power your home appliances.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="divide-y divide-slate-200 border-b border-slate-200">
+                <div class="py-4 sm:py-5" data-faq-item>
+                  <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 text-left cursor-pointer group">
+                    <span class="text-[15.5px] sm:text-[17.5px] lg:text-[19px] font-normal text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+                      Will a solar power system reduce my electric bill?
+                    </span>
+                    <span class="h-9 w-9 sm:h-10 sm:w-10 lg:h-11 lg:w-11 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                      <svg class="h-4 w-4 lg:h-5 lg:w-5" data-faq-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                        <path d="M12 5v14"></path>
+                        <path d="M5 12h14"></path>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="accordion-panel" data-faq-panel>
+                    <div class="accordion-panel-inner">
+                      <div class="accordion-panel-content pt-3 pr-12">
+                        <p class="text-[14px] sm:text-[15px] lg:text-[16px] leading-[1.58] text-[#4B5563]">
+                          Yes—most homeowners cut their monthly electricity bills substantially, and properly sized systems can offset nearly all daytime consumption.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="py-4 sm:py-5" data-faq-item>
+                  <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 text-left cursor-pointer group">
+                    <span class="text-[15.5px] sm:text-[17.5px] lg:text-[19px] font-normal text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+                      Do solar panels work in a blackout?
+                    </span>
+                    <span class="h-9 w-9 sm:h-10 sm:w-10 lg:h-11 lg:w-11 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                      <svg class="h-4 w-4 lg:h-5 lg:w-5" data-faq-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                        <path d="M12 5v14"></path>
+                        <path d="M5 12h14"></path>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="accordion-panel" data-faq-panel>
+                    <div class="accordion-panel-inner">
+                      <div class="accordion-panel-content pt-3 pr-12">
+                        <p class="text-[14px] sm:text-[15px] lg:text-[16px] leading-[1.58] text-[#4B5563]">
+                          When paired with a hybrid inverter and battery storage, your solar system automatically keeps essential circuits powered during grid outages.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="py-4 sm:py-5" data-faq-item>
+                  <button type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 text-left cursor-pointer group">
+                    <span class="text-[15.5px] sm:text-[17.5px] lg:text-[19px] font-normal text-[#111827] group-hover:text-[#2F80ED] transition-colors">
+                      What is the installation timeline for residential solar panels?
+                    </span>
+                    <span class="h-9 w-9 sm:h-10 sm:w-10 lg:h-11 lg:w-11 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-[#2F80ED] group-hover:bg-slate-200/70 transition-colors">
+                      <svg class="h-4 w-4 lg:h-5 lg:w-5" data-faq-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                        <path d="M12 5v14"></path>
+                        <path d="M5 12h14"></path>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="accordion-panel" data-faq-panel>
+                    <div class="accordion-panel-inner">
+                      <div class="accordion-panel-content pt-3 pr-12">
+                        <p class="text-[14px] sm:text-[15px] lg:text-[16px] leading-[1.58] text-[#4B5563]">
+                          Most residential installations are completed on-site within 2 to 4 days after engineering design and site approval.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="make-your-choice" class="mt-16 sm:mt-24">
+            <h2 class="reveal-title text-[26px] sm:text-[36px] lg:text-[48px] font-normal tracking-[-0.025em] leading-[1.15] text-[#111827]">
+              Make Your Choice
+            </h2>
+
+            <div class="stagger-card mt-8 sm:mt-10 rounded-[16px] sm:rounded-[24px] bg-[#F5F6F7] p-6 sm:p-9 lg:p-12" style="--delay: 140ms;">
+              <div>
+                <p class="text-[13px] sm:text-[14.5px] lg:text-[15.5px] font-normal text-[#6B7280]">
+                  Electricity produced per year:
+                </p>
+                <p class="mt-1.5 flex items-baseline gap-2 text-[28px] sm:text-[36px] lg:text-[42px] font-medium tracking-[-0.025em] text-[#111827] tabular-nums">
+                  <span id="choice-mwh-value" class="odometer-row" data-odometer-target="25" data-odometer-delay="180" data-odometer-duration="2200" aria-label="25">0</span>
+                  <span>MWh</span>
+                </p>
+              </div>
+
+              <div class="mt-7 sm:mt-9 grid grid-cols-2 gap-3 sm:gap-6 items-end">
+                <div>
+                  <p class="mb-2.5 text-center text-[11.5px] sm:text-[12.5px] font-medium tracking-[0.04em] uppercase text-[#6B7280]">
+                    JAN — JUNE
+                  </p>
+                  <div class="choice-bar-rise h-[155px] sm:h-[184px] lg:h-[201px] w-full rounded-t-[14px] sm:rounded-t-[16px] bg-[#2F80ED] flex items-center justify-center text-white" style="--bar-delay: 200ms;">
+                    <svg class="h-7 w-7 lg:h-8 lg:w-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M13 2L4.09 12.69a1 1 0 0 0 .77 1.64H11v7.67l8.91-10.69a1 1 0 0 0-.77-1.64H13V2z"></path>
+                    </svg>
+                  </div>
+                </div>
+
+                <div>
+                  <p class="mb-2.5 text-center text-[11.5px] sm:text-[12.5px] font-medium tracking-[0.04em] uppercase text-[#6B7280]">
+                    JULY — DECEMBER
+                  </p>
+                  <div class="choice-bar-rise h-[108px] sm:h-[128px] lg:h-[140px] w-full rounded-t-[14px] sm:rounded-t-[16px] bg-[#2F80ED] flex items-center justify-center text-white" style="--bar-delay: 340ms;">
+                    <svg class="h-7 w-7 lg:h-8 lg:w-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M13 2L4.09 12.69a1 1 0 0 0 .77 1.64H11v7.67l8.91-10.69a1 1 0 0 0-.77-1.64H13V2z"></path>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p class="text-[18px] sm:text-[23px] lg:text-[26px] font-normal tracking-[-0.015em] text-[#111827]">
+                  See how much you could save with solar power
+                </p>
+
+                <a href="#contact" class="inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-3 rounded-xl lg:rounded-2xl bg-white px-5 py-3.5 lg:px-7 lg:py-4 text-[13.5px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-sm hover:bg-slate-50 active:scale-[0.98] transition shrink-0">
+                  <span>Let’s get started</span>
+                  <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div>
 
-    <!-- 6. Footer Section -->
+    <!-- =========================================================
+         SHARED FOOTER SECTION
+         ========================================================= -->
     <footer id="contact" aria-label="ASB SOLAR Footer" class="w-full bg-white px-5 pt-12 pb-6 sm:px-10 sm:pt-16 lg:px-14 lg:pb-8 overflow-hidden">
       <div class="w-full border-t border-slate-200 pt-9 sm:pt-12">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <a href="#top" class="inline-flex items-center gap-2.5 text-[#2F80ED] no-underline shrink-0">
+          <a href="#top" data-nav-home class="inline-flex items-center gap-2.5 text-[#2F80ED] no-underline shrink-0">
             <svg class="h-5 w-5 lg:h-6 lg:w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M13 2L4.09 12.69a1 1 0 0 0 .77 1.64H11v7.67l8.91-10.69a1 1 0 0 0-.77-1.64H13V2z"></path>
             </svg>
@@ -804,9 +1460,9 @@
           </a>
 
           <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-10 text-[13.5px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827]">
-            <a href="#residential" class="hover:text-[#2F80ED] transition-colors">Residential</a>
-            <a href="#commercial" class="hover:text-[#2F80ED] transition-colors">Commercial</a>
-            <a href="#about" class="hover:text-[#2F80ED] transition-colors">About Us</a>
+            <a href="#residential" data-open-residential class="hover:text-[#2F80ED] transition-colors">Residential</a>
+            <a href="#commercial" data-back-home-commercial class="hover:text-[#2F80ED] transition-colors">Commercial</a>
+            <a href="#about" data-back-home-about class="hover:text-[#2F80ED] transition-colors">About Us</a>
             <a href="#contact" class="hover:text-[#2F80ED] transition-colors">Contact</a>
           </nav>
 
@@ -858,7 +1514,17 @@
 
   <script>
     (function () {
-      // 1. Trigger hero entrance only after the hero image is loaded & decoded
+      const viewHome = document.getElementById('view-home');
+      const viewResidential = document.getElementById('view-residential');
+      const homeCard = document.getElementById('home-residential-card');
+      const homeCardImg = document.getElementById('home-residential-img');
+      const resHeroStage = document.getElementById('res-top');
+      const resHeroCard = document.getElementById('res-hero-card');
+      const resHeroImg = document.getElementById('res-hero-bg-img');
+      let currentView = 'home';
+      let isMorphing = false;
+
+      // 1. Trigger Home hero entrance only after the hero image is loaded & decoded
       const heroStage = document.getElementById('top');
       const heroImg = document.getElementById('hero-bg-img');
       function startHeroAnimation() {
@@ -889,7 +1555,301 @@
         startHeroAnimation();
       }
 
-      // 2 & 3. About Us + We Work With Sections — Reliable Scroll & Reload Reveal
+      // 2. Shared-Element FLIP Morph: Home "House" Card <-> Residential Hero
+      function getTargetHeroRect() {
+        const vw = document.documentElement.clientWidth || window.innerWidth;
+        const pad = vw >= 640 ? 20 : 12; // matches p-3 sm:p-5 lg:p-5
+        const minH = vw >= 1024 ? 660 : (vw >= 640 ? 600 : 540);
+        const radius = vw >= 640 ? '28px' : '20px';
+        return {
+          top: pad,
+          left: pad,
+          width: Math.max(200, vw - pad * 2),
+          height: minH,
+          borderRadius: radius
+        };
+      }
+
+      function createMorphGhost(rect, radius, imgSrc, isExpanding) {
+        const ghost = document.createElement('div');
+        ghost.className = 'morph-ghost bg-[#6FB9FF]';
+        ghost.style.top = rect.top + 'px';
+        ghost.style.left = rect.left + 'px';
+        ghost.style.width = rect.width + 'px';
+        ghost.style.height = rect.height + 'px';
+        ghost.style.borderRadius = radius;
+
+        const img = document.createElement('img');
+        img.src = imgSrc;
+        img.alt = '';
+        img.style.objectPosition = isExpanding ? 'center center' : 'right bottom';
+
+        const cardScrim = document.createElement('div');
+        cardScrim.className = 'morph-scrim bg-gradient-to-b from-black/30 via-transparent to-black/15';
+        cardScrim.style.opacity = isExpanding ? '1' : '0';
+
+        const heroScrim = document.createElement('div');
+        heroScrim.className = 'morph-scrim bg-gradient-to-t from-[#1E6CD6]/70 via-[#3B95F5]/25 to-transparent sm:bg-gradient-to-r sm:from-[#3B95F5]/45 sm:via-[#3B95F5]/15 sm:to-transparent';
+        heroScrim.style.opacity = isExpanding ? '0' : '1';
+
+        ghost.appendChild(img);
+        ghost.appendChild(cardScrim);
+        ghost.appendChild(heroScrim);
+        document.body.appendChild(ghost);
+
+        return { ghost: ghost, img: img, cardScrim: cardScrim, heroScrim: heroScrim };
+      }
+
+      function morphToResidential(pushHistory) {
+        if (isMorphing || currentView === 'residential') {
+          if (currentView === 'residential') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+          return;
+        }
+        isMorphing = true;
+        currentView = 'residential';
+        document.title = 'ASB SOLAR — Solar for Your Home';
+
+        if (pushHistory !== false && window.history && window.history.pushState) {
+          window.history.pushState({ view: 'residential' }, '', '#residential-page');
+        }
+
+        const startRect = homeCard ? homeCard.getBoundingClientRect() : null;
+        const startRadius = homeCard ? getComputedStyle(homeCard).borderRadius : '26px';
+        const imgSrc = (homeCardImg && homeCardImg.currentSrc) || (homeCardImg && homeCardImg.src) || '1residentiel-hero.jpg';
+        if (resHeroImg && imgSrc) {
+          resHeroImg.src = imgSrc;
+        }
+
+        // If the card is completely off-screen (e.g., triggered from top nav or deep scroll), morph from viewport center
+        const vh = window.innerHeight || 800;
+        const isCardVisible = startRect && startRect.bottom > 0 && startRect.top < vh && startRect.width > 0;
+
+        const effectiveStart = isCardVisible
+          ? startRect
+          : {
+              top: Math.round(vh * 0.28),
+              left: Math.round((window.innerWidth - Math.min(560, window.innerWidth * 0.8)) / 2),
+              width: Math.min(560, Math.round(window.innerWidth * 0.8)),
+              height: 360
+            };
+
+        const layer = createMorphGhost(effectiveStart, startRadius, imgSrc, true);
+
+        if (homeCard && isCardVisible) {
+          homeCard.style.opacity = '0';
+        }
+        viewHome.style.opacity = '0';
+
+        // Prepare residential view invisibly underneath so we can measure exact destination hero rect
+        viewResidential.hidden = false;
+        viewResidential.style.opacity = '0';
+        if (resHeroStage) {
+          resHeroStage.classList.remove('is-ready', 'is-morphed');
+        }
+        if (resHeroCard) {
+          resHeroCard.style.opacity = '0';
+        }
+
+        // Jump scroll to top while home is faded out and ghost holds visual continuity
+        window.scrollTo(0, 0);
+
+        const destRect = resHeroCard ? resHeroCard.getBoundingClientRect() : getTargetHeroRect();
+        const destRadius = resHeroCard ? getComputedStyle(resHeroCard).borderRadius : getTargetHeroRect().borderRadius;
+
+        // Force layout before animating ghost to destination hero rect
+        void layer.ghost.offsetWidth;
+
+        requestAnimationFrame(function () {
+          layer.ghost.style.top = destRect.top + 'px';
+          layer.ghost.style.left = destRect.left + 'px';
+          layer.ghost.style.width = destRect.width + 'px';
+          layer.ghost.style.height = destRect.height + 'px';
+          layer.ghost.style.borderRadius = destRadius;
+          layer.img.style.objectPosition = 'right bottom';
+          layer.cardScrim.style.opacity = '0';
+          layer.heroScrim.style.opacity = '1';
+        });
+
+        setTimeout(function () {
+          viewHome.hidden = true;
+          viewHome.style.opacity = '';
+          if (homeCard) homeCard.style.opacity = '';
+
+          viewResidential.style.opacity = '1';
+          if (resHeroCard) resHeroCard.style.opacity = '1';
+          if (resHeroStage) {
+            resHeroStage.classList.add('is-ready', 'is-morphed');
+          }
+
+          // Crossfade ghost out smoothly over the real residential hero
+          layer.ghost.style.transition = 'opacity 0.24s ease';
+          layer.ghost.style.opacity = '0';
+
+          checkResidentialSections();
+
+          setTimeout(function () {
+            if (layer.ghost.parentNode) {
+              layer.ghost.parentNode.removeChild(layer.ghost);
+            }
+            isMorphing = false;
+          }, 260);
+        }, 820);
+      }
+
+      function morphToHome(pushHistory, scrollTargetSelector) {
+        if (isMorphing || currentView === 'home') {
+          if (scrollTargetSelector) {
+            const target = document.querySelector(scrollTargetSelector);
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+          return;
+        }
+        isMorphing = true;
+        currentView = 'home';
+        document.title = 'ASB SOLAR — Solar Energy Solutions';
+
+        if (pushHistory !== false && window.history && window.history.pushState) {
+          window.history.pushState({ view: 'home' }, '', scrollTargetSelector || '#top');
+        }
+
+        const startRect = resHeroCard ? resHeroCard.getBoundingClientRect() : getTargetHeroRect();
+        const startRadius = resHeroCard ? getComputedStyle(resHeroCard).borderRadius : '28px';
+        const imgSrc = (resHeroImg && resHeroImg.currentSrc) || (resHeroImg && resHeroImg.src) || '1residentiel-hero.jpg';
+        const vh = window.innerHeight || 800;
+        const heroVisible = startRect.bottom > 80 && startRect.top < vh;
+
+        // Reveal home view underneath and position scroll so the Residential card is framed cleanly
+        viewHome.hidden = false;
+        viewHome.style.opacity = '0';
+        if (homeCard) homeCard.style.opacity = '0';
+
+        if (scrollTargetSelector) {
+          const el = document.querySelector(scrollTargetSelector);
+          if (el) el.scrollIntoView({ behavior: 'auto' });
+        } else if (homeCard) {
+          const cardTopPage = homeCard.getBoundingClientRect().top + window.scrollY;
+          const centeredScroll = Math.max(0, cardTopPage - Math.max(80, (vh - homeCard.offsetHeight) * 0.45));
+          window.scrollTo(0, centeredScroll);
+        }
+
+        checkAboutVisibility();
+
+        if (!heroVisible || scrollTargetSelector) {
+          // Simple clean crossfade if user was scrolled far down or jumping to Commercial/About
+          viewResidential.style.opacity = '0';
+          setTimeout(function () {
+            viewResidential.hidden = true;
+            viewResidential.style.opacity = '';
+            if (homeCard) homeCard.style.opacity = '';
+            viewHome.style.opacity = '1';
+            isMorphing = false;
+          }, 340);
+          return;
+        }
+
+        const layer = createMorphGhost(startRect, startRadius, imgSrc, false);
+        viewResidential.style.opacity = '0';
+
+        const destRect = homeCard ? homeCard.getBoundingClientRect() : startRect;
+        const destRadius = homeCard ? getComputedStyle(homeCard).borderRadius : '26px';
+
+        void layer.ghost.offsetWidth;
+
+        requestAnimationFrame(function () {
+          viewHome.style.opacity = '1';
+          layer.ghost.style.top = destRect.top + 'px';
+          layer.ghost.style.left = destRect.left + 'px';
+          layer.ghost.style.width = destRect.width + 'px';
+          layer.ghost.style.height = destRect.height + 'px';
+          layer.ghost.style.borderRadius = destRadius;
+          layer.img.style.objectPosition = 'center center';
+          layer.cardScrim.style.opacity = '1';
+          layer.heroScrim.style.opacity = '0';
+        });
+
+        setTimeout(function () {
+          viewResidential.hidden = true;
+          viewResidential.style.opacity = '';
+          if (homeCard) homeCard.style.opacity = '1';
+
+          layer.ghost.style.transition = 'opacity 0.24s ease';
+          layer.ghost.style.opacity = '0';
+
+          setTimeout(function () {
+            if (layer.ghost.parentNode) {
+              layer.ghost.parentNode.removeChild(layer.ghost);
+            }
+            isMorphing = false;
+          }, 260);
+        }, 820);
+      }
+
+      // Bind forward morph triggers (Home "House" card + "Residential" links)
+      document.querySelectorAll('[data-open-residential]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeAllMenus();
+          morphToResidential(true);
+        });
+        if (el.getAttribute('role') === 'button') {
+          el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              morphToResidential(true);
+            }
+          });
+        }
+      });
+
+      // Bind reverse morph triggers ("Back to Home", logo from residential, Commercial/About links)
+      document.querySelectorAll('[data-back-home]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          closeAllMenus();
+          morphToHome(true, null);
+        });
+      });
+
+      document.querySelectorAll('[data-back-home-commercial]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          closeAllMenus();
+          morphToHome(true, '#commercial');
+        });
+      });
+
+      document.querySelectorAll('[data-back-home-about]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          closeAllMenus();
+          morphToHome(true, '#about');
+        });
+      });
+
+      document.querySelectorAll('[data-nav-home]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          if (currentView === 'residential') {
+            e.preventDefault();
+            closeAllMenus();
+            morphToHome(true, null);
+          }
+        });
+      });
+
+      window.addEventListener('popstate', function () {
+        if (window.location.hash === '#residential-page') {
+          morphToResidential(false);
+        } else if (currentView === 'residential') {
+          morphToHome(false, null);
+        }
+      });
+
+      // 3. Home Sections — Reliable Scroll & Reload Reveal + Odometers
       const headerBlock = document.getElementById('about-header-block');
       const statsBlock = document.getElementById('about-stats-block');
       const workHeaderBlock = document.getElementById('work-header-block');
@@ -903,7 +1863,6 @@
       let energyTextTriggered = false;
       let energyCountTriggered = false;
 
-      // Split "Are you ready not to pay for electricity anymore?" into breathing word spans while preserving spaces
       if (energyHeading) {
         const rawWords = energyHeading.textContent.trim().split(/\s+/);
         energyHeading.textContent = '';
@@ -919,7 +1878,6 @@
         });
       }
 
-      // Build mechanical vertical digit reels (0..9 stacked vertically per digit place)
       function setupOdometer(el) {
         const targetStr = (el.getAttribute('data-odometer-target') || '0').trim();
         const digits = targetStr.split('');
@@ -935,7 +1893,6 @@
           const reel = document.createElement('span');
           reel.className = 'odometer-reel';
 
-          // Rightmost digits roll through 2 full cycles; tens/hundreds roll through 1 cycle
           const fromRight = digits.length - 1 - colIndex;
           const fullCycles = fromRight === 0 ? 2 : 1;
           const totalSteps = fullCycles * 10 + targetDigit;
@@ -961,11 +1918,9 @@
       }
 
       const odometerMap = new Map();
-      if (statsBlock) {
-        statsBlock.querySelectorAll('[data-odometer-target]').forEach(function (el) {
-          odometerMap.set(el, setupOdometer(el));
-        });
-      }
+      document.querySelectorAll('[data-odometer-target]').forEach(function (el) {
+        odometerMap.set(el, setupOdometer(el));
+      });
 
       function runOdometer(el) {
         const reels = odometerMap.get(el) || [];
@@ -976,7 +1931,6 @@
         reels.forEach(function (item) {
           const colDelay = baseDelay + item.colIndex * 140;
           const colDuration = baseDuration + item.colIndex * 180;
-          // Use exact rendered cell height in px (fallback to 0.96em) so every digit aligns cleanly
           const cellHeight = item.win.getBoundingClientRect().height;
           const targetOffset = cellHeight > 0
             ? (-item.totalSteps * cellHeight) + 'px'
@@ -1030,11 +1984,11 @@
       }
 
       function checkAboutVisibility() {
+        if (currentView !== 'home') return;
         const vh = window.innerHeight || document.documentElement.clientHeight || 800;
 
         if (!headerTriggered && headerBlock) {
           const rect = headerBlock.getBoundingClientRect();
-          // Trigger once the title enters the comfortable reading zone (66% down viewport), not off-screen at the bottom edge
           if (rect.top <= vh * 0.66 && rect.bottom >= 40) {
             triggerAboutHeader();
           }
@@ -1069,14 +2023,41 @@
         }
       }
 
+      // 4. Residential Sections Scroll Reveal + Make Your Choice Odometer & Bars
+      const revealSections = document.querySelectorAll('[data-reveal-section]');
+      const choiceSection = document.getElementById('make-your-choice');
+      const choiceMwhEl = document.getElementById('choice-mwh-value');
+      let choiceTriggered = false;
+
+      function checkResidentialSections() {
+        if (currentView !== 'residential') return;
+        const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        revealSections.forEach(function (sec) {
+          if (sec.classList.contains('section-active')) return;
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= vh * 0.78 && rect.bottom >= 40) {
+            sec.classList.add('section-active');
+          }
+        });
+
+        if (!choiceTriggered && choiceSection) {
+          const cRect = choiceSection.getBoundingClientRect();
+          if (cRect.top <= vh * 0.78 && cRect.bottom >= 40) {
+            choiceTriggered = true;
+            choiceSection.classList.add('choice-active');
+            if (choiceMwhEl) runOdometer(choiceMwhEl);
+          }
+        }
+      }
+
       let pagePaintedReady = false;
       function armAboutTriggers() {
         if (pagePaintedReady) return;
         pagePaintedReady = true;
-        // Wait two animation frames after load/paint so Tailwind CDN styles and scroll restoration have settled
         requestAnimationFrame(function () {
           requestAnimationFrame(function () {
             checkAboutVisibility();
+            checkResidentialSections();
             if ('IntersectionObserver' in window) {
               const aboutObserver = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
@@ -1100,33 +2081,49 @@
       }
 
       window.addEventListener('scroll', function () {
-        if (pagePaintedReady) checkAboutVisibility();
+        if (!pagePaintedReady) return;
+        checkAboutVisibility();
+        checkResidentialSections();
       }, { passive: true, capture: true });
       window.addEventListener('resize', function () {
-        if (pagePaintedReady) checkAboutVisibility();
+        if (!pagePaintedReady) return;
+        checkAboutVisibility();
+        checkResidentialSections();
       }, { passive: true });
       window.addEventListener('load', armAboutTriggers);
       window.addEventListener('pageshow', armAboutTriggers);
       setTimeout(armAboutTriggers, 250);
 
-      // Hero menu toggle
-      const toggle = document.getElementById('menu-toggle');
-      const drawer = document.getElementById('menu-drawer');
-      if (toggle && drawer) {
-        toggle.addEventListener('click', function () {
-          const isOpen = !drawer.classList.contains('hidden');
-          drawer.classList.toggle('hidden');
-          toggle.setAttribute('aria-expanded', String(!isOpen));
-        });
-        document.addEventListener('click', function (e) {
-          if (!toggle.contains(e.target) && !drawer.contains(e.target)) {
-            drawer.classList.add('hidden');
-            toggle.setAttribute('aria-expanded', 'false');
-          }
-        });
+      // 5. Shared Menu Toggles (Home & Residential headers)
+      const menuToggles = document.querySelectorAll('[data-menu-toggle]');
+      const menuDrawers = document.querySelectorAll('[data-menu-drawer]');
+
+      function closeAllMenus() {
+        menuDrawers.forEach(function (d) { d.classList.add('hidden'); });
+        menuToggles.forEach(function (t) { t.setAttribute('aria-expanded', 'false'); });
       }
 
-      // Hero Casablanca live clock
+      menuToggles.forEach(function (toggle) {
+        const header = toggle.closest('header');
+        const drawer = header ? header.querySelector('[data-menu-drawer]') : null;
+        if (!drawer) return;
+        toggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = !drawer.classList.contains('hidden');
+          closeAllMenus();
+          if (!isOpen) {
+            drawer.classList.remove('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        const insideHeader = e.target.closest('[data-menu-toggle], [data-menu-drawer]');
+        if (!insideHeader) closeAllMenus();
+      });
+
+      // 6. Casablanca Live Clock (synced across both headers)
       function updateCasablancaClock() {
         try {
           const now = new Date();
@@ -1137,21 +2134,18 @@
             hour12: true,
           });
           const label = timeStr + ' GMT+1 / CASABLANCA';
-          const desktopEl = document.getElementById('morocco-clock');
-          const mobileEl = document.getElementById('morocco-clock-mobile');
-          if (desktopEl) desktopEl.textContent = label;
-          if (mobileEl) mobileEl.textContent = label;
+          document.querySelectorAll('[data-morocco-clock], [data-morocco-clock-mobile]').forEach(function (el) {
+            el.textContent = label;
+          });
         } catch (_) {}
       }
       updateCasablancaClock();
       setInterval(updateCasablancaClock, 30000);
 
-      // Advantages smooth accordion
-      const items = document.querySelectorAll('[data-accordion-item]');
-      items.forEach(function (item) {
+      // 7. Home Advantages Accordion & Residential FAQ Accordion
+      document.querySelectorAll('[data-accordion-item], [data-faq-item]').forEach(function (item) {
         const btn = item.querySelector('button');
         if (!btn) return;
-
         btn.addEventListener('click', function () {
           const isOpen = btn.getAttribute('aria-expanded') === 'true';
           const nextOpen = !isOpen;
@@ -1160,7 +2154,64 @@
         });
       });
 
-      // Energy generated bidirectional odometer & timeframe tabs
+      // 8. Residential Testimonials Carousel
+      const reviews = [
+        {
+          quote:
+            '“I highly recommend ASB SOLAR to anyone considering solar power. Not only have they transformed my home into an eco-friendly haven, but they have also provided exceptional customer support throughout the entire process. Investing in solar panels has been one of the best decisions I have made for both my wallet and the environment!”',
+          author: 'Karim Bennani',
+          role: 'Doctor',
+        },
+        {
+          quote:
+            '“From the initial roof inspection in Casablanca to final grid connection, the ASB SOLAR team was punctual, transparent, and meticulous. Our monthly electricity bill dropped by more than 75% in the very first season.”',
+          author: 'Salma El Amrani',
+          role: 'Homeowner',
+        },
+        {
+          quote:
+            '“Clean installation, zero mess, and clear monitoring from day one. Having reliable solar power on our villa roof gives us peace of mind and predictable energy costs for decades.”',
+          author: 'Youssef Tazi',
+          role: 'Architect',
+        },
+      ];
+      let reviewIndex = 0;
+      const quoteEl = document.getElementById('testimonial-quote');
+      const metaEl = document.getElementById('testimonial-meta');
+      const authorEl = document.getElementById('testimonial-author');
+      const roleEl = document.getElementById('testimonial-role');
+      const prevBtn = document.getElementById('testimonial-prev');
+      const nextBtn = document.getElementById('testimonial-next');
+
+      function renderReview(idx) {
+        const item = reviews[idx];
+        if (!item) return;
+        if (quoteEl) quoteEl.classList.add('is-switching');
+        if (metaEl) metaEl.classList.add('is-switching');
+
+        setTimeout(function () {
+          if (quoteEl) quoteEl.textContent = item.quote;
+          if (authorEl) authorEl.textContent = item.author;
+          if (roleEl) roleEl.textContent = item.role;
+          if (quoteEl) quoteEl.classList.remove('is-switching');
+          if (metaEl) metaEl.classList.remove('is-switching');
+        }, 200);
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          reviewIndex = (reviewIndex - 1 + reviews.length) % reviews.length;
+          renderReview(reviewIndex);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          reviewIndex = (reviewIndex + 1) % reviews.length;
+          renderReview(reviewIndex);
+        });
+      }
+
+      // 9. Home Energy Generated Bidirectional Odometer & Timeframe Tabs
       const valueEl = document.getElementById('energy-value');
       const tabs = document.querySelectorAll('[data-period]');
       let currentEnergyValue = 0;
@@ -1203,7 +2254,6 @@
           const isLeadingZeroInTarget = i < (maxLen - toStr.length);
           const wasLeadingZeroInSource = i < (maxLen - fromStr.length);
 
-          // Insert thousands comma before groups of 3 digits
           if (i > 0 && (maxLen - i) % 3 === 0) {
             const commaEl = document.createElement('span');
             commaEl.className = 'energy-odometer-comma';
@@ -1230,11 +2280,9 @@
           const reel = document.createElement('span');
           reel.className = 'energy-odometer-reel';
 
-          // Compute exact forward or backward step sequence from fromDigit -> toDigit
           let steps = 0;
           if (isCountingUp) {
             const forwardDiff = (toDigit - fromDigit + 10) % 10;
-            // Rightmost columns spin a full cycle for smooth odometer feel; leading columns move directly
             const extraCycles = (placeFromRight === 0 && fromValue !== toValue) ? 1 : 0;
             steps = forwardDiff + extraCycles * 10;
             for (let s = 0; s <= steps; s++) {
@@ -1246,7 +2294,6 @@
             const backwardDiff = (fromDigit - toDigit + 10) % 10;
             const extraCycles = (placeFromRight === 0 && fromValue !== toValue) ? 1 : 0;
             steps = backwardDiff + extraCycles * 10;
-            // Reverse stack so reel starts at bottom (fromDigit) and rolls downward to top (toDigit)
             for (let s = steps; s >= 0; s--) {
               const cell = document.createElement('span');
               cell.textContent = String((toDigit + s) % 10);
@@ -1270,7 +2317,6 @@
         const baseDelay = options.isInitial ? 220 : 0;
         const baseDuration = options.isInitial ? 2000 : 1450;
 
-        // First commit start positions on every reel BEFORE triggering transitions
         reelItems.forEach(function (item) {
           if (item.type === 'comma') return;
           const cellHeight = item.win.getBoundingClientRect().height;
@@ -1286,7 +2332,6 @@
           item.reel.style.setProperty('--roll-duration', colDuration + 'ms');
         });
 
-        // Force synchronous reflow so the browser paints --roll-start (-fullDistance when counting down) before transitioning
         void valueEl.offsetHeight;
 
         requestAnimationFrame(function () {
@@ -1305,7 +2350,6 @@
           });
         });
 
-        // When counting down to a shorter number, glide out leading zero columns smoothly mid-roll so there is no delayed snap
         if (!isCountingUp) {
           const shrinkDelay = baseDelay + 280;
           setTimeout(function () {
@@ -1338,6 +2382,15 @@
           animateEnergyOdometer(numericTarget, { isInitial: false });
         });
       });
+
+      // Handle direct load to #residential-page
+      if (window.location.hash === '#residential-page') {
+        viewHome.hidden = true;
+        viewResidential.hidden = false;
+        currentView = 'residential';
+        document.title = 'ASB SOLAR — Solar for Your Home';
+        if (resHeroStage) resHeroStage.classList.add('is-ready', 'is-morphed');
+      }
     })();
   </script>
 
