@@ -144,6 +144,12 @@
       animation: heroCtaReveal 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.20s both;
     }
 
+    /* Contact hero subtle zoom */
+    .contact-hero-bg-anim {
+      will-change: transform;
+      animation: heroBgZoom 1.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
     /* 2. About Us Section — Hero Text Reveal Logic + Odometer Stat Choreography */
     .about-eyebrow-reveal,
     .about-title-reveal {
@@ -219,7 +225,7 @@
       transform: rotate(45deg);
     }
 
-    /* 5. Energy Generated Banner — Relaxed Word-by-Word Breathing Reveal & Bidirectional Odometer */
+    /* 5. Energy Generated Banner & Contact Headings — Relaxed Word-by-Word Breathing Reveal */
     .breath-word {
       display: inline-block;
       opacity: 0;
@@ -231,7 +237,8 @@
       will-change: opacity, transform;
     }
 
-    .energy-section-active .breath-word {
+    .energy-section-active .breath-word,
+    .section-active .breath-word {
       opacity: 1;
       transform: translateY(0) scale(1);
     }
@@ -416,7 +423,7 @@
       text-align: center;
     }
 
-    /* 6. Residential & Commercial Section Header & Staggered Card Reveals */
+    /* 6. Residential, Commercial & Contact Section Header & Staggered Card Reveals */
     .reveal-eyebrow,
     .reveal-title {
       opacity: 0;
@@ -607,7 +614,7 @@
       background-color: #EEF1F4;
     }
 
-    /* 11. Fullscreen Lightbox Modal */
+    /* 11. Fullscreen Lightbox & Privacy Modal */
     .modal-backdrop {
       opacity: 0;
       pointer-events: none;
@@ -692,7 +699,7 @@
               <div class="flex flex-col gap-1 text-[14px] font-medium">
                 <a href="#residential" data-open-residential class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Residential</a>
                 <a href="#commercial" data-open-commercial class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Commercial</a>
-                <a href="#contact" class="rounded-lg px-3 py-2 text-blue-300 hover:bg-white/10 transition-colors">Order installation</a>
+                <a href="#residential" data-scroll-work-with class="rounded-lg px-3 py-2 text-blue-300 hover:bg-white/10 transition-colors">Order installation</a>
               </div>
               <div class="mt-2 pt-2 border-t border-white/15 px-3 py-1 text-[11px] tracking-[0.04em] text-white/70 uppercase sm:hidden">
                 <span data-morocco-clock-mobile>4:08 PM GMT+1 / CASABLANCA</span>
@@ -715,7 +722,7 @@
             </div>
 
             <div class="anim-hero-cta shrink-0 w-full sm:w-auto">
-              <a href="#contact" class="inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-4 rounded-xl lg:rounded-2xl bg-white px-5 py-3.5 sm:px-6 sm:py-4 lg:px-8 lg:py-5 text-[14px] lg:text-[16px] font-medium text-slate-900 shadow-lg hover:bg-slate-50 active:scale-[0.98] transition">
+              <a href="#residential" data-scroll-work-with class="inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-4 rounded-xl lg:rounded-2xl bg-white px-5 py-3.5 sm:px-6 sm:py-4 lg:px-8 lg:py-5 text-[14px] lg:text-[16px] font-medium text-slate-900 shadow-lg hover:bg-slate-50 active:scale-[0.98] transition">
                 <span>Order installation</span>
                 <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2563EB] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14"></path>
@@ -1006,7 +1013,7 @@
             </h2>
 
             <div class="energy-cta-reveal mt-6 sm:mt-8">
-              <a href="#contact" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl bg-white px-5 py-3 lg:px-7 lg:py-4 text-[13px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-md hover:bg-slate-50 active:scale-[0.98] transition">
+              <a href="#residential" data-scroll-work-with class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl bg-white px-5 py-3 lg:px-7 lg:py-4 text-[13px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-md hover:bg-slate-50 active:scale-[0.98] transition">
                 <span>Learn More</span>
                 <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14"></path>
@@ -1104,7 +1111,7 @@
                 <a href="#top" data-back-home class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Home</a>
                 <a href="#res-top" class="rounded-lg px-3 py-2 bg-white/10 transition-colors">Residential</a>
                 <a href="#commercial" data-open-commercial class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Commercial</a>
-                <a href="#your-own-energy" class="rounded-lg px-3 py-2 text-blue-300 hover:bg-white/10 transition-colors">Order installation</a>
+                <a href="#contact-page" data-open-contact="Residential" class="rounded-lg px-3 py-2 text-blue-300 hover:bg-white/10 transition-colors">Order installation</a>
               </div>
               <div class="mt-2 pt-2 border-t border-white/15 px-3 py-1 text-[11px] tracking-[0.04em] text-white/70 uppercase sm:hidden">
                 <span data-morocco-clock-mobile>4:08 PM GMT+1 / CASABLANCA</span>
@@ -1132,7 +1139,7 @@
               </p>
 
               <div class="anim-hero-cta mt-7 sm:mt-8 w-full sm:w-auto">
-                <a href="#your-own-energy" class="inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-4 rounded-xl lg:rounded-2xl bg-white px-5 py-3.5 sm:px-6 sm:py-4 lg:px-8 lg:py-4.5 text-[14px] lg:text-[16px] font-medium text-slate-900 shadow-lg hover:bg-slate-50 active:scale-[0.98] transition">
+                <a href="#contact-page" data-open-contact="Residential" class="inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-4 rounded-xl lg:rounded-2xl bg-white px-5 py-3.5 sm:px-6 sm:py-4 lg:px-8 lg:py-4.5 text-[14px] lg:text-[16px] font-medium text-slate-900 shadow-lg hover:bg-slate-50 active:scale-[0.98] transition">
                   <span>Order installation</span>
                   <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14"></path>
@@ -1261,7 +1268,7 @@
 
             <div class="mt-8 sm:mt-11 flex items-center justify-between gap-4">
               <div id="testimonial-meta" class="testimonial-fade flex items-center gap-3.5 sm:gap-4">
-                <div class="h-11 w-11 sm:h-12 sm:w-12 rounded-full bg-white/20 text-white font-semibold text-[15px] flex items-center justify-center shrink-0">
+                <div id="testimonial-initials" class="h-11 w-11 sm:h-12 sm:w-12 rounded-full bg-white/20 text-white font-semibold text-[15px] flex items-center justify-center shrink-0">
                   KB
                 </div>
                 <div>
@@ -1339,7 +1346,7 @@
               </div>
 
               <div class="mt-8 sm:mt-10">
-                <a href="#contact" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl bg-white px-5 py-3 lg:px-7 lg:py-4 text-[13.5px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-sm hover:bg-slate-50 active:scale-[0.98] transition">
+                <a href="#contact-page" data-open-contact="Residential" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl bg-white px-5 py-3 lg:px-7 lg:py-4 text-[13.5px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-sm hover:bg-slate-50 active:scale-[0.98] transition">
                   <span>Let’s get started</span>
                   <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14"></path>
@@ -1570,7 +1577,7 @@
                   See how much you could save with solar power
                 </p>
 
-                <a href="#contact" class="inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-3 rounded-xl lg:rounded-2xl bg-white px-5 py-3.5 lg:px-7 lg:py-4 text-[13.5px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-sm hover:bg-slate-50 active:scale-[0.98] transition shrink-0">
+                <a href="#contact-page" data-open-contact="Residential" class="inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-3 rounded-xl lg:rounded-2xl bg-white px-5 py-3.5 lg:px-7 lg:py-4 text-[13.5px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-sm hover:bg-slate-50 active:scale-[0.98] transition shrink-0">
                   <span>Let’s get started</span>
                   <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14"></path>
@@ -1642,7 +1649,7 @@
                 <a href="#comm-top" class="rounded-lg px-3 py-2 bg-white/10 transition-colors">Commercial</a>
                 <a href="#comm-methods" class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Installation methods</a>
                 <a href="#comm-benefits" class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Benefits &amp; Process</a>
-                <a href="#contact" class="rounded-lg px-3 py-2 text-blue-300 hover:bg-white/10 transition-colors">Order installation</a>
+                <a href="#contact-page" data-open-contact="Commercial" class="rounded-lg px-3 py-2 text-blue-300 hover:bg-white/10 transition-colors">Order installation</a>
               </div>
               <div class="mt-2 pt-2 border-t border-white/15 px-3 py-1 text-[11px] tracking-[0.04em] text-white/70 uppercase sm:hidden">
                 <span data-morocco-clock-mobile>4:08 PM GMT+1 / CASABLANCA</span>
@@ -1670,7 +1677,7 @@
               </p>
 
               <div class="anim-hero-cta mt-7 sm:mt-8 w-full sm:w-auto">
-                <a href="#contact" class="inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-4 rounded-xl lg:rounded-2xl bg-white px-5 py-3.5 sm:px-6 sm:py-4 lg:px-8 lg:py-4.5 text-[14px] lg:text-[16px] font-medium text-slate-900 shadow-lg hover:bg-slate-50 active:scale-[0.98] transition">
+                <a href="#contact-page" data-open-contact="Commercial" class="inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-4 rounded-xl lg:rounded-2xl bg-white px-5 py-3.5 sm:px-6 sm:py-4 lg:px-8 lg:py-4.5 text-[14px] lg:text-[16px] font-medium text-slate-900 shadow-lg hover:bg-slate-50 active:scale-[0.98] transition">
                   <span>Order installation</span>
                   <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14"></path>
@@ -1816,7 +1823,7 @@
               </div>
 
               <div class="mt-8 sm:mt-10">
-                <a href="#contact" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl bg-white px-5 py-3 lg:px-7 lg:py-4 text-[13.5px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-sm hover:bg-slate-50 active:scale-[0.98] transition">
+                <a href="#contact-page" data-open-contact="Commercial" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl bg-white px-5 py-3 lg:px-7 lg:py-4 text-[13.5px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-sm hover:bg-slate-50 active:scale-[0.98] transition">
                   <span>Let’s get started</span>
                   <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14"></path>
@@ -2084,13 +2091,281 @@
               </h2>
 
               <div class="mt-6 sm:mt-8">
-                <a href="#contact" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl bg-white px-6 py-3.5 lg:px-8 lg:py-4.5 text-[13.5px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-sm hover:bg-slate-50 active:scale-[0.98] transition">
+                <a href="#contact-page" data-open-contact="Commercial" class="inline-flex items-center gap-3 rounded-xl lg:rounded-2xl bg-white px-6 py-3.5 lg:px-8 lg:py-4.5 text-[13.5px] sm:text-[15px] lg:text-[16px] font-medium text-[#111827] shadow-sm hover:bg-slate-50 active:scale-[0.98] transition">
                   <span>Contact Us</span>
                   <svg class="h-4 w-4 lg:h-5 lg:w-5 text-[#2F80ED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14"></path>
                     <path d="m12 5 7 7-7 7"></path>
                   </svg>
                 </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- =========================================================
+         VIEW 4: CONTACT / QUOTE CHECKOUT PAGE (chackout.jpg)
+         ========================================================= -->
+    <div id="view-contact" hidden class="view-fade">
+
+      <!-- 1. Contact Hero Card -->
+      <div id="contact-top" class="w-full bg-white">
+        <div class="p-3 sm:p-5 lg:p-5">
+          <section aria-label="Contact us for a quote" data-reveal-section class="relative w-full min-h-[280px] sm:min-h-[340px] lg:min-h-[380px] overflow-hidden rounded-[20px] sm:rounded-[28px] bg-stone-800 flex flex-col justify-between">
+            <img src="chackout.jpg" alt="Owl perched on a solar panel array against warm sunset trees" class="contact-hero-bg-anim absolute inset-0 h-full w-full object-cover object-center">
+
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent"></div>
+            <div class="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/30 to-transparent"></div>
+
+            <!-- Top Navigation Bar -->
+            <header class="relative z-20 flex items-center justify-between px-5 pt-5 sm:px-10 sm:pt-7 lg:px-12 lg:pt-8">
+              <div class="flex items-center gap-8 lg:gap-12">
+                <a href="#top" data-back-home class="inline-flex items-center gap-2.5 text-white no-underline">
+                  <svg class="h-5 w-5 lg:h-6 lg:w-6 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M13 2L4.09 12.69a1 1 0 0 0 .77 1.64H11v7.67l8.91-10.69a1 1 0 0 0-.77-1.64H13V2z"></path>
+                  </svg>
+                  <span class="text-[18px] sm:text-[21px] lg:text-[24px] font-semibold tracking-tight leading-none">
+                    ASB SOLAR
+                  </span>
+                </a>
+
+                <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-[14px] lg:text-[16px] font-medium text-white/95">
+                  <a href="#residential" data-open-residential class="hover:text-white/75 transition-colors pb-1">
+                    Residential
+                  </a>
+                  <a href="#commercial" data-open-commercial class="hover:text-white/75 transition-colors pb-1">
+                    Commercial
+                  </a>
+                </nav>
+              </div>
+
+              <div class="flex items-center gap-5 sm:gap-7">
+                <span data-morocco-clock class="hidden sm:inline-block text-[12px] lg:text-[14px] font-medium tracking-[0.04em] text-white/95 uppercase tabular-nums">
+                  4:08 PM GMT+1 / CASABLANCA
+                </span>
+
+                <button data-menu-toggle type="button" aria-label="Open menu" aria-expanded="false" class="h-10 w-10 lg:h-12 lg:w-12 rounded-full bg-white/30 backdrop-blur-md flex flex-col items-center justify-center gap-[4px] hover:bg-white/40 transition cursor-pointer">
+                  <span class="block w-4 lg:w-5 h-[1.5px] bg-white rounded-full"></span>
+                  <span class="block w-4 lg:w-5 h-[1.5px] bg-white rounded-full"></span>
+                  <span class="block w-4 lg:w-5 h-[1.5px] bg-white rounded-full"></span>
+                </button>
+              </div>
+
+              <!-- Compact Dropdown Menu -->
+              <div data-menu-drawer class="hidden absolute right-5 top-16 sm:right-10 sm:top-20 lg:right-12 w-56 rounded-2xl bg-slate-900/85 backdrop-blur-xl border border-white/15 p-3 text-white shadow-2xl">
+                <div class="flex flex-col gap-1 text-[14px] font-medium">
+                  <a href="#top" data-back-home class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Home</a>
+                  <a href="#residential" data-open-residential class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Residential</a>
+                  <a href="#commercial" data-open-commercial class="rounded-lg px-3 py-2 hover:bg-white/10 transition-colors">Commercial</a>
+                  <a href="#contact-details" class="rounded-lg px-3 py-2 text-blue-300 bg-white/10 transition-colors">Contact us</a>
+                </div>
+                <div class="mt-2 pt-2 border-t border-white/15 px-3 py-1 text-[11px] tracking-[0.04em] text-white/70 uppercase sm:hidden">
+                  <span data-morocco-clock-mobile>4:08 PM GMT+1 / CASABLANCA</span>
+                </div>
+              </div>
+            </header>
+
+            <!-- Hero Content -->
+            <div class="relative z-10 px-5 pb-10 pt-14 sm:px-10 sm:pb-12 sm:pt-16 lg:px-12">
+              <button type="button" data-back-previous class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/20 backdrop-blur-md px-3.5 py-1.5 text-[12px] sm:text-[13px] font-medium text-white hover:bg-white/30 transition cursor-pointer">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5"></path>
+                  <path d="m12 19-7-7 7-7"></path>
+                </svg>
+                <span id="contact-back-label">Back</span>
+              </button>
+
+              <h1 data-breath-heading class="text-[30px] sm:text-[40px] lg:text-[48px] font-medium tracking-[-0.025em] leading-[1.08] text-white">
+                Contact us for a quote
+              </h1>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- 2. Contact Details & Form Section -->
+      <section id="contact-details" aria-label="Contact Form and Office Details" data-reveal-section class="w-full bg-white px-5 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20">
+        <div class="w-full">
+          <div>
+            <p class="reveal-eyebrow text-[12px] sm:text-[13px] lg:text-[15px] font-medium tracking-[0.04em] uppercase text-[#2F80ED]">
+              CONTACT DETAILS
+            </p>
+            <h2 data-breath-heading class="mt-3 max-w-[960px] text-[24px] sm:text-[32px] lg:text-[40px] font-normal tracking-[-0.025em] leading-[1.18] text-[#111827]">
+              Leave your contact details right there<br class="hidden sm:inline">
+              and we will call you <span class="text-[#2F80ED]">via 15 min</span>
+            </h2>
+          </div>
+
+          <div class="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-stretch">
+            <!-- Left Card: Contact Form -->
+            <div class="stagger-card rounded-[16px] sm:rounded-[22px] bg-[#F5F6F7] p-6 sm:p-8 lg:p-9" style="--delay: 180ms;">
+              <form id="contact-form" class="flex flex-col gap-4" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                  <input type="text" name="firstName" placeholder="First Name" required class="w-full rounded-[14px] bg-white px-4 py-3.5 text-[14px] text-[#111827] placeholder-[#9CA3AF] outline-none ring-1 ring-transparent focus:ring-[#2F80ED]/40 transition">
+                  <input type="text" name="lastName" placeholder="Last Name" required class="w-full rounded-[14px] bg-white px-4 py-3.5 text-[14px] text-[#111827] placeholder-[#9CA3AF] outline-none ring-1 ring-transparent focus:ring-[#2F80ED]/40 transition">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                  <input type="email" name="email" placeholder="Email" required class="w-full rounded-[14px] bg-white px-4 py-3.5 text-[14px] text-[#111827] placeholder-[#9CA3AF] outline-none ring-1 ring-transparent focus:ring-[#2F80ED]/40 transition">
+                  <input type="tel" name="phone" placeholder="Phone" required class="w-full rounded-[14px] bg-white px-4 py-3.5 text-[14px] text-[#111827] placeholder-[#9CA3AF] outline-none ring-1 ring-transparent focus:ring-[#2F80ED]/40 transition">
+                </div>
+
+                <div class="rounded-[14px] bg-white p-4 sm:p-5">
+                  <p class="text-[13.5px] sm:text-[14px] font-medium text-[#111827]">
+                    This project is
+                  </p>
+
+                  <div class="mt-3.5 flex flex-wrap items-center gap-x-8 gap-y-3">
+                    <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                      <input type="radio" name="projectType" value="Residential" checked class="sr-only" data-project-radio>
+                      <span class="h-5 w-5 rounded-full bg-[#F3F4F6] flex items-center justify-center transition" data-radio-circle>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#2F80ED] transition" data-radio-dot></span>
+                      </span>
+                      <span class="text-[13.5px] sm:text-[14px] text-[#111827]">Residential</span>
+                    </label>
+
+                    <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                      <input type="radio" name="projectType" value="Commercial" class="sr-only" data-project-radio>
+                      <span class="h-5 w-5 rounded-full bg-[#F3F4F6] flex items-center justify-center transition" data-radio-circle>
+                        <span class="h-2.5 w-2.5 rounded-full bg-transparent transition" data-radio-dot></span>
+                      </span>
+                      <span class="text-[13.5px] sm:text-[14px] text-[#111827]">Commercial</span>
+                    </label>
+                  </div>
+                </div>
+
+                <textarea name="message" rows="4" placeholder="Message:" class="w-full rounded-[14px] bg-white px-4 py-3.5 text-[14px] text-[#111827] placeholder-[#9CA3AF] outline-none ring-1 ring-transparent focus:ring-[#2F80ED]/40 transition resize-none"></textarea>
+
+                <div class="mt-1 flex items-center gap-2.5">
+                  <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                    <input id="privacy-check" type="checkbox" checked class="sr-only">
+                    <span id="privacy-box" class="h-5 w-5 rounded-full bg-white flex items-center justify-center text-[#2F80ED] shadow-[0_1px_2px_rgba(17,24,39,0.05)] transition">
+                      <svg id="privacy-tick" class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5"></path>
+                      </svg>
+                    </span>
+                    <span class="text-[12.5px] sm:text-[13px] text-[#4B5563]">
+                      I agree with the rules of the
+                    </span>
+                  </label>
+                  <button type="button" data-open-privacy class="text-[12.5px] sm:text-[13px] text-[#2F80ED] underline underline-offset-2 hover:text-[#2563EB] cursor-pointer">
+                    privacy policy
+                  </button>
+                </div>
+
+                <div class="mt-2 flex flex-wrap items-center gap-4">
+                  <button type="submit" class="inline-flex items-center gap-2.5 rounded-xl bg-[#2F80ED] px-6 py-3.5 text-[14px] font-medium text-white shadow-sm hover:bg-[#2563EB] active:scale-[0.98] transition cursor-pointer">
+                    <span>Submit</span>
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                  </button>
+
+                  <p id="form-status" class="hidden text-[13px] font-medium text-[#2F80ED]" role="status">
+                    Thanks! Our Casablanca team will call you within 15 minutes.
+                  </p>
+                </div>
+              </form>
+            </div>
+
+            <!-- Right Card: Office Details + Lightning Graphic -->
+            <div class="stagger-card relative overflow-hidden rounded-[16px] sm:rounded-[22px] bg-[#F5F6F7] p-6 sm:p-8 lg:p-9 flex flex-col justify-between min-h-[420px]" style="--delay: 300ms;">
+              <div class="relative z-10 max-w-[300px] space-y-5">
+                <div>
+                  <p class="text-[12.5px] sm:text-[13px] text-[#6B7280]">Casablanca Office:</p>
+                  <p class="mt-1 text-[13.5px] sm:text-[14px] leading-[1.5] text-[#111827]">
+                    Address: Boulevard d’Anfa, Quartier Racine, Casablanca 20050, Morocco
+                  </p>
+                </div>
+
+                <div>
+                  <p class="text-[12.5px] sm:text-[13px] text-[#6B7280]">Toll Free:</p>
+                  <p class="mt-1 text-[13.5px] sm:text-[14px] text-[#111827] tabular-nums">
+                    +212 800 010 010
+                  </p>
+                </div>
+
+                <div>
+                  <p class="text-[12.5px] sm:text-[13px] text-[#6B7280]">Casablanca Region:</p>
+                  <p class="mt-1 text-[13.5px] sm:text-[14px] text-[#111827] tabular-nums">
+                    +212 522 010 010
+                  </p>
+                </div>
+
+                <div>
+                  <p class="text-[12.5px] sm:text-[13px] text-[#6B7280]">Email:</p>
+                  <p class="mt-1 text-[13.5px] sm:text-[14px] text-[#111827]">
+                    contact@asbsolar.ma
+                  </p>
+                </div>
+
+                <div>
+                  <p class="text-[12.5px] sm:text-[13px] text-[#6B7280]">Business Hours:</p>
+                  <div class="mt-1 text-[13.5px] sm:text-[14px] leading-[1.55] text-[#111827]">
+                    <p>Monday - Friday 8am to 4:30pm</p>
+                    <p>Saturday - By Appointment</p>
+                    <p>Sunday - Closed</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pointer-events-none select-none" aria-hidden="true">
+                <svg class="sm:absolute sm:-bottom-8 sm:right-6 lg:right-8 mt-6 sm:mt-0 ml-auto w-[170px] sm:w-[210px] lg:w-[235px] h-[235px] sm:h-[290px] lg:h-[320px] text-[#2F80ED]" viewBox="0 0 180 230" fill="currentColor">
+                  <path d="M132 0L22 140h66l-28 90L170 92h-66L132 0z"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Contact Testimonials Section -->
+      <section id="contact-testimonials" aria-label="Customer testimonials" data-reveal-section class="w-full bg-white px-5 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20">
+        <div class="w-full">
+          <p class="reveal-eyebrow text-[12px] sm:text-[13px] lg:text-[15px] font-medium tracking-[0.04em] uppercase text-[#2F80ED]">
+            TESTIMONIALS
+          </p>
+          <h2 data-breath-heading class="mt-2.5 text-[26px] sm:text-[36px] lg:text-[48px] font-normal tracking-[-0.025em] leading-[1.15] text-[#111827]">
+            Here’s what customers say about us
+          </h2>
+
+          <div class="stagger-card mt-8 sm:mt-11 rounded-[16px] sm:rounded-[24px] bg-[#2F80ED] px-6 py-8 sm:px-10 sm:py-12 lg:px-14 lg:py-14 text-white flex flex-col justify-between" style="--delay: 200ms;">
+            <blockquote id="contact-testimonial-quote" class="testimonial-fade text-[18px] sm:text-[24px] lg:text-[30px] font-normal leading-[1.4] tracking-[-0.015em] text-white/95">
+              “I highly recommend ASB SOLAR company to anyone considering solar power. Not only have they transformed my home into an eco-friendly haven, but they have also provided exceptional customer support throughout the entire process. Investing in solar panels has been one of the best decisions I have made for both my wallet and the environment!”
+            </blockquote>
+
+            <div class="mt-8 sm:mt-11 flex items-center justify-between gap-4">
+              <div id="contact-testimonial-meta" class="testimonial-fade flex items-center gap-3.5 sm:gap-4">
+                <div id="contact-testimonial-initials" class="h-11 w-11 sm:h-12 sm:w-12 rounded-full bg-white/20 text-white font-semibold text-[15px] flex items-center justify-center shrink-0">
+                  KD
+                </div>
+                <div>
+                  <p id="contact-testimonial-name" class="text-[14px] sm:text-[16px] font-medium text-white leading-tight">
+                    Kelly Davis
+                  </p>
+                  <p id="contact-testimonial-role" class="mt-0.5 text-[12.5px] sm:text-[14px] text-white/80 leading-tight">
+                    Doctor
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                <button id="contact-testimonial-prev" type="button" aria-label="Previous review" class="h-10 w-10 sm:h-11 sm:w-11 rounded-full bg-white text-[#2F80ED] flex items-center justify-center shadow-sm hover:bg-slate-50 active:scale-[0.96] transition cursor-pointer">
+                  <svg class="h-4 w-4 lg:h-5 lg:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5"></path>
+                    <path d="m12 19-7-7 7-7"></path>
+                  </svg>
+                </button>
+                <button id="contact-testimonial-next" type="button" aria-label="Next review" class="h-10 w-10 sm:h-11 sm:w-11 rounded-full bg-white text-[#2F80ED] flex items-center justify-center shadow-sm hover:bg-slate-50 active:scale-[0.96] transition cursor-pointer">
+                  <svg class="h-4 w-4 lg:h-5 lg:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
               </div>
             </div>
           </div>
@@ -2118,11 +2393,11 @@
             <a href="#residential" data-open-residential class="hover:text-[#2F80ED] transition-colors">Residential</a>
             <a href="#commercial" data-open-commercial class="hover:text-[#2F80ED] transition-colors">Commercial</a>
             <a href="#about" data-back-home-about class="hover:text-[#2F80ED] transition-colors">About Us</a>
-            <a href="#contact" class="hover:text-[#2F80ED] transition-colors">Contact</a>
+            <a href="#contact-page" data-footer-cta class="hover:text-[#2F80ED] transition-colors">Contact</a>
           </nav>
 
           <div class="shrink-0">
-            <a href="#contact" class="inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-xl lg:rounded-2xl bg-[#2F80ED] px-5 py-3 lg:px-7 lg:py-4 text-[13.5px] sm:text-[15px] lg:text-[16px] font-medium text-white shadow-sm hover:bg-[#2563EB] active:scale-[0.98] transition">
+            <a href="#contact-page" data-footer-cta class="inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-xl lg:rounded-2xl bg-[#2F80ED] px-5 py-3 lg:px-7 lg:py-4 text-[13.5px] sm:text-[15px] lg:text-[16px] font-medium text-white shadow-sm hover:bg-[#2563EB] active:scale-[0.98] transition">
               <span>Book a call</span>
               <svg class="h-4 w-4 lg:h-5 lg:w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"></path>
@@ -2134,7 +2409,7 @@
 
         <div class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-3 items-center gap-2 text-[13px] lg:text-[15px] text-[#9CA3AF]">
           <div>
-            <a href="#privacy" class="hover:text-[#4B5563] transition-colors">Privacy policy</a>
+            <a href="#privacy" data-open-privacy class="hover:text-[#4B5563] transition-colors">Privacy policy</a>
           </div>
           <div class="sm:text-center">
             © All rights reserved / ASB SOLAR 2026
@@ -2211,11 +2486,52 @@
     </div>
   </div>
 
+  <!-- Privacy Policy Modal -->
+  <div id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 sm:p-6">
+    <div class="modal-panel relative w-full max-w-xl rounded-[20px] sm:rounded-[24px] bg-white p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div class="flex items-center gap-2.5 text-[#2F80ED]">
+          <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13 2L4.09 12.69a1 1 0 0 0 .77 1.64H11v7.67l8.91-10.69a1 1 0 0 0-.77-1.64H13V2z"></path>
+          </svg>
+          <h3 id="privacy-modal-title" class="text-[18px] sm:text-[20px] font-semibold tracking-tight text-[#111827]">
+            ASB SOLAR — Privacy Policy
+          </h3>
+        </div>
+        <button id="privacy-modal-close" type="button" aria-label="Close privacy policy" class="h-9 w-9 rounded-full bg-slate-100 hover:bg-slate-200 text-[#111827] flex items-center justify-center transition cursor-pointer">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-3 text-[13.5px] sm:text-[14.5px] leading-[1.6] text-[#4B5563] max-h-[60vh] overflow-y-auto pr-1">
+        <p>
+          <strong class="font-medium text-[#111827]">1. Data We Collect:</strong> When you request a solar installation quote, ASB SOLAR collects your name, email address, phone number, project category (Residential or Commercial), and any project details you share.
+        </p>
+        <p>
+          <strong class="font-medium text-[#111827]">2. How We Use Your Information:</strong> Your details are used solely by our Casablanca engineering and consultation team to prepare your solar assessment, contact you regarding your quote, and schedule site evaluations.
+        </p>
+        <p>
+          <strong class="font-medium text-[#111827]">3. Data Protection:</strong> We do not sell, rent, or trade your personal contact information to third parties. You may request access to or deletion of your data at any time by emailing <span class="text-[#2F80ED]">contact@asbsolar.ma</span>.
+        </p>
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button id="privacy-modal-ok" type="button" class="inline-flex items-center gap-2 rounded-xl bg-[#2F80ED] px-5 py-2.5 text-[13.5px] font-medium text-white hover:bg-[#2563EB] transition cursor-pointer">
+          Got it
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const viewHome = document.getElementById('view-home');
       const viewResidential = document.getElementById('view-residential');
       const viewCommercial = document.getElementById('view-commercial');
+      const viewContact = document.getElementById('view-contact');
 
       const homeResCard = document.getElementById('home-residential-card');
       const homeResImg = document.getElementById('home-residential-img');
@@ -2230,6 +2546,7 @@
       const commHeroImg = document.getElementById('comm-hero-bg-img');
 
       let currentView = 'home';
+      let lastContentView = 'home';
       let isMorphing = false;
 
       // 1. Trigger Home hero entrance only after the hero image is loaded & decoded
@@ -2266,7 +2583,7 @@
       // 2. Two-Stage Full-Screen FLIP Morph (Symmetric for BOTH Residential & Commercial)
       function getTargetHeroRect() {
         const vw = document.documentElement.clientWidth || window.innerWidth;
-        const pad = vw >= 640 ? 20 : 12; // matches p-3 sm:p-5 lg:p-5
+        const pad = vw >= 640 ? 20 : 12;
         const minH = vw >= 1024 ? 660 : (vw >= 640 ? 600 : 540);
         const radius = vw >= 640 ? '28px' : '20px';
         return {
@@ -2354,6 +2671,7 @@
         isMorphing = true;
         const previousView = currentView;
         currentView = targetKey;
+        lastContentView = targetKey;
         document.title = cfg.title;
 
         if (pushHistory !== false && window.history && window.history.pushState) {
@@ -2416,6 +2734,10 @@
           viewResidential.style.opacity = '';
           viewCommercial.hidden = true;
           viewCommercial.style.opacity = '';
+          if (viewContact) {
+            viewContact.hidden = true;
+            viewContact.style.opacity = '';
+          }
 
           if (cfg.sourceCard) cfg.sourceCard.style.opacity = '';
 
@@ -2487,14 +2809,45 @@
           return;
         }
         isMorphing = true;
-        const cfg = routeConfigs[currentView] || routeConfigs.residential;
+        const previousView = currentView;
         currentView = 'home';
+        lastContentView = 'home';
         document.title = 'ASB SOLAR — Solar Energy Solutions';
 
         if (pushHistory !== false && window.history && window.history.pushState) {
           window.history.pushState({ view: 'home' }, '', scrollTargetSelector || '#top');
         }
 
+        // Smooth crossfade when returning from Contact view
+        if (previousView === 'contact') {
+          if (viewContact) viewContact.style.opacity = '0';
+          setTimeout(function () {
+            if (viewContact) {
+              viewContact.hidden = true;
+              viewContact.style.opacity = '';
+            }
+            viewResidential.hidden = true;
+            viewCommercial.hidden = true;
+            viewHome.hidden = false;
+            viewHome.style.opacity = '0';
+
+            if (scrollTargetSelector) {
+              const el = document.querySelector(scrollTargetSelector);
+              if (el) el.scrollIntoView({ behavior: 'auto' });
+            } else {
+              window.scrollTo(0, 0);
+            }
+
+            requestAnimationFrame(function () {
+              viewHome.style.opacity = '1';
+              checkAboutVisibility();
+              isMorphing = false;
+            });
+          }, 260);
+          return;
+        }
+
+        const cfg = routeConfigs[previousView] || routeConfigs.residential;
         const startRect = cfg.heroCard ? cfg.heroCard.getBoundingClientRect() : getTargetHeroRect();
         const startRadius = cfg.heroCard ? getComputedStyle(cfg.heroCard).borderRadius : '28px';
         const imgSrc = (cfg.heroImg && cfg.heroImg.currentSrc) || (cfg.heroImg && cfg.heroImg.src) || cfg.defaultImg;
@@ -2565,6 +2918,138 @@
         }, 700);
       }
 
+      // 2B. Open Contact / Quote Page with Pre-Selected Project Type
+      function setProjectTypeRadio(type) {
+        const normalized = (type && type.toLowerCase() === 'commercial') ? 'Commercial' : 'Residential';
+        document.querySelectorAll('[data-project-radio]').forEach(function (radio) {
+          radio.checked = (radio.value === normalized);
+        });
+        syncRadios();
+      }
+
+      function openContactPage(projectType, pushHistory) {
+        if (!viewContact || isMorphing) return;
+
+        if (projectType) {
+          setProjectTypeRadio(projectType);
+        }
+
+        if (currentView !== 'contact') {
+          lastContentView = currentView;
+        }
+
+        const backLabel = document.getElementById('contact-back-label');
+        if (backLabel) {
+          if (lastContentView === 'residential') backLabel.textContent = 'Back to Residential';
+          else if (lastContentView === 'commercial') backLabel.textContent = 'Back to Commercial';
+          else backLabel.textContent = 'Back to Home';
+        }
+
+        if (currentView === 'contact') {
+          const detailsEl = document.getElementById('contact-details');
+          if (detailsEl) detailsEl.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+
+        isMorphing = true;
+        const outgoingEl = currentView === 'residential'
+          ? viewResidential
+          : (currentView === 'commercial' ? viewCommercial : viewHome);
+
+        currentView = 'contact';
+        document.title = 'ASB SOLAR — Contact Us for a Quote';
+
+        if (pushHistory !== false && window.history && window.history.pushState) {
+          window.history.pushState({ view: 'contact', projectType: projectType || 'Residential' }, '', '#contact-page');
+        }
+
+        if (outgoingEl) outgoingEl.style.opacity = '0';
+
+        setTimeout(function () {
+          viewHome.hidden = true;
+          viewHome.style.opacity = '';
+          viewResidential.hidden = true;
+          viewResidential.style.opacity = '';
+          viewCommercial.hidden = true;
+          viewCommercial.style.opacity = '';
+
+          viewContact.hidden = false;
+          viewContact.style.opacity = '0';
+          window.scrollTo(0, 0);
+
+          requestAnimationFrame(function () {
+            viewContact.style.opacity = '1';
+            checkSubpageSections();
+            isMorphing = false;
+          });
+        }, 260);
+      }
+
+      function returnFromContact() {
+        if (lastContentView === 'residential') {
+          morphToSubpage('residential', true);
+        } else if (lastContentView === 'commercial') {
+          morphToSubpage('commercial', true);
+        } else {
+          morphToHome(true, null);
+        }
+      }
+
+      // Bind Home CTAs ("Order installation", "Learn More" in Energy banner, Footer "Book a call"/"Contact" when on Home)
+      document.querySelectorAll('[data-scroll-work-with]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          closeAllMenus();
+          const target = document.getElementById('residential');
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      // Bind Residential & Commercial Contact CTAs
+      document.querySelectorAll('[data-open-contact]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeAllMenus();
+          const pType = el.getAttribute('data-open-contact') || 'Residential';
+          openContactPage(pType, true);
+        });
+      });
+
+      // Bind Shared Footer "Book a call" & "Contact" links contextually:
+      // - On Home page: scroll to "We Work With" (#residential)
+      // - On Residential page: open Contact page with Residential selected
+      // - On Commercial page: open Contact page with Commercial selected
+      // - On Contact page: smooth-scroll to the Contact form (#contact-details)
+      document.querySelectorAll('[data-footer-cta]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          closeAllMenus();
+          if (currentView === 'home') {
+            const target = document.getElementById('residential');
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+          } else if (currentView === 'residential') {
+            openContactPage('Residential', true);
+          } else if (currentView === 'commercial') {
+            openContactPage('Commercial', true);
+          } else if (currentView === 'contact') {
+            const formSec = document.getElementById('contact-details');
+            if (formSec) formSec.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      // Bind "Back" button on Contact page
+      document.querySelectorAll('[data-back-previous]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          closeAllMenus();
+          returnFromContact();
+        });
+      });
+
       // Bind forward morph triggers (Home "House" card + "Residential" links)
       document.querySelectorAll('[data-open-residential]').forEach(function (el) {
         el.addEventListener('click', function (e) {
@@ -2628,11 +3113,14 @@
         });
       });
 
-      window.addEventListener('popstate', function () {
+      window.addEventListener('popstate', function (e) {
         if (window.location.hash === '#residential-page') {
           morphToSubpage('residential', false);
         } else if (window.location.hash === '#commercial-page') {
           morphToSubpage('commercial', false);
+        } else if (window.location.hash === '#contact-page') {
+          const pType = (e.state && e.state.projectType) || 'Residential';
+          openContactPage(pType, false);
         } else if (currentView !== 'home') {
           morphToHome(false, null);
         }
@@ -2666,6 +3154,41 @@
           }
         });
       }
+
+      // Word-by-word breathing headings on Contact view (preserves inline spans & <br>)
+      function splitIntoBreathingWords(el) {
+        let wordIndex = 0;
+        function walk(node) {
+          const children = Array.prototype.slice.call(node.childNodes);
+          children.forEach(function (child) {
+            if (child.nodeType === 3) {
+              const text = child.nodeValue;
+              if (!text || !text.trim()) return;
+              const parts = text.split(/(\s+)/);
+              const frag = document.createDocumentFragment();
+              parts.forEach(function (part) {
+                if (!part) return;
+                if (/^\s+$/.test(part)) {
+                  frag.appendChild(document.createTextNode(' '));
+                } else {
+                  const span = document.createElement('span');
+                  span.className = 'breath-word';
+                  span.style.setProperty('--word-delay', (120 + wordIndex * 85) + 'ms');
+                  span.textContent = part;
+                  frag.appendChild(span);
+                  wordIndex += 1;
+                }
+              });
+              node.replaceChild(frag, child);
+            } else if (child.nodeType === 1 && child.tagName !== 'BR') {
+              walk(child);
+            }
+          });
+        }
+        walk(el);
+      }
+
+      document.querySelectorAll('[data-breath-heading]').forEach(splitIntoBreathingWords);
 
       function setupOdometer(el) {
         const targetStr = (el.getAttribute('data-odometer-target') || '0').trim();
@@ -2812,7 +3335,7 @@
         }
       }
 
-      // 4. Residential & Commercial Sections Scroll Reveal + Make Your Choice Odometer & Bars
+      // 4. Residential, Commercial & Contact Sections Scroll Reveal + Make Your Choice Odometer & Bars
       const revealSections = document.querySelectorAll('[data-reveal-section]');
       const choiceSection = document.getElementById('make-your-choice');
       const choiceMwhEl = document.getElementById('choice-mwh-value');
@@ -2825,7 +3348,7 @@
           if (sec.closest('[hidden]')) return;
           if (sec.classList.contains('section-active')) return;
           const rect = sec.getBoundingClientRect();
-          if (rect.top <= vh * 0.78 && rect.bottom >= 40) {
+          if (rect.top <= vh * 0.82 && rect.bottom >= 40) {
             sec.classList.add('section-active');
           }
         });
@@ -2857,14 +3380,18 @@
                   if (entry.target === workHeaderBlock) triggerWorkHeader();
                   if (entry.target === energySection) triggerEnergyText();
                   if (entry.target === energyCard) triggerEnergyInitialCount();
+                  if (entry.target.hasAttribute('data-reveal-section') && !entry.target.closest('[hidden]')) {
+                    entry.target.classList.add('section-active');
+                  }
                 });
-              }, { threshold: 0.35 });
+              }, { threshold: 0.25 });
 
               if (headerBlock) aboutObserver.observe(headerBlock);
               if (statsBlock) aboutObserver.observe(statsBlock);
               if (workHeaderBlock) aboutObserver.observe(workHeaderBlock);
               if (energySection) aboutObserver.observe(energySection);
               if (energyCard) aboutObserver.observe(energyCard);
+              revealSections.forEach(function (sec) { aboutObserver.observe(sec); });
             }
           });
         });
@@ -2884,7 +3411,7 @@
       window.addEventListener('pageshow', armAboutTriggers);
       setTimeout(armAboutTriggers, 250);
 
-      // 5. Shared Menu Toggles (Home, Residential & Commercial headers)
+      // 5. Shared Menu Toggles (Home, Residential, Commercial & Contact headers)
       const menuToggles = document.querySelectorAll('[data-menu-toggle]');
       const menuDrawers = document.querySelectorAll('[data-menu-drawer]');
 
@@ -2951,18 +3478,21 @@
             '“I highly recommend ASB SOLAR to anyone considering solar power. Not only have they transformed my home into an eco-friendly haven, but they have also provided exceptional customer support throughout the entire process. Investing in solar panels has been one of the best decisions I have made for both my wallet and the environment!”',
           author: 'Karim Bennani',
           role: 'Doctor',
+          initials: 'KB',
         },
         {
           quote:
             '“From the initial roof inspection in Casablanca to final grid connection, the ASB SOLAR team was punctual, transparent, and meticulous. Our monthly electricity bill dropped by more than 75% in the very first season.”',
           author: 'Salma El Amrani',
           role: 'Homeowner',
+          initials: 'SE',
         },
         {
           quote:
             '“Clean installation, zero mess, and clear monitoring from day one. Having reliable solar power on our villa roof gives us peace of mind and predictable energy costs for decades.”',
           author: 'Youssef Tazi',
           role: 'Architect',
+          initials: 'YT',
         },
       ];
       let reviewIndex = 0;
@@ -2970,6 +3500,7 @@
       const metaEl = document.getElementById('testimonial-meta');
       const authorEl = document.getElementById('testimonial-author');
       const roleEl = document.getElementById('testimonial-role');
+      const initialsEl = document.getElementById('testimonial-initials');
       const prevBtn = document.getElementById('testimonial-prev');
       const nextBtn = document.getElementById('testimonial-next');
 
@@ -2983,6 +3514,7 @@
           if (quoteEl) quoteEl.textContent = item.quote;
           if (authorEl) authorEl.textContent = item.author;
           if (roleEl) roleEl.textContent = item.role;
+          if (initialsEl) initialsEl.textContent = item.initials;
           if (quoteEl) quoteEl.classList.remove('is-switching');
           if (metaEl) metaEl.classList.remove('is-switching');
         }, 200);
@@ -3299,8 +3831,45 @@
         });
       }
 
+      // Privacy Policy Modal
+      const privacyModal = document.getElementById('privacy-modal');
+      const privacyClose = document.getElementById('privacy-modal-close');
+      const privacyOk = document.getElementById('privacy-modal-ok');
+
+      function openPrivacyModal() {
+        if (!privacyModal) return;
+        privacyModal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closePrivacyModal() {
+        if (!privacyModal) return;
+        privacyModal.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-privacy]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          openPrivacyModal();
+        });
+      });
+
+      if (privacyClose) privacyClose.addEventListener('click', closePrivacyModal);
+      if (privacyOk) privacyOk.addEventListener('click', closePrivacyModal);
+      if (privacyModal) {
+        privacyModal.addEventListener('click', function (e) {
+          if (e.target === privacyModal) closePrivacyModal();
+        });
+      }
+
       document.addEventListener('keydown', function (e) {
         const lbOpen = lightboxModal && lightboxModal.classList.contains('is-open');
+        const privOpen = privacyModal && privacyModal.classList.contains('is-open');
+        if (privOpen && e.key === 'Escape') {
+          closePrivacyModal();
+          return;
+        }
         if (!lbOpen) return;
         if (e.key === 'Escape') closeLightbox();
         else if (e.key === 'ArrowLeft') renderLightbox(lightboxIndex - 1, true);
@@ -3374,7 +3943,7 @@
         });
       }
 
-      // 11. Commercial Testimonials Carousel
+      // 11. Commercial & Contact Testimonials Carousel
       const commReviews = [
         {
           quote: '“I highly recommend ASB SOLAR company to anyone considering solar power. Not only have they transformed my home into an eco-friendly haven, but they have also provided exceptional customer support throughout the entire process. Investing in solar panels has been one of the best decisions I have made for both my wallet and the environment!”',
@@ -3437,160 +4006,228 @@
         });
       }
 
-      // 12. Home Energy Generated Bidirectional Odometer & Timeframe Tabs
-      const valueEl = document.getElementById('energy-value');
-      const tabs = document.querySelectorAll('[data-period]');
-      let currentEnergyValue = 0;
-      let energyAnimGeneration = 0;
+      // Contact View Testimonial Carousel
+      let contactRevIdx = 0;
+      const contactQuoteEl = document.getElementById('contact-testimonial-quote');
+      const contactMetaEl = document.getElementById('contact-testimonial-meta');
+      const contactNameEl = document.getElementById('contact-testimonial-name');
+      const contactRoleEl = document.getElementById('contact-testimonial-role');
+      const contactInitialsEl = document.getElementById('contact-testimonial-initials');
 
-      function formatWithCommas(num) {
-        return Math.max(0, Math.round(num)).toLocaleString('en-US');
+      function renderContactReview() {
+        const r = commReviews[contactRevIdx];
+        if (!r) return;
+
+        if (contactQuoteEl) contactQuoteEl.classList.add('is-switching');
+        if (contactMetaEl) contactMetaEl.classList.add('is-switching');
+
+        setTimeout(function () {
+          if (contactQuoteEl) {
+            contactQuoteEl.textContent = r.quote;
+            contactQuoteEl.classList.remove('is-switching');
+          }
+          if (contactNameEl) contactNameEl.textContent = r.name;
+          if (contactRoleEl) contactRoleEl.textContent = r.role;
+          if (contactInitialsEl) contactInitialsEl.textContent = r.initials;
+          if (contactMetaEl) contactMetaEl.classList.remove('is-switching');
+        }, 200);
       }
 
-      function animateEnergyOdometer(targetValue, opts) {
-        if (!valueEl) return;
-        const options = opts || {};
-        const fromValue = currentEnergyValue;
-        const toValue = Math.max(0, Math.round(targetValue));
+      const contactRevPrev = document.getElementById('contact-testimonial-prev');
+      const contactRevNext = document.getElementById('contact-testimonial-next');
+      if (contactRevPrev) {
+        contactRevPrev.addEventListener('click', function () {
+          contactRevIdx = (contactRevIdx - 1 + commReviews.length) % commReviews.length;
+          renderContactReview();
+        });
+      }
+      if (contactRevNext) {
+        contactRevNext.addEventListener('click', function () {
+          contactRevIdx = (contactRevIdx + 1) % commReviews.length;
+          renderContactReview();
+        });
+      }
 
-        if (!options.isInitial && fromValue === toValue) {
-          return;
-        }
+      // 12. Contact Form Radio Pills, Privacy Toggle & Validation
+      const radios = document.querySelectorAll('[data-project-radio]');
+      function syncRadios() {
+        radios.forEach(function (radio) {
+          const label = radio.closest('label');
+          if (!label) return;
+          const dot = label.querySelector('[data-radio-dot]');
+          if (dot) {
+            dot.classList.toggle('bg-[#2F80ED]', radio.checked);
+            dot.classList.toggle('bg-transparent', !radio.checked);
+          }
+        });
+      }
+      radios.forEach(function (radio) {
+        radio.addEventListener('change', syncRadios);
+      });
+      syncRadios();
 
-        energyAnimGeneration += 1;
-        const gen = energyAnimGeneration;
-        currentEnergyValue = toValue;
+      const privacyCheck = document.getElementById('privacy-check');
+      const privacyTick = document.getElementById('privacy-tick');
+      if (privacyCheck && privacyTick) {
+        privacyCheck.addEventListener('change', function () {
+          privacyTick.classList.toggle('opacity-0', !privacyCheck.checked);
+        });
+      }
 
-        const isCountingUp = toValue >= fromValue;
-        const fromStr = String(fromValue);
-        const toStr = String(toValue);
-        const maxLen = Math.max(fromStr.length, toStr.length);
-        const paddedFrom = fromStr.padStart(maxLen, '0');
-        const paddedTo = toStr.padStart(maxLen, '0');
+      const contactForm = document.getElementById('contact-form');
+      const formStatus = document.getElementById('form-status');
+      if (contactForm && formStatus) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const requiredInputs = contactForm.querySelectorAll('input[required]');
+          let firstInvalid = null;
 
-        valueEl.setAttribute('aria-label', formatWithCommas(toValue));
-        valueEl.textContent = '';
+          requiredInputs.forEach(function (inp) {
+            const valid = inp.value.trim().length > 0 && (inp.type !== 'email' || inp.checkValidity());
+            inp.classList.toggle('ring-red-400', !valid);
+            inp.classList.toggle('ring-transparent', valid);
+            if (!valid && !firstInvalid) firstInvalid = inp;
+          });
 
-        const reelItems = [];
+          if (firstInvalid) {
+            formStatus.textContent = 'Please fill in all required contact fields.';
+            formStatus.classList.remove('hidden', 'text-[#2F80ED]');
+            formStatus.classList.add('text-red-500');
+            firstInvalid.focus();
+            return;
+          }
 
-        for (let i = 0; i < maxLen; i++) {
-          const fromDigit = parseInt(paddedFrom[i], 10);
-          const toDigit = parseInt(paddedTo[i], 10);
-          const placeFromRight = maxLen - 1 - i;
-          const isLeadingZeroInTarget = i < (maxLen - toStr.length);
-          const wasLeadingZeroInSource = i < (maxLen - fromStr.length);
+          if (privacyCheck && !privacyCheck.checked) {
+            formStatus.textContent = 'Please accept the privacy policy to continue.';
+            formStatus.classList.remove('hidden', 'text-[#2F80ED]');
+            formStatus.classList.add('text-red-500');
+            return;
+          }
 
-          if (i > 0 && (maxLen - i) % 3 === 0) {
-            const commaEl = document.createElement('span');
-            commaEl.className = 'energy-odometer-comma';
-            commaEl.setAttribute('aria-hidden', 'true');
-            commaEl.textContent = ',';
-            if (wasLeadingZeroInSource) {
-              commaEl.classList.add('is-leading-zero');
-            }
-            valueEl.appendChild(commaEl);
-            reelItems.push({
-              type: 'comma',
-              el: commaEl,
-              hideAtEnd: isLeadingZeroInTarget
-            });
+          const selectedRadio = contactForm.querySelector('[data-project-radio]:checked');
+          const projLabel = selectedRadio ? selectedRadio.value : 'Solar';
+          formStatus.textContent = 'Thanks! Our Casablanca ' + projLabel + ' team will call you within 15 minutes.';
+          formStatus.classList.remove('hidden', 'text-red-500');
+          formStatus.classList.add('text-[#2F80ED]');
+          contactForm.reset();
+          if (privacyCheck) {
+            privacyCheck.checked = true;
+            if (privacyTick) privacyTick.classList.remove('opacity-0');
+          }
+          syncRadios();
+        });
+      }
+
+      // 13. Home Solar Energy Generated — 5-Digit Vertical Rolling Odometer
+      const tabs = document.querySelectorAll('[role="tab"][data-period]');
+      const energyValueEl = document.getElementById('energy-value');
+      const ENERGY_DIGITS = 5;
+      const energyCols = [];
+      let energyCommaEl = null;
+      let currentEnergyNum = 0;
+
+      if (energyValueEl) {
+        energyValueEl.textContent = '';
+
+        for (let i = 0; i < ENERGY_DIGITS; i++) {
+          if (i === 2) {
+            const comma = document.createElement('span');
+            comma.className = 'energy-odometer-comma is-leading-zero';
+            comma.setAttribute('aria-hidden', 'true');
+            comma.textContent = ',';
+            energyValueEl.appendChild(comma);
+            energyCommaEl = comma;
           }
 
           const win = document.createElement('span');
           win.className = 'energy-odometer-window';
-          win.setAttribute('aria-hidden', 'true');
-          if (wasLeadingZeroInSource) {
+          if (i < ENERGY_DIGITS - 1) {
             win.classList.add('is-leading-zero');
           }
+          win.setAttribute('aria-hidden', 'true');
 
           const reel = document.createElement('span');
           reel.className = 'energy-odometer-reel';
 
-          let steps = 0;
-          if (isCountingUp) {
-            const forwardDiff = (toDigit - fromDigit + 10) % 10;
-            const extraCycles = (placeFromRight === 0 && fromValue !== toValue) ? 1 : 0;
-            steps = forwardDiff + extraCycles * 10;
-            for (let s = 0; s <= steps; s++) {
-              const cell = document.createElement('span');
-              cell.textContent = String((fromDigit + s) % 10);
-              reel.appendChild(cell);
-            }
-          } else {
-            const backwardDiff = (fromDigit - toDigit + 10) % 10;
-            const extraCycles = (placeFromRight === 0 && fromValue !== toValue) ? 1 : 0;
-            steps = backwardDiff + extraCycles * 10;
-            for (let s = steps; s >= 0; s--) {
-              const cell = document.createElement('span');
-              cell.textContent = String((toDigit + s) % 10);
-              reel.appendChild(cell);
-            }
-          }
+          const initCell = document.createElement('span');
+          initCell.textContent = '0';
+          reel.appendChild(initCell);
 
           win.appendChild(reel);
-          valueEl.appendChild(win);
+          energyValueEl.appendChild(win);
 
-          reelItems.push({
-            type: 'digit',
+          energyCols.push({
             win: win,
             reel: reel,
-            steps: steps,
-            colIndex: i,
-            hideAtEnd: isLeadingZeroInTarget
+            currentDigit: 0,
           });
         }
+      }
 
-        const baseDelay = options.isInitial ? 220 : 0;
-        const baseDuration = options.isInitial ? 2000 : 1450;
+      function animateEnergyOdometer(targetNum, opts) {
+        if (!energyValueEl || !energyCols.length) return;
+        const isInitial = Boolean(opts && opts.isInitial);
+        const clamped = Math.max(0, Math.min(99999, Math.round(targetNum)));
+        const paddedTarget = String(clamped).padStart(ENERGY_DIGITS, '0');
+        const firstNonZeroIdx = paddedTarget.search(/[1-9]/);
+        const activeStartIdx = firstNonZeroIdx === -1 ? ENERGY_DIGITS - 1 : firstNonZeroIdx;
 
-        reelItems.forEach(function (item) {
-          if (item.type === 'comma') return;
-          const cellHeight = item.win.getBoundingClientRect().height;
-          const fullDistance = cellHeight > 0 ? (item.steps * cellHeight) + 'px' : (item.steps * 0.96) + 'em';
-          const startPos = isCountingUp ? '0px' : ('-' + fullDistance);
-          const endPos = isCountingUp ? ('-' + fullDistance) : '0px';
-          const colDelay = baseDelay + item.colIndex * 95;
-          const colDuration = baseDuration + item.colIndex * 110;
+        energyValueEl.setAttribute('aria-label', clamped.toLocaleString('en-US'));
 
-          item.reel.style.setProperty('--roll-start', startPos);
-          item.reel.style.setProperty('--roll-end', endPos);
-          item.reel.style.setProperty('--roll-delay', colDelay + 'ms');
-          item.reel.style.setProperty('--roll-duration', colDuration + 'ms');
-        });
+        if (energyCommaEl) {
+          energyCommaEl.classList.toggle('is-leading-zero', clamped < 1000);
+        }
 
-        void valueEl.offsetHeight;
+        energyCols.forEach(function (col, idx) {
+          const toDigit = parseInt(paddedTarget[idx], 10);
+          const fromDigit = col.currentDigit;
+          const isLeadingZero = idx < activeStartIdx;
 
-        requestAnimationFrame(function () {
-          if (gen !== energyAnimGeneration) return;
-          reelItems.forEach(function (item) {
-            if (item.type === 'comma') {
-              if (!item.hideAtEnd) {
-                item.el.classList.remove('is-leading-zero');
-              }
-              return;
-            }
-            if (!item.hideAtEnd) {
-              item.win.classList.remove('is-leading-zero');
-            }
-            item.reel.classList.add('is-rolling');
-          });
-        });
+          col.win.classList.toggle('is-leading-zero', isLeadingZero);
 
-        if (!isCountingUp) {
-          const shrinkDelay = baseDelay + 280;
-          setTimeout(function () {
-            if (gen !== energyAnimGeneration) return;
-            reelItems.forEach(function (item) {
-              if (item.hideAtEnd) {
-                if (item.type === 'comma') {
-                  item.el.classList.add('is-leading-zero');
-                } else {
-                  item.win.classList.add('is-leading-zero');
-                }
-              }
+          const cellHeight = col.win.getBoundingClientRect().height;
+          const unit = cellHeight > 0 ? 'px' : 'em';
+          const stepSize = cellHeight > 0 ? cellHeight : 0.96;
+
+          const extraCycles = isInitial ? 1 : (clamped >= currentEnergyNum ? 1 : 0);
+          const forwardDelta = (toDigit - fromDigit + 10) % 10;
+          const steps = isLeadingZero && fromDigit === 0 && toDigit === 0
+            ? 0
+            : (extraCycles * 10 + (forwardDelta === 0 && !isLeadingZero ? 10 : forwardDelta));
+
+          col.reel.classList.remove('is-rolling');
+          col.reel.textContent = '';
+
+          for (let s = 0; s <= steps; s++) {
+            const cell = document.createElement('span');
+            cell.textContent = String((fromDigit + s) % 10);
+            col.reel.appendChild(cell);
+          }
+
+          col.reel.style.setProperty('--roll-start', '0' + unit);
+          col.reel.style.setProperty('--roll-end', (-steps * stepSize) + unit);
+
+          const fromRight = ENERGY_DIGITS - 1 - idx;
+          const baseDuration = isInitial ? 1650 : 1250;
+          const staggerDelay = isInitial
+            ? 140 + (ENERGY_DIGITS - 1 - fromRight) * 95
+            : (ENERGY_DIGITS - 1 - fromRight) * 75;
+
+          col.reel.style.setProperty('--roll-duration', (baseDuration + fromRight * 110) + 'ms');
+          col.reel.style.setProperty('--roll-delay', staggerDelay + 'ms');
+
+          col.currentDigit = toDigit;
+
+          if (steps > 0) {
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () {
+                col.reel.classList.add('is-rolling');
+              });
             });
-          }, shrinkDelay);
-        }
+          }
+        });
+
+        currentEnergyNum = clamped;
       }
 
       tabs.forEach(function (tab) {
@@ -3602,26 +4239,20 @@
           tab.setAttribute('aria-selected', 'true');
           tab.className = 'rounded-full px-5 py-2 text-[13px] lg:text-[15px] font-medium bg-white text-[#111827] transition cursor-pointer';
 
-          const rawVal = (tab.getAttribute('data-value') || '50').replace(/,/g, '');
-          const numericTarget = parseInt(rawVal, 10) || 50;
+          const rawVal = tab.getAttribute('data-value') || '50';
+          const numericVal = parseInt(rawVal.replace(/,/g, ''), 10) || 0;
           energyCountTriggered = true;
-          animateEnergyOdometer(numericTarget, { isInitial: false });
+          animateEnergyOdometer(numericVal, { isInitial: false });
         });
       });
 
-      // Handle direct load to #residential-page or #commercial-page
+      // Open subpage directly if loaded with hash
       if (window.location.hash === '#residential-page') {
-        viewHome.hidden = true;
-        viewResidential.hidden = false;
-        currentView = 'residential';
-        document.title = 'ASB SOLAR — Solar for Your Home';
-        if (resHeroStage) resHeroStage.classList.add('is-ready', 'is-morphed');
+        morphToSubpage('residential', false);
       } else if (window.location.hash === '#commercial-page') {
-        viewHome.hidden = true;
-        viewCommercial.hidden = false;
-        currentView = 'commercial';
-        document.title = 'ASB SOLAR — Commercial & Industrial Solar';
-        if (commHeroStage) commHeroStage.classList.add('is-ready', 'is-morphed');
+        morphToSubpage('commercial', false);
+      } else if (window.location.hash === '#contact-page') {
+        openContactPage('Residential', false);
       }
     })();
   </script>
