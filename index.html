@@ -1099,9 +1099,9 @@
               </article>
             </div>
 
-            <!-- Right Tall Photo -->
+            <!-- Right Tall Photo (1.jpg) -->
             <div class="stagger-card lg:col-span-1 rounded-[16px] sm:rounded-[22px] overflow-hidden min-h-[280px] sm:min-h-[340px] lg:min-h-full bg-slate-200" style="--delay: 260ms;">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwURNstOKbVSFqF0FogScfwLm6jLRFq0pmWVh9yyoWUFI_u32gGZJymtty54cxrZhJU-PGDAgI44ge1v6ye69KVcMKMrm054v3GxY8Cs92tpi8HfT9uTCJEyL7YDAKAwm-uv5U7bTC-QJ-EkNeLesYYoLkHZ_wIeuBS-b2T0_1HdeXjSOgdJC5754wUCECdkTWs6Zzx7TN2HA8whKzDZa6zmWa5gSXj885idp_54hZYxg7piM0nenvik6NMgW0wA" alt="Residential home with sleek black solar panels on a pitched roof" class="h-full w-full object-cover object-center">
+              <img src="1.jpg" alt="Residential home with sleek black solar panels on a pitched roof" class="h-full w-full object-cover object-center">
             </div>
           </div>
         </div>
@@ -1212,8 +1212,9 @@
             </article>
           </div>
 
+          <!-- Last Picture (2.jpg) -->
           <div class="stagger-card mt-5 sm:mt-6 relative overflow-hidden rounded-[16px] sm:rounded-[24px] min-h-[260px] sm:min-h-[340px] lg:min-h-[420px] flex items-center justify-center bg-emerald-950" style="--delay: 280ms;">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7JEiJ4pSLoqTq1AFikDBNRt_tAZCkAjt_WxfHqp74l50xh9iCwlG0ZOLJjWIkVSPgV4XTRrNLW5oNcv1yJYWLKQN_tDJxbFjO3nECZfyt6vynTIBou7z7NIoq_Uzscq9MwZx9QlCRgEky2PB1azE5hmGIsKl95BYEe8Mb4w89dQ_Kj1xMxCoHypqbOotGjAsrC9UA9B25vQh3WUXZp4T_b8TbH0BGpxiTUkfRNhTI1poNl3xiaUm7zsrYagbdSAWUgQ" alt="Aerial view of a lush green forest canopy with a winding road" class="absolute inset-0 h-full w-full object-cover object-center">
+            <img src="2.jpg" alt="Aerial view of a lush green forest canopy with a winding road" class="absolute inset-0 h-full w-full object-cover object-center">
             <div class="pointer-events-none absolute inset-0 bg-black/30"></div>
 
             <div class="relative z-10 text-center px-5">
@@ -1628,7 +1629,6 @@
         const vh = document.documentElement.clientHeight || window.innerHeight || 800;
         const isCardVisible = startRect && startRect.bottom > 0 && startRect.top < vh && startRect.width > 0;
 
-        // If triggered while card is off-screen (top nav or footer), emerge cleanly from center-lower card box
         const effectiveStart = isCardVisible
           ? startRect
           : {
@@ -1640,7 +1640,6 @@
 
         const layer = createMorphGhost(effectiveStart, startRadius, imgSrc, true);
 
-        // Lock scroll while the full-screen curtain expands so the page beneath never visibly jumps
         const prevBodyOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
 
@@ -1648,10 +1647,9 @@
           homeCard.style.opacity = '0';
         }
 
-        // Force layout at the card's exact coordinates before Stage 1 expansion
         void layer.ghost.offsetWidth;
 
-        // STAGE 1: Expand smoothly from the card's exact position (top, middle, or bottom) to fill 100% of the viewport
+        // STAGE 1: Expand smoothly from the card's exact position to fill 100% of the viewport
         requestAnimationFrame(function () {
           layer.ghost.style.transition =
             'top 0.64s cubic-bezier(0.16, 1, 0.3, 1), ' +
@@ -1669,7 +1667,6 @@
           layer.heroScrim.style.opacity = '0.65';
         });
 
-        // Once Stage 1 fills the full screen, swap views silently behind the full-screen image and contract into the Hero
         setTimeout(function () {
           viewHome.hidden = true;
           viewHome.style.opacity = '';
@@ -1684,7 +1681,6 @@
             resHeroCard.style.opacity = '0';
           }
 
-          // Reset scroll to top completely concealed behind the full-screen Residential image
           window.scrollTo(0, 0);
 
           const destRect = resHeroCard ? resHeroCard.getBoundingClientRect() : getTargetHeroRect();
@@ -1710,7 +1706,6 @@
             layer.heroScrim.style.opacity = '1';
           });
 
-          // Hand off cleanly to the real Residential Hero and glide in the text/nav/CTA
           setTimeout(function () {
             document.body.style.overflow = prevBodyOverflow;
 
@@ -1758,7 +1753,6 @@
         const vh = window.innerHeight || 800;
         const heroVisible = startRect.bottom > 80 && startRect.top < vh;
 
-        // Reveal home view underneath and position scroll so the Residential card is framed cleanly
         viewHome.hidden = false;
         viewHome.style.opacity = '0';
         if (homeCard) homeCard.style.opacity = '0';
