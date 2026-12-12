@@ -1050,15 +1050,15 @@
     </main>
 
     <!-- =========================================================
-         VIEW 2: RESIDENTIAL PAGE (Hero Morph Destination — Top-Pinned Hero Image)
+         VIEW 2: RESIDENTIAL PAGE (Hero Morph Destination — Centered Hero Image)
          ========================================================= -->
     <div id="view-residential" hidden class="view-fade">
 
       <!-- 1. Residential Services Hero Section -->
       <div id="res-top" class="hero-stage p-3 sm:p-5 lg:p-5">
         <section id="res-hero-card" aria-label="Solar for your home" class="anim-hero-card relative w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[660px] overflow-hidden rounded-[20px] sm:rounded-[28px] bg-[#6FB9FF] flex flex-col justify-between">
-          <!-- Pinned to top (object-right-top) -->
-          <img id="res-hero-bg-img" src="1residentiel-hero.jpg" alt="Modern residential roof with sleek dark solar panels under a clear blue sky" decoding="async" class="anim-hero-bg absolute inset-0 h-full w-full object-cover object-right-top">
+          <!-- Pinned in the middle (object-center) -->
+          <img id="res-hero-bg-img" src="1residentiel-hero.jpg" alt="Modern residential roof with sleek dark solar panels under a clear blue sky" decoding="async" class="anim-hero-bg absolute inset-0 h-full w-full object-cover object-center">
 
           <!-- Subtle legibility scrim on left/top (and bottom on mobile) for white text -->
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E6CD6]/70 via-[#3B95F5]/25 to-transparent sm:bg-gradient-to-r sm:from-[#3B95F5]/45 sm:via-[#3B95F5]/15 sm:to-transparent"></div>
@@ -1586,15 +1586,15 @@
     </div>
 
     <!-- =========================================================
-         VIEW 3: COMMERCIAL PAGE (Hero Morph Destination — Top-Pinned Hero Image)
+         VIEW 3: COMMERCIAL PAGE (Hero Morph Destination — Centered Hero Image)
          ========================================================= -->
     <div id="view-commercial" hidden class="view-fade">
 
-      <!-- 1. Commercial Hero Section (1industriel.jpg — Pinned to Top) -->
+      <!-- 1. Commercial Hero Section (1industriel.jpg — Pinned in the Middle) -->
       <div id="comm-top" class="hero-stage p-3 sm:p-5 lg:p-5">
         <section id="comm-hero-card" aria-label="Solar for your commercial or industrial projects" class="anim-hero-card relative w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[660px] overflow-hidden rounded-[20px] sm:rounded-[28px] bg-[#2F80ED] flex flex-col justify-between">
-          <!-- Pinned to top (object-top) -->
-          <img id="comm-hero-bg-img" src="1industriel.jpg" alt="Commercial solar panel arrays under a bright blue sky" decoding="async" class="anim-hero-bg absolute inset-0 h-full w-full object-cover object-top">
+          <!-- Pinned in the middle (object-center) -->
+          <img id="comm-hero-bg-img" src="1industriel.jpg" alt="Commercial solar panel arrays under a bright blue sky" decoding="async" class="anim-hero-bg absolute inset-0 h-full w-full object-cover object-center">
 
           <!-- Subtle legibility scrims -->
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1860C2]/55 via-[#2F80ED]/20 to-transparent sm:bg-gradient-to-r sm:from-[#1E6CD6]/40 sm:via-[#2F80ED]/15 sm:to-transparent"></div>
@@ -2289,8 +2289,8 @@
           defaultImg: '1residentiel-hero.jpg',
           bgColor: 'bg-[#6FB9FF]',
           heroScrimClass: 'bg-gradient-to-t from-[#1E6CD6]/70 via-[#3B95F5]/25 to-transparent sm:bg-gradient-to-r sm:from-[#3B95F5]/45 sm:via-[#3B95F5]/15 sm:to-transparent',
-          endObjectPosition: 'right top',
-          midObjectPosition: '75% 25%',
+          endObjectPosition: 'center center',
+          midObjectPosition: 'center center',
           title: 'ASB SOLAR — Solar for Your Home',
           hash: '#residential-page',
         },
@@ -2304,8 +2304,8 @@
           defaultImg: '1industriel.jpg',
           bgColor: 'bg-[#2F80ED]',
           heroScrimClass: 'bg-gradient-to-t from-[#1860C2]/55 via-[#2F80ED]/20 to-transparent sm:bg-gradient-to-r sm:from-[#1E6CD6]/40 sm:via-[#2F80ED]/15 sm:to-transparent',
-          endObjectPosition: 'center top',
-          midObjectPosition: 'center 25%',
+          endObjectPosition: 'center center',
+          midObjectPosition: 'center center',
           title: 'ASB SOLAR — Commercial & Industrial Solar',
           hash: '#commercial-page',
         },
