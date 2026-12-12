@@ -120,7 +120,7 @@
       animation: heroNavReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) 2.0s both;
     }
 
-    /* Fast post-morph hero reveal so content glides in right after the card morph finishes */
+    /* Fast post-morph hero reveal so content glides in right as the full-screen image settles into the hero */
     .hero-stage.is-morphed .anim-hero-card {
       opacity: 1 !important;
       animation: none !important;
@@ -133,15 +133,15 @@
     }
 
     .hero-stage.is-morphed .anim-hero-nav {
-      animation: heroNavReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+      animation: heroNavReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
     }
 
     .hero-stage.is-morphed .anim-hero-text {
-      animation: heroTextReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+      animation: heroTextReveal 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.10s both;
     }
 
     .hero-stage.is-morphed .anim-hero-cta {
-      animation: heroCtaReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+      animation: heroCtaReveal 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.20s both;
     }
 
     /* 2. About Us Section — Hero Text Reveal Logic + Odometer Stat Choreography */
@@ -469,7 +469,7 @@
       transform: scaleY(1);
     }
 
-    /* 9. Shared-Element FLIP Morph Layer */
+    /* 9. Two-Stage Full-Screen Cinema FLIP Morph Layer */
     .view-fade {
       transition: opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -483,25 +483,27 @@
       box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.28);
       will-change: top, left, width, height, border-radius, opacity;
       transition:
-        top 0.82s cubic-bezier(0.16, 1, 0.3, 1),
-        left 0.82s cubic-bezier(0.16, 1, 0.3, 1),
-        width 0.82s cubic-bezier(0.16, 1, 0.3, 1),
-        height 0.82s cubic-bezier(0.16, 1, 0.3, 1),
-        border-radius 0.82s cubic-bezier(0.16, 1, 0.3, 1);
+        top 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+        left 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+        width 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+        height 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+        border-radius 0.68s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .morph-ghost img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: object-position 0.82s cubic-bezier(0.16, 1, 0.3, 1), transform 0.82s cubic-bezier(0.16, 1, 0.3, 1);
+      transition:
+        object-position 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .morph-ghost .morph-scrim {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      transition: opacity 0.82s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1);
     }
   </style>
 </head>
@@ -647,7 +649,7 @@
         </div>
       </section>
 
-      <!-- 3. We Work With Section (Residential Card is the FLIP Morph Source!) -->
+      <!-- 3. We Work With Section (Residential Card is the Two-Stage Full-Screen FLIP Morph Source!) -->
       <section id="residential" aria-label="We Work With" class="w-full bg-white px-5 py-16 sm:px-10 sm:py-22 lg:px-14 lg:py-28">
         <div class="w-full">
           <div id="work-header-block">
@@ -662,7 +664,7 @@
           </div>
 
           <div class="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
-            <!-- Residential ("House") Card — Shared-Element Morph Source -->
+            <!-- Residential ("House") Card — Two-Stage Full-Screen Morph Source -->
             <article id="home-residential-card" data-open-residential role="button" tabindex="0" aria-label="Explore Residential Solar" class="group relative overflow-hidden rounded-[20px] sm:rounded-[26px] min-h-[320px] sm:min-h-[420px] lg:min-h-[540px] flex flex-col justify-between p-6 sm:p-8 lg:p-11 bg-[#6FB9FF] cursor-pointer">
               <img id="home-residential-img" src="1residentiel-hero.jpg" alt="Residential house roof equipped with solar panels" class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]">
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/15"></div>
@@ -919,7 +921,7 @@
       <!-- 1. Residential Services Hero Section -->
       <div id="res-top" class="hero-stage p-3 sm:p-5 lg:p-5">
         <section id="res-hero-card" aria-label="Solar for your home" class="anim-hero-card relative w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[660px] overflow-hidden rounded-[20px] sm:rounded-[28px] bg-[#6FB9FF] flex flex-col justify-between">
-          <!-- Uses the exact same image as the Home "House" card for seamless shared-element FLIP morphing -->
+          <!-- Uses the exact same image as the Home "House" card for seamless two-stage FLIP morphing -->
           <img id="res-hero-bg-img" src="1residentiel-hero.jpg" alt="Modern residential roof with sleek dark solar panels under a clear blue sky" decoding="async" class="anim-hero-bg absolute inset-0 h-full w-full object-cover object-right-bottom">
 
           <!-- Subtle legibility scrim on left/top (and bottom on mobile) for white text -->
@@ -1555,7 +1557,7 @@
         startHeroAnimation();
       }
 
-      // 2. Shared-Element FLIP Morph: Home "House" Card <-> Residential Hero
+      // 2. Two-Stage Full-Screen FLIP Morph: Home "House" Card -> Full Screen -> Residential Hero
       function getTargetHeroRect() {
         const vw = document.documentElement.clientWidth || window.innerWidth;
         const pad = vw >= 640 ? 20 : 12; // matches p-3 sm:p-5 lg:p-5
@@ -1622,80 +1624,114 @@
           resHeroImg.src = imgSrc;
         }
 
-        // If the card is completely off-screen (e.g., triggered from top nav or deep scroll), morph from viewport center
-        const vh = window.innerHeight || 800;
+        const vw = document.documentElement.clientWidth || window.innerWidth;
+        const vh = document.documentElement.clientHeight || window.innerHeight || 800;
         const isCardVisible = startRect && startRect.bottom > 0 && startRect.top < vh && startRect.width > 0;
 
+        // If triggered while card is off-screen (top nav or footer), emerge cleanly from center-lower card box
         const effectiveStart = isCardVisible
           ? startRect
           : {
-              top: Math.round(vh * 0.28),
-              left: Math.round((window.innerWidth - Math.min(560, window.innerWidth * 0.8)) / 2),
-              width: Math.min(560, Math.round(window.innerWidth * 0.8)),
-              height: 360
+              top: Math.round(vh * 0.26),
+              left: Math.round((vw - Math.min(540, vw * 0.82)) / 2),
+              width: Math.min(540, Math.round(vw * 0.82)),
+              height: Math.min(380, Math.round(vh * 0.46))
             };
 
         const layer = createMorphGhost(effectiveStart, startRadius, imgSrc, true);
 
+        // Lock scroll while the full-screen curtain expands so the page beneath never visibly jumps
+        const prevBodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
         if (homeCard && isCardVisible) {
           homeCard.style.opacity = '0';
         }
-        viewHome.style.opacity = '0';
 
-        // Prepare residential view invisibly underneath so we can measure exact destination hero rect
-        viewResidential.hidden = false;
-        viewResidential.style.opacity = '0';
-        if (resHeroStage) {
-          resHeroStage.classList.remove('is-ready', 'is-morphed');
-        }
-        if (resHeroCard) {
-          resHeroCard.style.opacity = '0';
-        }
-
-        // Jump scroll to top while home is faded out and ghost holds visual continuity
-        window.scrollTo(0, 0);
-
-        const destRect = resHeroCard ? resHeroCard.getBoundingClientRect() : getTargetHeroRect();
-        const destRadius = resHeroCard ? getComputedStyle(resHeroCard).borderRadius : getTargetHeroRect().borderRadius;
-
-        // Force layout before animating ghost to destination hero rect
+        // Force layout at the card's exact coordinates before Stage 1 expansion
         void layer.ghost.offsetWidth;
 
+        // STAGE 1: Expand smoothly from the card's exact position (top, middle, or bottom) to fill 100% of the viewport
         requestAnimationFrame(function () {
-          layer.ghost.style.top = destRect.top + 'px';
-          layer.ghost.style.left = destRect.left + 'px';
-          layer.ghost.style.width = destRect.width + 'px';
-          layer.ghost.style.height = destRect.height + 'px';
-          layer.ghost.style.borderRadius = destRadius;
-          layer.img.style.objectPosition = 'right bottom';
-          layer.cardScrim.style.opacity = '0';
-          layer.heroScrim.style.opacity = '1';
+          layer.ghost.style.transition =
+            'top 0.64s cubic-bezier(0.16, 1, 0.3, 1), ' +
+            'left 0.64s cubic-bezier(0.16, 1, 0.3, 1), ' +
+            'width 0.64s cubic-bezier(0.16, 1, 0.3, 1), ' +
+            'height 0.64s cubic-bezier(0.16, 1, 0.3, 1), ' +
+            'border-radius 0.64s cubic-bezier(0.16, 1, 0.3, 1)';
+          layer.ghost.style.top = '0px';
+          layer.ghost.style.left = '0px';
+          layer.ghost.style.width = vw + 'px';
+          layer.ghost.style.height = vh + 'px';
+          layer.ghost.style.borderRadius = '0px';
+          layer.img.style.objectPosition = '75% 75%';
+          layer.cardScrim.style.opacity = '0.25';
+          layer.heroScrim.style.opacity = '0.65';
         });
 
+        // Once Stage 1 fills the full screen, swap views silently behind the full-screen image and contract into the Hero
         setTimeout(function () {
           viewHome.hidden = true;
           viewHome.style.opacity = '';
           if (homeCard) homeCard.style.opacity = '';
 
+          viewResidential.hidden = false;
           viewResidential.style.opacity = '1';
-          if (resHeroCard) resHeroCard.style.opacity = '1';
           if (resHeroStage) {
-            resHeroStage.classList.add('is-ready', 'is-morphed');
+            resHeroStage.classList.remove('is-ready', 'is-morphed');
+          }
+          if (resHeroCard) {
+            resHeroCard.style.opacity = '0';
           }
 
-          // Crossfade ghost out smoothly over the real residential hero
-          layer.ghost.style.transition = 'opacity 0.24s ease';
-          layer.ghost.style.opacity = '0';
+          // Reset scroll to top completely concealed behind the full-screen Residential image
+          window.scrollTo(0, 0);
 
-          checkResidentialSections();
+          const destRect = resHeroCard ? resHeroCard.getBoundingClientRect() : getTargetHeroRect();
+          const destRadius = resHeroCard ? getComputedStyle(resHeroCard).borderRadius : getTargetHeroRect().borderRadius;
 
+          void layer.ghost.offsetWidth;
+
+          // STAGE 2: Settle from full-screen viewport into the rounded Residential Hero frame
+          requestAnimationFrame(function () {
+            layer.ghost.style.transition =
+              'top 0.62s cubic-bezier(0.16, 1, 0.3, 1), ' +
+              'left 0.62s cubic-bezier(0.16, 1, 0.3, 1), ' +
+              'width 0.62s cubic-bezier(0.16, 1, 0.3, 1), ' +
+              'height 0.62s cubic-bezier(0.16, 1, 0.3, 1), ' +
+              'border-radius 0.62s cubic-bezier(0.16, 1, 0.3, 1)';
+            layer.ghost.style.top = destRect.top + 'px';
+            layer.ghost.style.left = destRect.left + 'px';
+            layer.ghost.style.width = destRect.width + 'px';
+            layer.ghost.style.height = destRect.height + 'px';
+            layer.ghost.style.borderRadius = destRadius;
+            layer.img.style.objectPosition = 'right bottom';
+            layer.cardScrim.style.opacity = '0';
+            layer.heroScrim.style.opacity = '1';
+          });
+
+          // Hand off cleanly to the real Residential Hero and glide in the text/nav/CTA
           setTimeout(function () {
-            if (layer.ghost.parentNode) {
-              layer.ghost.parentNode.removeChild(layer.ghost);
+            document.body.style.overflow = prevBodyOverflow;
+
+            if (resHeroCard) resHeroCard.style.opacity = '1';
+            if (resHeroStage) {
+              resHeroStage.classList.add('is-ready', 'is-morphed');
             }
-            isMorphing = false;
-          }, 260);
-        }, 820);
+
+            layer.ghost.style.transition = 'opacity 0.22s ease';
+            layer.ghost.style.opacity = '0';
+
+            checkResidentialSections();
+
+            setTimeout(function () {
+              if (layer.ghost.parentNode) {
+                layer.ghost.parentNode.removeChild(layer.ghost);
+              }
+              isMorphing = false;
+            }, 240);
+          }, 620);
+        }, 650);
       }
 
       function morphToHome(pushHistory, scrollTargetSelector) {
@@ -1739,7 +1775,6 @@
         checkAboutVisibility();
 
         if (!heroVisible || scrollTargetSelector) {
-          // Simple clean crossfade if user was scrolled far down or jumping to Commercial/About
           viewResidential.style.opacity = '0';
           setTimeout(function () {
             viewResidential.hidden = true;
@@ -1785,7 +1820,7 @@
             }
             isMorphing = false;
           }, 260);
-        }, 820);
+        }, 700);
       }
 
       // Bind forward morph triggers (Home "House" card + "Residential" links)
